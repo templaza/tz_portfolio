@@ -246,8 +246,7 @@ class CategoriesModel extends ListModel
 
         // Filter by extension
         if ($extension = $this->getState('filter.extension')) {
-            $query->where('(a.extension = '.$db->quote($extension).' OR a.extension ='
-                .$db -> quote('com_tz_portfolio_plus').')');
+            $query->where('(a.extension = '.$db->quote($extension).')');
         }
 
         // Filter on the level.
