@@ -496,7 +496,12 @@ class ArticlesModel extends ListModel
                 $categories			= TZ_PortfolioHelperCategories::getCategoriesByArticleId($item -> id, 0);
                 $item -> categories	= $categories;
 
-                if(isset($item -> type) && in_array($item -> type, $values)){
+                // Content Gallery contributes a synthetic media selector value from a content addon.
+                // Keep the saved value intact in the database; only resolve the list label here.
+                if (($item->type ?? '') === 'content_gallery') {
+                    $language = substr($app->getLanguage()->getTag(), 0, 2);
+                    $item->type = in_array($language, ['ru', 'uk'], true) ? 'Галерея' : 'Gallery';
+                } elseif(isset($item -> type) && in_array($item -> type, $values)){
                     $index			= array_search($item -> type, $values);
                     $item -> type	= $texts[$index];
                 }else{

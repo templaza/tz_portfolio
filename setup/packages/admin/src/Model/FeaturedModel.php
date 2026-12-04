@@ -99,6 +99,8 @@ class FeaturedModel extends ArticlesModel
         $query -> select('a.type');
 
         $query->from('#__tz_portfolio_plus_content AS a');
+        // Keep language associations available in the featured list as well.
+        $query->select("EXISTS (SELECT 1 FROM #__associations af JOIN #__associations bf ON bf.`key` = af.`key` AND bf.context = af.context WHERE af.context = 'com_tz_portfolio.article.item' AND af.id = a.id AND bf.id <> a.id) AS association");
 
         // Join over fieldgroups
         $query -> select('g.name AS groupname,g.id AS groupid');

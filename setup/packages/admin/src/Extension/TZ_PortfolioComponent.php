@@ -106,6 +106,7 @@ class TZ_PortfolioComponent extends MVCComponent implements
         $this->getRegistry()->register('tzcategory', new TZCategory($container -> get(SiteApplication::class)));
         $this->getRegistry()->register('tzbootstrap', new TZBootstrap());
         $this->getRegistry()->register('tztemplates', new TZTemplates());
+        $this->getRegistry()->register('tzcontentadmin', new \TemPlaza\Component\TZ_Portfolio\Administrator\Service\HTML\TzAssociationsAdmin());
 
     }
 
