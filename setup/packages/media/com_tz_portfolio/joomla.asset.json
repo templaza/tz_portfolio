@@ -92,7 +92,7 @@
       "attributes": {
         "defer": true
       },
-      "uri": "com_tz_portfolio/introguide.min.js"
+      "uri": "com_tz_portfolio/introguide.manual.min.js"
     },
     {
       "name": "com_tz_portfolio.field-permissions",
