@@ -35,7 +35,7 @@ HTMLHelper::_('behavior.keepalive');
 /** @var \Joomla\CMS\WebAsset\WebAssetManager $wa */
 $wa = $this->document->getWebAssetManager();
 
-// jQuery is still used by the Preset tab.
+// jQuery is still used by the Menus Assignment tab.
 $wa->useScript('core')
     ->useScript('jquery');
 
