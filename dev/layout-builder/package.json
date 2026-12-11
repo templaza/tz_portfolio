@@ -1,0 +1,13 @@
+{
+  "name": "tz-portfolio-layout-builder",
+  "private": true,
+  "type": "module",
+  "description": "Source of the article layout builder web component (<tzp-layout-builder>) used in TZ Portfolio template styles.",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}

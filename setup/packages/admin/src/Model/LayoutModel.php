@@ -41,6 +41,7 @@ use Joomla\Utilities\ArrayHelper;
 use Joomla\Filesystem\Folder;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\StylesHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioTemplate;
+use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\LayoutBuilderHelper;
 use TZ_Portfolio_Plus\Database\TZ_Portfolio_PlusDatabase;
 
 jimport('joomla.filesytem.file');
@@ -73,7 +74,6 @@ class LayoutModel extends AdminModel
         $this -> setState('content.id',null);
         $this -> setState('category.id',null);
         $this -> setState('layout.style',null);
-        $this -> setState('template.rowincolumn',$input -> get('rowincolumn', false, 'bool'));
     }
 
     public function getTable($name = 'Style', $prefix = 'Administrator', $options = array())
@@ -320,9 +320,12 @@ class LayoutModel extends AdminModel
             unset($data['presets']);
         }
 
+        // The layout builder posts its layout as one JSON string (schema v2); older forms posted an array (v1).
         $data['layout'] = '';
-        if(isset($post['jform']['attrib']) && $attrib = $post['jform']['attrib']){
-            $data['layout'] = json_encode($attrib);
+        $jform          = $app -> input -> post -> get('jform', array(), 'RAW');
+        $attrib         = is_array($jform) && isset($jform['attrib']) ? $jform['attrib'] : null;
+        if($attrib && ($layout = LayoutBuilderHelper::normalize($attrib))){
+            $data['layout'] = json_encode($layout);
         }else{
             $pathfile   = COM_TZ_PORTFOLIO_MEDIA_PATH.'/style/default.json';
             if(file_exists($pathfile)){

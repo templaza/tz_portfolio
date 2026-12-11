@@ -60,15 +60,15 @@
       "uri": "com_tz_portfolio/jquery-ui.min.js"
     },
     {
-      "name": "com_tz_portfolio.admin-layout",
+      "name": "com_tz_portfolio.layout-builder",
       "type": "script",
       "dependencies": [
-        "jquery"
+        "core"
       ],
       "attributes": {
-        "type": "module"
+        "defer": true
       },
-      "uri": "com_tz_portfolio/admin-layout.min.js"
+      "uri": "com_tz_portfolio/layout-builder.min.js"
     },
     {
       "name": "com_tz_portfolio.introjs",
