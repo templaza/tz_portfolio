@@ -89,10 +89,7 @@ class ExtensionModel extends AddonModel
 
     protected function populateState(){
         parent::populateState();
-
         $this -> setState($this -> getName().'.id',Factory::getApplication() -> input -> getInt('id'));
-
-//        $this -> setState('cache.filename', $this -> getName().'_list');
     }
 
     public function getTable($type = 'Extension', $prefix = 'Joomla\\CMS\\Table\\', $config = array())
