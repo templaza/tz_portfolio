@@ -112,7 +112,8 @@ class HtmlView extends BaseHtmlView
         }
 
         if ($canDo->get('core.delete')){
-            $toolbar ->delete(Text::_('COM_TZ_PORTFOLIO_QUESTION_DELETE'),'styles.delete')
+            $toolbar->delete('styles.delete', 'JTOOLBAR_DELETE')
+                ->message('COM_TZ_PORTFOLIO_QUESTION_DELETE')
                 -> listCheck(true);
         }
 
