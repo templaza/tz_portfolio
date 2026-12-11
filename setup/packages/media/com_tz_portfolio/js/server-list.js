@@ -3,7 +3,7 @@
     $.tppServerList   = function(el, options){
 
         var $tppServer   = $(el),
-            settings    = $.extend(true,$.tppServerList.defaults,options);
+            settings    = $.extend(true, {}, $.tppServerList.defaults, options);
         var serverList = function(){
             var pagItems    = $tppServer.find(settings.pagSelector + " " + settings.pagItemSelector);
             if(pagItems.length){
@@ -87,7 +87,6 @@
                     if(typeof serverList === "function"){
                         serverList();
                     }
-                    serverListInstallNow();
                     $tppServer.find(settings.loadingSelector).hide();
                 }else{
                     $tppServer.find(settings.errorSelector).show();
@@ -120,6 +119,8 @@
 
                     ajax.url = settings.url;
                     ajax.data.pProduceUrl = href;
+                    // Task must match the current view (addon, extension, style...)
+                    ajax.data.task = installNow.task ? installNow.task : settings.view + ".ajax_install";
                     ajax.data[settings.formToken] = 1;
                     ajax.success = function(result){
                         if(result.success){
@@ -165,14 +166,13 @@
             }
         },
         "installNow"        : {
+            "task"          : "",
             "loadingHtml"   : "",
             "installedHtml" : "",
             "ajax"          : {
                 "type"      : "POST",
                 "dataType"  : "json",
-                "data"      : {
-                    "task"  : "addon.ajax_install"
-                }
+                "data"      : {}
             }
         }
     };

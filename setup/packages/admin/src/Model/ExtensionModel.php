@@ -71,6 +71,11 @@ class ExtensionModel extends AddonModel
     {
         parent::__construct($config, $factory);
 
+        // Extensions page installs Joomla modules only.
+        // Override (not extend) the add-on accepted types so this model does not accept add-on/style packages
+        // and the AddonModel's accepted types stay unchanged.
+        $this -> accept_types   = array($this -> type);
+
         // Set the model dbo
         if (array_key_exists('dbo', $config))
         {

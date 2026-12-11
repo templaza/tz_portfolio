@@ -44,7 +44,10 @@ $wa -> addInlineScript('(function($){
     "use strict";
     $(document).ready(function(){
     
-        var addonSteps  = [
+        /* Build steps lazily (when the tour is opened): the server list is loaded by AJAX,
+           so ".install-now" and ".js-tpp-live-demo" do not exist yet at document ready. */
+        var addonSteps  = function(){
+        var steps  = [
         {
             /* Step 1: Upload */
             element: $(".btn-extension__upload")[0],
@@ -55,7 +58,7 @@ $wa -> addInlineScript('(function($){
         }];
                 
         if($(".action-links .install-now").length){
-            addonSteps.push({
+            steps.push({
                 /* Step 2: Install online */
                 element: $(".action-links .install-now")[0],
                 title: "' . $this->escape(Text::_('COM_TZ_PORTFOLIO_INTRO_GUIDE_INSTALL_UPDATE_ONLINE')). '",
@@ -65,7 +68,7 @@ $wa -> addInlineScript('(function($){
             });
         }
         if($(".action-links .js-tpp-live-demo").length){
-            addonSteps.push({
+            steps.push({
                 /* Step 3: Demo link */
                 element: $(".action-links .js-tpp-live-demo")[0],
                 title: "' . $this->escape(Text::_('COM_TZ_PORTFOLIO_LIVE_DEMO')). '",            
@@ -73,7 +76,9 @@ $wa -> addInlineScript('(function($){
                 position: "top"
             });
         }
-    
+        return steps;
+        };
+
         tppIntroGuide("'.$this -> getName().'",addonSteps , '
     .(TZ_PortfolioHelper::introGuideSkipped($this -> getName())?1:0).', "'.Session::getFormToken().'");
     });
@@ -82,7 +87,7 @@ $wa -> addInlineScript('(function($){
 
 <?php echo HTMLHelper::_('tzbootstrap.addrow');?>
     <?php echo HTMLHelper::_('tzbootstrap.startcontainer', '10', false);?>
-    <form name="adminForm" method="post" id="adminForm" class="tp-extension__upload"
+    <form name="adminForm" method="post" id="adminForm" class="tpp-extension__upload"
           enctype="multipart/form-data"
           action="index.php?option=com_tz_portfolio&view=extension&layout=upload">
 

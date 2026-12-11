@@ -44,26 +44,32 @@ $wa -> addInlineScript('(function($){
     "use strict";
     $(document).ready(function(){
     
-        var addonSteps  = [
+        /* Build steps lazily (when the tour is opened): the server list is loaded by AJAX,
+           so ".install-now" and ".js-tpp-live-demo" do not exist yet at document ready. */
+        var addonSteps  = function(){
+        var steps  = [
         {
             /* Step 1: Upload */
             element: $("[data-target=\\"#tpp-addon__upload\\"]")[0],
             title: "' . $this->escape(Text::_('JTOOLBAR_UPLOAD')). '",
             intro: "' . $this->escape(Text::sprintf('COM_TZ_PORTFOLIO_INTRO_GUIDE_UPLOAD_MANUAL_DESC',
-                Text::_('COM_TZ_PORTFOLIO_ADDON'))) . '",
+                Text::_('COM_TZ_PORTFOLIO_TEMPLATE'))) . '",
             position: "right"
-        },
-        {
-            /* Step 2: Install online */
-            element: $(".action-links .install-now")[0],
-            title: "' . $this->escape(Text::_('COM_TZ_PORTFOLIO_INTRO_GUIDE_INSTALL_UPDATE_ONLINE')). '",
-            intro: "' . $this->escape(Text::sprintf('COM_TZ_PORTFOLIO_INTRO_GUIDE_UPLOAD_MANUAL_DESC',
-        Text::_('COM_TZ_PORTFOLIO_ADDON'))) . '",
-            position: "top"
         }];
+
+        if($(".action-links .install-now").length){
+            steps.push({
+                /* Step 2: Install online */
+                element: $(".action-links .install-now")[0],
+                title: "' . $this->escape(Text::_('COM_TZ_PORTFOLIO_INTRO_GUIDE_INSTALL_UPDATE_ONLINE')). '",
+                intro: "' . $this->escape(Text::sprintf('COM_TZ_PORTFOLIO_INTRO_GUIDE_INSTALL_UPDATE_ONLINE_DESC',
+            Text::_('COM_TZ_PORTFOLIO_TEMPLATE'))) . '",
+                position: "top"
+            });
+        }
                 
         if($(".action-links .js-tpp-live-demo").length){
-            addonSteps.push({
+            steps.push({
                 /* Step 3: Demo link */
                 element: $(".action-links .js-tpp-live-demo")[0],
                 title: "' . $this->escape(Text::_('COM_TZ_PORTFOLIO_LIVE_DEMO')). '",            
@@ -71,7 +77,9 @@ $wa -> addInlineScript('(function($){
                 position: "top"
             });
         }
-    
+        return steps;
+        };
+
         tppIntroGuide("'.$this -> getName().'",addonSteps , '
     .(TZ_PortfolioHelper::introGuideSkipped($this -> getName())?1:0).', "'.Session::getFormToken().'");
     });
