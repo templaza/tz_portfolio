@@ -55,23 +55,24 @@ class LicenseController extends BaseController
 
         // Verify the key
         $response   = $this -> verifyLicense($key);
-
         if ($response === false) {
             $result->state = 400;
             $result->message = Text::_('COM_TZ_PORTFOLIO_SETUP_UNABLE_TO_VERIFY');
             return $this->output($result);
+        } else {
+            $response->state = 200;
+            $response->licenses = [$response->data];
         }
 
-        if ($response->state == 400) {
+        if ($response->success == false) {
             return $this->output($response);
         }
         $response -> type   = 'message';
-
         ob_start();
         ?>
         <select name="license" data-source-license>
             <?php foreach ($response->licenses as $license) { ?>
-                <option value="<?php echo $license->reference;?>"><?php echo $license->title;?> - <?php echo $license->reference; ?></option>
+                <option value="<?php echo $license->lic;?>"><?php echo $license->lic; ?></option>
             <?php } ?>
         </select>
         <?php
@@ -139,8 +140,7 @@ class LicenseController extends BaseController
     }
 
     public function verifyLicense($key){
-        $post       = array('token_key' => $key, 'produce' => 'tz-portfolio-plus');
-
+        $post       = array('key' => $key, 'produce' => 'tz_portfolio', 'domain' => Uri::getInstance(Uri::root())->getHost());
         try{
             if($response = HttpFactory::getHttp() -> post(COM_TZ_PORTFOLIO_VERIFY_LICENSE, $post)){
                 if($response -> code == 200) {
