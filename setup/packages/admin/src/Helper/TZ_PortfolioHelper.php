@@ -28,13 +28,10 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Log\Log;
-use Joomla\CMS\Table\Asset;
 use Joomla\Database\DatabaseInterface;
-use Joomla\Filesystem\File;
 use Joomla\Filesystem\Path;
-use Joomla\CMS\Access\Access;
 use Joomla\CMS\Language\Text;
-use Joomla\Http\HttpFactory;
+use Joomla\CMS\Http\HttpFactory;
 use Joomla\CMS\Helper\ContentHelper;
 use Joomla\Registry\Registry;
 
