@@ -82,7 +82,7 @@ $wa -> addInlineScript('(function($){
 
 <?php echo HTMLHelper::_('tzbootstrap.addrow');?>
     <?php echo HTMLHelper::_('tzbootstrap.startcontainer', '10', false);?>
-    <form name="adminForm" method="post" id="adminForm" class="tp-extension__upload"
+    <form name="adminForm" method="post" id="adminForm" class="tpp-extension__upload"
           enctype="multipart/form-data"
           action="index.php?option=com_tz_portfolio&view=extension&layout=upload">
 

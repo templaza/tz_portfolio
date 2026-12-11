@@ -50,17 +50,20 @@ $wa -> addInlineScript('(function($){
             element: $("[data-target=\\"#tpp-addon__upload\\"]")[0],
             title: "' . $this->escape(Text::_('JTOOLBAR_UPLOAD')). '",
             intro: "' . $this->escape(Text::sprintf('COM_TZ_PORTFOLIO_INTRO_GUIDE_UPLOAD_MANUAL_DESC',
-                Text::_('COM_TZ_PORTFOLIO_ADDON'))) . '",
+                Text::_('COM_TZ_PORTFOLIO_TEMPLATE'))) . '",
             position: "right"
-        },
-        {
-            /* Step 2: Install online */
-            element: $(".action-links .install-now")[0],
-            title: "' . $this->escape(Text::_('COM_TZ_PORTFOLIO_INTRO_GUIDE_INSTALL_UPDATE_ONLINE')). '",
-            intro: "' . $this->escape(Text::sprintf('COM_TZ_PORTFOLIO_INTRO_GUIDE_UPLOAD_MANUAL_DESC',
-        Text::_('COM_TZ_PORTFOLIO_ADDON'))) . '",
-            position: "top"
         }];
+
+        if($(".action-links .install-now").length){
+            addonSteps.push({
+                /* Step 2: Install online */
+                element: $(".action-links .install-now")[0],
+                title: "' . $this->escape(Text::_('COM_TZ_PORTFOLIO_INTRO_GUIDE_INSTALL_UPDATE_ONLINE')). '",
+                intro: "' . $this->escape(Text::sprintf('COM_TZ_PORTFOLIO_INTRO_GUIDE_INSTALL_UPDATE_ONLINE_DESC',
+            Text::_('COM_TZ_PORTFOLIO_TEMPLATE'))) . '",
+                position: "top"
+            });
+        }
                 
         if($(".action-links .js-tpp-live-demo").length){
             addonSteps.push({

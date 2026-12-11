@@ -70,7 +70,7 @@ $wa -> addInlineScript('(function($){
 $xml    = TZ_PortfolioHelper::getXMLManifest();
 ?>
 <div class="tpContainer tpp-container__bar">
-    <button type="button" data-toggle="collapse" data-target="#tp-addon__upload" data-bs-toggle="collapse" data-bs-target="#tp-addon__upload"
+    <button type="button" data-toggle="collapse" data-target="#tpp-addon__upload" data-bs-toggle="collapse" data-bs-target="#tpp-addon__upload"
             class="btn btn-success hasTooltip float-start tpp-container__button-upload" title="<?php echo Text::_('JTOOLBAR_UPLOAD');
     ?>"><span class="icon-upload"></span> <?php echo Text::_('JTOOLBAR_UPLOAD'); ?></button>
     <?php
@@ -79,7 +79,7 @@ $xml    = TZ_PortfolioHelper::getXMLManifest();
     ?>
 </div>
 
-<div class="tpp-extension__upload-form collapse bg-white" id="tp-addon__upload">
+<div class="tpp-extension__upload-form collapse bg-white" id="tpp-addon__upload">
     <fieldset>
         <legend class="h2"><?php echo Text::_('COM_TZ_PORTFOLIO_UPLOAD_AND_INSTALL_ADDON');?></legend>
         <div class="form-horizontal">

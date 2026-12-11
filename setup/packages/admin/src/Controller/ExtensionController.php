@@ -63,15 +63,6 @@ class ExtensionController extends AddonController
         return true;
     }
 
-    public function install(){
-        $result = parent::install();
-        if($result){
-            $this -> setMessage(Text::sprintf('COM_TZ_PORTFOLIO_PLUS_INSTALL_SUCCESS',
-                Text::_('COM_TZ_PORTFOLIO_PLUS_EXTENSION')));
-        }
-        return true;
-    }
-
     public function uninstall(){
 
         // Check for request forgeries.

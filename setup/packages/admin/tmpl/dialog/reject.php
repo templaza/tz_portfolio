@@ -62,7 +62,7 @@ echo HTMLHelper::_(
         'class'       => 'tpp-dialog-modal',
         'footer'      => '<a class="btn btn-default" data-dismiss="modal" data-bs-dismiss="modal" href="javascript:void(0);">'
             . Text::_('JCANCEL') . '</a><a class="btn btn-primary" href="javascript:void(0);" data-submit-button>'
-            . Text::_('COM_TZ_PORTFOLIO_PLUS_REJECT') . '</a>',
+            . Text::_('COM_TZ_PORTFOLIO_REJECT') . '</a>',
     ),
     $html
 );
