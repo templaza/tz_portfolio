@@ -987,7 +987,6 @@ class AddOn extends CMSPlugin implements
         return;
     }
     public function onAddFormToArticleDescription($article = null){
-        return;
     }
     public function onAddFormAfterArticleDescription($article = null){
         return;
