@@ -32,7 +32,6 @@ use Joomla\CMS\Form\Form;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\MVC\Factory\MVCFactoryServiceTrait;
 use Joomla\CMS\Table\Table;
-use Joomla\DI\Container;
 use Joomla\Filesystem\File;
 use Joomla\Filesystem\Path;
 use Joomla\CMS\Router\Route;
@@ -57,6 +56,7 @@ use Joomla\CMS\Versioning\VersionableModelTrait;
 use Joomla\CMS\Event\Installer\AfterInstallerEvent;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\ExtraFieldsHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\TZ_PortfolioHelper;
+use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\AddonDatasHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
 
 /**
@@ -125,19 +125,11 @@ class AddonModel extends AdminModel implements WorkflowModelInterface
             }
         }
 
-//        // Support old ordering field
-//        $oldOrdering = $app->input->get('filter_order', 'rdate');
-//
-//        if (!empty($oldOrdering) && in_array($oldOrdering, $this->filter_fields))
-//        {
-//            $this->setState('list.ordering', $oldOrdering);
-//        }
-
         $this -> setState('cache.filename', $this -> getName().'_list');
 
     }
 
-    public function getItemsFromServer(){
+    public function getItemsFromServer() {
 
         $data           = false;
         $value          = $this -> getState('list.start');
@@ -151,103 +143,37 @@ class AddonModel extends AdminModel implements WorkflowModelInterface
         $formSubmited   = $this -> getState('list.form_submited');
 
         // Cache time is 1 day
-        $cacheTime      = 24 * 60 * 60;
         $cacheFilters   = null;
         $hasCache       = true;
         $cacheFolder    = JPATH_CACHE.'/'.$this -> option;
-        $cacheFile      = $cacheFolder.'/'. $cacheFileName .'.json';
-
+        $cacheFile      = $cacheFolder.'/'. $cacheFileName . '-' . date('Y-m-d') .'.json';
 
         // Get data from cache
-        if(file_exists($cacheFile) && (filemtime($cacheFile) > (time() - $cacheTime ))){
+        if(file_exists($cacheFile)){
             $items  = file_get_contents($cacheFile);
             $items  = trim($items);
             if(!empty($items)){
                 $data   = json_decode($items);
-                if($data && isset($data -> filters) && $data -> filters){
-                    $cacheFilters   = $data -> filters;
-                }else{
-                    $hasCache  = false;
+                if (empty($data->items)) {
+                    $hasCache = false;
                 }
             }
-        }
-
-        if($cacheFilters && count((array) $cacheFilters) && $filters){
-            foreach($cacheFilters as $k => $v){
-                if(isset($filters[$k]) && $filters[$k] != $v){
-                    $hasCache  = false;
-                    $limitstart = 0;
-                    break;
-                }
-            }
-        }
-
-        if($formSubmited){
-            $hasCache   = false;
-        }
-
-        if($hasCache && $data && isset($data -> start) && $data -> start != $limitstart){
-            $hasCache  = false;
-        }
-
-        if(!$data && $hasCache) {
+        } else {
             $hasCache = false;
         }
 
-        $needUpdate = $this -> __get_extensions_installed();
-
-        if(!empty($needUpdate)){
-            $hasCache   = false;
-        }
+        $installed = $this -> __get_extensions_installed();
 
         if(!$hasCache) {
-
-            $url    = $this -> getUrlFromServer();
-
-            if(!$url){
-                return false;
-            }
-
-            // Get data from server
-            $edition = '';
-            if (COM_TZ_PORTFOLIO_EDITION == 'commercial' && $apiKey = $params->get('token_key')) {
-                $edition = '&token_key=' . $apiKey;
-            }
-
-            $url .= ($limitstart ? '&start=' . $limitstart : '') . ($type ? '&type=' . urlencode($type) : '')
-                . ($search ? '&search=' . urlencode($search) : '') . $edition;
-
-            if($ordering){
-                $url    .= '&order='.$ordering;
-            }
-
-            if(!empty($needUpdate)){
-                $order_list = http_build_query(array('order_list'=>$needUpdate));
-                $order_list = preg_replace('/%5B[0-9]+%5D/simU', '%5B%5D', $order_list);
-                $url    .= '&'.$order_list;
-            }
-
-            $response = TZ_PortfolioHelper::getDataFromServer($url, 'post');
-
-            if(!$response){
-                return false;
-            }
-
-            $data   = json_decode($response -> body);
+            $data   = $this->getDataServer();
 
             if(!$data){
                 return false;
             }
 
-            $items  = $data -> items;
-            unset($data -> items);
-
             $data -> start      = $limitstart;
             $data -> filters    = $filters;
-            $data -> items      = $items;
-
             $_data   = json_encode($data);
-
             File::write($cacheFile, $_data);
         }
 
@@ -260,20 +186,14 @@ class AddonModel extends AdminModel implements WorkflowModelInterface
                 $item -> pProduce           = null;
                 $item -> installedVersion   = null;
 
-                $editionName    = 'pProduce';
-
-                if($item -> pElement && isset($item -> pType)){
-                    if($extension = $this -> getManifest_Cache($item -> pElement, $item -> pType)){
+                $tmp = explode('-', $item -> produce_code);
+                if (is_array($tmp) && count($tmp) == 2) {
+                    list($element, $folder) = $tmp;
+                    if($extension = $this -> getManifest_Cache($element, $folder)){
                         if(isset($extension -> edition) && $extension -> edition) {
                             $editionName = $extension->edition;
                         }
                         $item -> installedVersion   = $extension -> version;
-                    }
-                }
-
-                if($pProduces = $item -> pProduces) {
-                    if(isset($pProduces -> {$editionName}) && $pProduces -> {$editionName}) {
-                        $item->pProduce = $pProduces->{$editionName};
                     }
                 }
             }
@@ -834,8 +754,7 @@ class AddonModel extends AdminModel implements WorkflowModelInterface
                 }
             }
 
-            if($addonId = $input -> getInt('id')){
-
+            if ($addonId = $input -> getInt('id')) {
                 $user       = Factory::getApplication()->getIdentity();
 
                 if(!$user->authorise('core.edit', 'com_tz_portfolio.addon.'.$addonId)){
@@ -914,11 +833,26 @@ class AddonModel extends AdminModel implements WorkflowModelInterface
         return $manifestCache;
     }
 
+    public function getDataServer() {
+        if (!empty($this->getState('data_server'))) {
+            return $this->getState('data_server');
+        }
+        $xmlTag = match ($this->getName()) {
+            'addon' => 'addonurl',
+            'style' => 'templateurl',
+            default => 'extensionurl'
+        };
+
+        $url    = AddonDatasHelper::getUrlFromServer($xmlTag);
+        $response = TZ_PortfolioHelper::getDataFromServer($url);
+        $data   = \json_decode($response -> body);
+        $this->setState('data_server', $data);
+        return $data;
+    }
+
     protected function __get_extensions_installed(&$update = array(), $model_type = 'Addons',
                                                   $model_prefix = 'Administrator', &$limit_start = 0){
         $limit  = 9;
-        $total  = 0;
-        $items  = false;
 
         if(strtolower($model_type) == 'extensions'){
             // Get update data
@@ -938,101 +872,16 @@ class AddonModel extends AdminModel implements WorkflowModelInterface
             $db -> setQuery($query);
 
             $items  = $db -> loadObjectList();
-
-            $query -> clear('select');
-            $query -> select('COUNT(extension_id)');
-            $db -> setQuery($query);
-            $total  = $db -> loadResult();
-        }else {
-//            $model = JModelLegacy::getInstance($model_type, $model_prefix, array('ignore_request' => true));
-
-//            $model  = Factory::getApplication()->bootComponent('tz_portfolio')
-//                ->getMVCFactory()->createModel($model_type, 'Administrator');
+        } else {
             $model  = $this -> getMVCFactory()->createModel($model_type, $model_prefix);
 
             $model->setState('filter.status', 3);
             $model->setState('list.start', $limit_start);
             $model->setState('list.limit', $limit);
             $items = $model -> getItems();
-
-            $total  = $model -> getTotal();
         }
 
-        if(!empty($items)){
-
-            $url    = $this -> getUrlFromServer();
-
-            if(!$url){
-                return false;
-            }
-
-            $params         = $this -> getState('params');
-
-            // Get data from server
-            $edition = '';
-            if (COM_TZ_PORTFOLIO_EDITION == 'commercial' && $apiKey = $params->get('token_key')) {
-                $edition = '&token_key=' . $apiKey;
-            }
-            $url .= $edition;
-
-            $url    = str_replace('format=list', 'format=item', $url);
-
-            foreach($items as $item){
-
-                $_url   = $url;
-                if(isset($item -> folder) && !empty($item -> folder)) {
-                    $_url .= '&type=' . $item->folder;
-                }
-                $_url  .= '&element='.$item -> element;
-                $response = TZ_PortfolioHelper::getDataFromServer($_url);
-
-                if(!$response){
-                    continue;
-                }
-
-                $data   = json_decode($response -> body);
-
-                if(!$data){
-                    continue;
-                }
-
-                $sitem  = $data -> item;
-
-                $pProduct   = '';
-                if(isset($sitem -> pProduces) && !empty($sitem -> pProduces) && isset($sitem -> pProduces -> pProduce)) {
-                    $pProduct = $sitem -> pProduces -> pProduce;
-                }
-
-                $version    = '';
-                if(isset($item -> version) && !empty($item -> version)){
-                    $version    = $item -> version;
-                }else{
-                    if (strlen($item -> manifest_cache))
-                    {
-                        $manifest = json_decode($item -> manifest_cache);
-                        if(!empty($manifest) && isset($manifest -> version) && !empty($manifest -> version)) {
-                            $version = $manifest->version;
-                        }
-                    }
-                }
-
-                // Extension has update
-                if(!empty($pProduct) && version_compare( $pProduct -> pVersion, $version, '>')){
-                    $update[]   = $sitem -> id;
-                }
-
-            }
-
-            $limit_start    += $limit;
-            if($limit_start < $total){
-                $this -> __get_extensions_installed($update, $model_type, $model_prefix, $limit_start);
-            }
-
-            return $update;
-        }
-
-        return array();
-
+        return $items;
     }
 
 

@@ -79,4 +79,60 @@ class AddonDatasHelper{
 
         return $result;
     }
+
+    public static function getUrlFromServer($xmlTag = 'addonurl', $json = true) : string
+    {
+        if(!$xmlTag){
+            return false;
+        }
+
+        $url    = false;
+
+        // Get update data
+        $xml        = TZ_PortfolioHelper::getXMLManifest();
+        if($updateServer = $xml -> updateservers){
+            if(isset($updateServer -> server) && $updateServer -> server){
+
+                foreach ($updateServer -> server as $server){
+                    if($responseUpdate = TZ_PortfolioHelper::getDataFromServer((string) $server)){
+                        $xmlUpdate  = simplexml_load_string( $responseUpdate -> body);
+
+                        if($update = $xmlUpdate -> xpath('update['.((int) $server['pirority']).']')) {
+                            $update = $update[0];
+                            if(isset($update -> listupdate)) {
+                                $listUpdate = $update -> listupdate;
+                                if(isset($listUpdate -> {$xmlTag}) && $listUpdate -> {$xmlTag}){
+                                    $url    = (string) $listUpdate -> {$xmlTag};
+                                }
+                            }
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        if ($url && !$json) {
+            $url = preg_replace('/\?format=json/', '', $url);
+        }
+        return $url;
+    }
+
+    public static function getAddonServerData($name, $type, $data = null) : object|false
+    {
+        if(!$data){
+            $url        = self::getUrlFromServer();
+            $response   = TZ_PortfolioHelper::getDataFromServer($url);
+            $data       = \json_decode($response -> body);
+        }
+        foreach ($data->items as $item){
+            $tmp = explode('-', $item -> produce_code);
+            if (is_array($tmp) && count($tmp) == 2) {
+                list($element, $folder) = $tmp;
+                if($element == $name && $folder == $type){
+                    return $item;
+                }
+            }
+        }
+        return false;
+    }
 }

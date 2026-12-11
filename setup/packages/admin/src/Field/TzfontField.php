@@ -69,7 +69,7 @@ class TzfontField extends FormField
             HTMLHelper::_('select.option', 'Lucida Console', 'Lucida Console')
         );
 
-        $plugin_path   = JPATH_ROOT . '/media/com_tz_portfolio/assets/vendor/webfonts.json';
+        $plugin_path   = JPATH_ROOT . '/media/com_tz_portfolio/assets/vendor/googlefont/webfonts.json';
         $json = @file_get_contents( $plugin_path );
 
         $webfonts   = json_decode($json);

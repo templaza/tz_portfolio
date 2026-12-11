@@ -65,7 +65,7 @@ function tzGetDatas(){
 }');
 ?>
 
-<form action="<?php echo Route::_('index.php?option=com_tz_portfolio_plus&view=articles&layout=modal&tmpl=component&function='
+<form action="<?php echo Route::_('index.php?option=com_tz_portfolio&view=articles&layout=modal&tmpl=component&function='
     .$function.($isMultiple?'&ismultiple=true':'').'&'.Session::getFormToken().'=1');?>"
       method="post" name="adminForm" id="adminForm" class="tpContainer">
     <?php if($isMultiple){?>

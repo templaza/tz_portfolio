@@ -62,7 +62,8 @@ $wa -> addInlineScript('(function($){
     .Text::_('COM_TZ_PORTFOLIO_INSTALLING').'</span>",
                 "installedHtml" : "<span class=\\"installed\\"><span class=\\"fas fa-check\\"></span> '
     .Text::_('COM_TZ_PORTFOLIO_INSTALLED').'</span>"
-            }
+            },
+            "view":"style"
         });
     });
 })(jQuery);', ['position' => 'after'], [], ['com_tz_portfolio.server-list']);
