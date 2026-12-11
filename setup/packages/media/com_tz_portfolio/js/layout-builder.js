@@ -448,7 +448,7 @@ dialog textarea{width:100%;height:46vh;font:12px/1.5 ui-monospace,SFMono-Regular
       margin: r.margin || "",
       padding: r.padding || ""
     });
-    row.columns = mergeStackedColumns((r.children || []).map(migrateColumnV1));
+    row.columns = (r.children || []).map(migrateColumnV1);
     return row;
   }
   function migrateColumnV1(c) {
@@ -467,19 +467,6 @@ dialog textarea{width:100%;height:46vh;font:12px/1.5 ui-monospace,SFMono-Regular
     if (c.type && c.type !== "none") col.items.push(createElement(c.type));
     (c.children || []).forEach((child) => col.items.push(migrateRowV1(child)));
     return col;
-  }
-  function mergeStackedColumns(cols) {
-    const plain = (c) => BP_KEYS.every((k) => !c.width[k] || c.width[k] === "1-1") && !c.settings.class && BP_KEYS.every((k) => !c.settings.hidden[k]) && c.items.every((i) => i.type === "element");
-    const out = [];
-    cols.forEach((c) => {
-      const prev = out[out.length - 1];
-      if (prev && plain(prev) && plain(c)) prev.items.push(...c.items);
-      else out.push(c);
-    });
-    out.forEach((c) => {
-      if (plain(c)) c.width = { ...emptyWidths(), xs: "1-1" };
-    });
-    return out;
   }
   function normalizeLayout(input) {
     let data = input;
@@ -860,6 +847,22 @@ dialog textarea{width:100%;height:46vh;font:12px/1.5 ui-monospace,SFMono-Regular
     }
     set layout(v) {
       this.store ? this.store.replace(v) : this.setAttribute("value", typeof v === "string" ? v : JSON.stringify(v));
+    }
+    // Form-associated element API; Joomla's form validator reads element.form, .name and .type on every form control.
+    get form() {
+      return this._internals?.form ?? this.closest("form");
+    }
+    get name() {
+      return this.getAttribute("name") || "";
+    }
+    get type() {
+      return this.localName;
+    }
+    get validity() {
+      return this._internals?.validity;
+    }
+    checkValidity() {
+      return this._internals?.checkValidity?.() ?? true;
     }
     get value() {
       return this.store ? serialize(this.store.layout) : this.getAttribute("value") || "";

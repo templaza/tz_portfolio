@@ -142,7 +142,7 @@ function migrateRowV1(r) {
         margin: r.margin || '',
         padding: r.padding || '',
     });
-    row.columns = mergeStackedColumns((r.children || []).map(migrateColumnV1));
+    row.columns = (r.children || []).map(migrateColumnV1);
     return row;
 }
 
@@ -162,24 +162,6 @@ function migrateColumnV1(c) {
     if (c.type && c.type !== 'none') col.items.push(createElement(c.type));
     (c.children || []).forEach(child => col.items.push(migrateRowV1(child)));
     return col;
-}
-
-/**
- * v1 needed one full-width column per element to stack them (e.g. date, author, hits…).
- * Consecutive columns like that become one column holding the elements in order.
- */
-function mergeStackedColumns(cols) {
-    const plain = c => BP_KEYS.every(k => !c.width[k] || c.width[k] === '1-1')
-        && !c.settings.class && BP_KEYS.every(k => !c.settings.hidden[k])
-        && c.items.every(i => i.type === 'element');
-    const out = [];
-    cols.forEach(c => {
-        const prev = out[out.length - 1];
-        if (prev && plain(prev) && plain(c)) prev.items.push(...c.items);
-        else out.push(c);
-    });
-    out.forEach(c => { if (plain(c)) c.width = { ...emptyWidths(), xs: '1-1' }; });
-    return out;
 }
 
 /** Accept v1 (array), v2 (object) or JSON strings of either. */

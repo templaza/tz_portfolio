@@ -122,7 +122,7 @@ class LayoutBuilderHelper
                 $columns[] = self::migrateColumnV1($c);
             }
         }
-        $row['columns'] = self::mergeStackedColumns($columns);
+        $row['columns'] = $columns;
 
         return $row;
     }
@@ -157,45 +157,6 @@ class LayoutBuilderHelper
         }
 
         return $col;
-    }
-
-    /**
-     * v1 needed one full-width column per element to stack them (date, author, hits…).
-     * Consecutive columns like that become one column that holds the elements in order.
-     */
-    protected static function mergeStackedColumns(array $cols): array
-    {
-        $plain = static function (array $c): bool {
-            foreach (self::BREAKPOINTS as $bp) {
-                if (($c['width'][$bp] !== '' && $c['width'][$bp] !== '1-1') || $c['settings']['hidden'][$bp]) {
-                    return false;
-                }
-            }
-            foreach ($c['items'] as $item) {
-                if ($item['type'] !== 'element') {
-                    return false;
-                }
-            }
-
-            return $c['settings']['class'] === '';
-        };
-
-        $out = [];
-        foreach ($cols as $c) {
-            $last = count($out) - 1;
-            if ($last >= 0 && $plain($out[$last]) && $plain($c)) {
-                $out[$last]['items'] = array_merge($out[$last]['items'], $c['items']);
-            } else {
-                $out[] = $c;
-            }
-        }
-        foreach ($out as &$c) {
-            if ($plain($c)) {
-                $c['width'] = array_merge(self::emptyWidths(), ['xs' => '1-1']);
-            }
-        }
-
-        return $out;
     }
 
     /** "hidden-xs visible-lg …" → hidden flags; unknown tokens stay as classes. */

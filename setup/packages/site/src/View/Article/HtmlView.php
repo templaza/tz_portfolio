@@ -726,6 +726,11 @@ class HtmlView extends BaseHtmlView
             return '';
         }
 
+        // One element prints as before; several get a block each so they stack (or line up when in-line).
+        if(count($items) > 1){
+            $items  = array_map(function($html){ return '<div class="tpp-item">'.$html.'</div>'; }, $items);
+        }
+
         $s      = $column['settings'];
         $class  = trim(preg_replace('/\s+/', ' ', LayoutBuilderHelper::widthClasses($column['width'])
             .' '.$s['class'].' '.LayoutBuilderHelper::hiddenClasses($s['hidden'])));

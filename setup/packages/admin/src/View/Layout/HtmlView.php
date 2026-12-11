@@ -102,6 +102,36 @@ class HtmlView extends BaseHtmlView
         Text::script('JGLOBAL_VALIDATION_FORM_FAILED');
     }
 
+    protected function addToolbar(){
+
+        Factory::getApplication()->input->set('hidemainmenu', true);
+
+        $user   = $this->getCurrentUser();
+        $isNew  = ($this -> item -> id == 0);
+        $canDo  = ContentHelper::getActions('com_tz_portfolio');
+
+        ToolBarHelper::title(Text::sprintf('COM_TZ_PORTFOLIO_TEMPLATES_MANAGER_TASK',
+            Text::_(($isNew)?'COM_TZ_PORTFOLIO_PAGE_ADD_TEMPLATE':'COM_TZ_PORTFOLIO_PAGE_EDIT_TEMPLATE')), 'palette');
+
+        if ($canDo->get('core.edit')) {
+            ToolbarHelper::apply($this -> getName().'.apply');
+            ToolbarHelper::save($this -> getName().'.save');
+        }
+
+        // If checked out, we can still save
+        if (!$isNew && $user->authorise('core.edit.state', 'com_tz_portfolio')) {
+            ToolbarHelper::save2copy($this -> getName().'.save2copy');
+        }
+
+        ToolbarHelper::cancel($this -> getName().'.cancel',Text::_('JTOOLBAR_CLOSE'));
+
+        ToolbarHelper::help('JHELP_CONTENT_ARTICLE_MANAGER',false,
+            'https://tzportfolio.com/document/administration/32-how-to-use-template-styles-in-tz-portfolio-plus.html?tmpl=component');
+
+        TZ_PortfolioToolbarHelper::customHelp('https://www.youtube.com/channel/UCrLN8LMXTyTahwDKzQ-YOqg/videos'
+            ,'COM_TZ_PORTFOLIO_VIDEO_TUTORIALS', 'youtube', 'youtube');
+    }
+
     /** Elements the builder offers: core types and content add-ons, as {value, text, group}. */
     protected function getBuilderElements(): array
     {

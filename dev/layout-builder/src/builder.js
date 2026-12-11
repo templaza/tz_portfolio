@@ -60,6 +60,12 @@ export class TzpLayoutBuilder extends HTMLElement {
     /* ================= public API ================= */
     get layout() { return this.store?.layout; }
     set layout(v) { this.store ? this.store.replace(v) : this.setAttribute('value', typeof v === 'string' ? v : JSON.stringify(v)); }
+    // Form-associated element API; Joomla's form validator reads element.form, .name and .type on every form control.
+    get form() { return this._internals?.form ?? this.closest('form'); }
+    get name() { return this.getAttribute('name') || ''; }
+    get type() { return this.localName; }
+    get validity() { return this._internals?.validity; }
+    checkValidity() { return this._internals?.checkValidity?.() ?? true; }
     get value() { return this.store ? serialize(this.store.layout) : (this.getAttribute('value') || ''); }
 
     _sync() {
