@@ -90,6 +90,50 @@ class TZ_PortfolioInstaller extends Installer
         return self::$instances[$basepath];
     }
 
+    /**
+     * Older major versions of TZ Portfolio whose add-ons and styles still work with the
+     * current major version (component major => list of add-on target majors).
+     * TZ Portfolio 5 keeps the v4 add-on API, so add-ons built for "4.*" can be installed.
+     *
+     * @var array
+     */
+    protected static array $compatibleMajors = array(
+        '5' => array('4'),
+    );
+
+    /**
+     * Check if the version declared in an add-on/style manifest
+     * (<tpTargetPlatform name="com_tz_portfolio" version="4.*"/>) supports the installed component version.
+     *
+     * @param   string  $platformVersion  Version pattern from the manifest, e.g. "4.*" or "5".
+     * @param   string  $compVersion      Installed component version, e.g. "5.0.0".
+     *
+     * @return  bool
+     */
+    public static function isPlatformVersionSupported($platformVersion, $compVersion): bool
+    {
+        $platformVersion    = trim((string) $platformVersion);
+        $compVersion        = trim((string) $compVersion);
+
+        if ($platformVersion === '') {
+            return true;
+        }
+
+        // The manifest version is a prefix with "*" wildcards, e.g. "4.*" matches "4.1.2"
+        $pattern    = '/^' . str_replace('\*', '.*', preg_quote($platformVersion, '/')) . '/';
+
+        if (preg_match($pattern, $compVersion)) {
+            return true;
+        }
+
+        // Accept add-ons built for an older major version that is still compatible
+        $platformMajor  = strtok($platformVersion, '.');
+        $compMajor      = strtok($compVersion, '.');
+
+        return isset(static::$compatibleMajors[$compMajor])
+            && in_array($platformMajor, static::$compatibleMajors[$compMajor], true);
+    }
+
     public function install($path = null): false
     {
         if ($path && is_dir($path))
@@ -132,7 +176,7 @@ class TZ_PortfolioInstaller extends Installer
 
             if(!empty($platFormVersion)) {
 
-                if(!preg_match('/^' . $platFormVersion . '/', $compVersion)){
+                if(!static::isPlatformVersionSupported($platFormVersion, $compVersion)){
                     $app -> enqueueMessage(sprintf(Text::_('This add-on not supported for this component version %s'),
                         $compVersion), 'error');
                     return false;
