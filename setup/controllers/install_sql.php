@@ -240,18 +240,30 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
     }
 
     public function addDefaultStylePreset(){
-        $db = Factory::getDbo();
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
 
         // Insert default template
         $template_sql   = 'SELECT COUNT(*) FROM #__tz_portfolio_plus_templates';
         $db -> setQuery($template_sql);
 
         if(!$db -> loadResult()){
+            // On a fresh install the media folder is copied later: the "system" style step creates the layout then.
             $def_file   = JPATH_ROOT.'/media/com_tz_portfolio/style/default.json';
             if(file_exists($def_file)){
-                $def_value      = file_get_contents($def_file);
-                $template_sql2  = 'INSERT IGNORE INTO `#__tz_portfolio_plus_templates`(`id`, `title`, `home`, `params`) VALUES(1, \'system - Default\', \'1\',\''.$def_value.'\')';
-                $db -> setQuery($template_sql2);
+                $def_value  = file_get_contents($def_file);
+                $template   = 'system';
+                $title      = 'system - Default';
+                $params     = '{"layout":"default","use_single_layout_builder":"1","date_format":"l, d F Y H:i","load_style":"0"}';
+
+                $query  = $db -> getQuery(true)
+                    -> insert($db -> quoteName('#__tz_portfolio_plus_templates'))
+                    -> columns($db -> quoteName(array('id', 'template', 'title', 'home', 'protected', 'layout', 'params')))
+                    -> values('1, :template, :title, 1, 1, :layout, :params')
+                    -> bind(':template', $template)
+                    -> bind(':title', $title)
+                    -> bind(':layout', $def_value)
+                    -> bind(':params', $params);
+                $db -> setQuery($query);
                 $db -> execute();
             }
         }
