@@ -29,6 +29,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Menu\SiteMenu;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Response\JsonResponse;
+use Joomla\Utilities\ArrayHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Model\PortfolioModel;
 
 // no direct access
@@ -60,9 +61,8 @@ class PortfolioController extends BaseController
         $data['uid']            = $this->input -> getInt('uid');
         $data['tid']            = $this->input -> getInt('tid');
         $data['tagAlias']       = $this->input -> getString('tagAlias');
-        $data['shownIds']       = $this->input -> get('shownIds', array(), 'array');
-        $data['shownIds']       = array_unique($data['shownIds']);
-        $data['shownIds']       = array_filter($data['shownIds']);
+        $data['shownIds']       = ArrayHelper::toInteger($this->input -> get('shownIds', array(), 'array'));
+        $data['shownIds']       = array_values(array_unique(array_filter($data['shownIds'])));
         $data['fields']         = $this->input -> get('fields', array(), 'array');
         $data['searchword']     = $this->input -> getString('searchword');
         $data['igCatId']        = $this->input -> get('igCatId');

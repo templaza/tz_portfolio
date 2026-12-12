@@ -215,8 +215,8 @@ class SearchModel extends ListModel
             if ($fields = $input->get('fields', array(), 'array')) {
                 if (count($fields)) {
                     $fields = array_filter($fields);
-                    $fieldIds = array_keys($fields);
-                    $fieldIds = array_unique($fieldIds);
+                    $fieldIds = ArrayHelper::toInteger(array_keys($fields));
+                    $fieldIds = array_unique(array_filter($fieldIds));
 
                     if ($extraFields = ExtraFieldsFrontHelper::getExtraFieldObjectById($fieldIds)) {
                         $where = array();

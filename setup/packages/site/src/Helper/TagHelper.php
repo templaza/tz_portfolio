@@ -30,6 +30,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Router\Route;
 use Joomla\Registry\Registry;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Utilities\ArrayHelper;
 
 class TagHelper{
     protected static $cache = array();
@@ -105,7 +106,7 @@ class TagHelper{
 
         if(isset($options['filter.igTagId']) && !empty($options['filter.igTagId'])){
             if(is_array($options['filter.igTagId'])){
-                $query -> where('t.id NOT IN('.implode(',', $options['filter.igTagId']).')');
+                $query -> where('t.id NOT IN('.implode(',', ArrayHelper::toInteger($options['filter.igTagId'])).')');
             }else{
                 $query -> where('t.id <> '.((int)$options['filter.igTagId']));
             }

@@ -26,6 +26,7 @@ namespace TemPlaza\Component\TZ_Portfolio\Site\Helper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Router\Route;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Utilities\ArrayHelper;
 
 class CategoriesHelper{
     protected static $cache = array();
@@ -76,7 +77,7 @@ class CategoriesHelper{
                     }
                     if(isset($config['filter.igCatId']) && !empty($config['filter.igCatId'])){
                         if(is_array($config['filter.igCatId'])){
-                            $query -> where('c.id NOT IN('.implode(',', $config['filter.igCatId']).')');
+                            $query -> where('c.id NOT IN('.implode(',', ArrayHelper::toInteger($config['filter.igCatId'])).')');
                         }else{
                             $query -> where('c.id <> '.((int)$config['filter.igCatId']));
                         }
@@ -173,7 +174,7 @@ class CategoriesHelper{
                     }
                     if(isset($config['filter.igCatId']) && !empty($config['filter.igCatId'])){
                         if(is_array($config['filter.igCatId'])){
-                            $query -> where('c.id NOT IN('.implode(',', $config['filter.igCatId']).')');
+                            $query -> where('c.id NOT IN('.implode(',', ArrayHelper::toInteger($config['filter.igCatId'])).')');
                         }else{
                             $query -> where('c.id <> '.((int)$config['filter.igCatId']));
                         }
@@ -387,7 +388,7 @@ class CategoriesHelper{
             }
             if(isset($config['filter.igCatId']) && !empty($config['filter.igCatId'])){
                 if(is_array($config['filter.igCatId'])){
-                    $query -> where('c.id NOT IN('.implode(',', $config['filter.igCatId']).')');
+                    $query -> where('c.id NOT IN('.implode(',', ArrayHelper::toInteger($config['filter.igCatId'])).')');
                 }else{
                     $query -> where('c.id <> '.((int)$config['filter.igCatId']));
                 }

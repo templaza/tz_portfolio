@@ -641,6 +641,11 @@ class ExtraFieldsFrontHelper{
                 }
 
                 if (is_array($fieldId)) {
+                    $fieldId    = array_filter(ArrayHelper::toInteger($fieldId));
+                    if (!count($fieldId)) {
+                        self::$cache[$storeId] = false;
+                        return false;
+                    }
                     $query->where('field.id IN('.implode(',', $fieldId).')');
                 } else {
                     $query->where('field.id = ' . (int) $fieldId);
