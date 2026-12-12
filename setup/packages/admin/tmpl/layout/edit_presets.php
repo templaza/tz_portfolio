@@ -35,45 +35,41 @@ $group  = 'presets';
 /** @var \Joomla\CMS\WebAsset\WebAssetManager $wa */
 $wa = $this->document->getWebAssetManager();
 
+// Preset actions post to LayoutController (task "layout.*"); the dialogs are Bootstrap 5 modals.
+$wa -> useScript('bootstrap.modal');
 $wa -> addInlineScript('
-    (function($){
-        $(document).ready(function(){
-            $(".load-preset").on("click", function(e){
-                e.stopPropagation();
-                e.preventDefault();
-                $("#loadPreset").modal("toggle");
-                var $thisPreset = $(this);
-                $("#loadPresetAccept").click(function(e){
-                    $("#jform_preset").val($thisPreset.attr("data-preset"));
-                    Joomla.submitbutton("template_style.loadpreset");
+    document.addEventListener("DOMContentLoaded", function(){
+        var input   = document.getElementById("jform_preset");
+        var pending = "";
+        var submit  = function(task, preset){
+            if(input){
+                input.value = preset || "";
+            }
+            Joomla.submitbutton(task);
+        };
+        var openModal = function(id){
+            var el = document.getElementById(id);
+            if(el && window.bootstrap && bootstrap.Modal){
+                bootstrap.Modal.getOrCreateInstance(el).show();
+            }
+        };
+        var on = function(selector, handler){
+            document.querySelectorAll(selector).forEach(function(el){
+                el.addEventListener("click", function(e){
+                    e.preventDefault();
+                    e.stopPropagation();
+                    handler(el);
                 });
             });
-            $(".removepreset").on("click", function(e){
-                e.stopPropagation();
-                e.preventDefault();
-                $("#removePreset").modal("toggle");
-                var $thisPreset = $(this);
-                $("#removePresetAccept").click(function(e){
-                    $("#jform_preset").val($thisPreset.attr("data-preset"));
-                    Joomla.submitbutton("template_style.removepreset");
-                });
-            });
-            $("#upload-preset-submit").on("click", function(e){
-                e.stopPropagation();
-                e.preventDefault();
-                var $thisPreset = $(this);                
-                $("#jform_preset").val($thisPreset.attr("data-preset"));
-                Joomla.submitbutton("template_style.uploadpreset");
-            });
-            $(".downloadpreset").on("click", function(e){
-                e.stopPropagation();
-                e.preventDefault();
-                var $thisPreset = $(this);                
-                $("#jform_preset").val($thisPreset.attr("data-preset"));
-                Joomla.submitbutton("template_style.downloadpreset");
-            });
-        });
-    })(jQuery);
+        };
+
+        on(".load-preset", function(el){ pending = el.dataset.preset; openModal("loadPreset"); });
+        on(".removepreset", function(el){ pending = el.dataset.preset; openModal("removePreset"); });
+        on(".downloadpreset", function(el){ submit("layout.downloadpreset", el.dataset.preset); });
+        on("#loadPresetAccept", function(){ submit("layout.loadpreset", pending); });
+        on("#removePresetAccept", function(){ submit("layout.removepreset", pending); });
+        on("#upload-preset-submit", function(){ submit("layout.uploadpreset", ""); });
+    });
 ');
 ?>
 <div class="row-fluid">
@@ -134,7 +130,7 @@ if($presets = $this -> presets):
                 <div class="preset-bar">
                     <div class="preset-bar-table">
                         <div class="preset-bar-table-cell">
-                            <span data-preset="<?php echo $preset -> name;?>" data-target="#loadPreset" data-toggle="modal" data-bs-toggle="modal"
+                            <span data-preset="<?php echo $preset -> name;?>" role="button"
                                   class="load-preset btn btn-warning btn-small btn-sm"><?php echo Text::_('COM_TZ_PORTFOLIO_LOAD_PRESET');?></span>
                             <?php if(isset($preset -> doc_link) && $preset -> doc_link){ ?>
                                 <a target="_blank" class="btn btn-primary btn-small btn-sm"
@@ -152,11 +148,10 @@ if($presets = $this -> presets):
             <div class="preset-bottom">
                 <h3 class="preset-name hasTooltip" data-placement="bottom" title="<?php echo $preset -> name;?>"><?php echo $preset -> name;?></h3>
                 <div class="action">
-                    <span data-preset="<?php echo $preset -> name;?>"
+                    <span data-preset="<?php echo $preset -> name;?>" role="button"
                        title="<?php echo Text::_('COM_TZ_PORTFOLIO_DOWNLOAD_PRESET_DESCRIPTION');?>"
                        class="fas fa-download downloadpreset hasTooltip"></span>
-                    <i data-preset="<?php echo $preset -> name;?>" data-target="#removePreset" data-toggle="modal"
-                       data-bs-toggle="modal" data-bs-target="#removePreset"
+                    <i data-preset="<?php echo $preset -> name;?>" role="button"
                        title="<?php echo Text::_('COM_TZ_PORTFOLIO_REMOVE_PRESET_DESCRIPTION');?>"
                        class="fas fa-times removepreset hasTooltip"></i>
                 </div>
