@@ -414,7 +414,7 @@ class AddonModel extends AdminModel implements WorkflowModelInterface
 
             if(!empty($platFormVersion)) {
 
-                if(!preg_match('/^' . $platFormVersion . '/', $compVersion)){
+                if(!TZ_PortfolioInstaller::isPlatformVersionSupported($platFormVersion, $compVersion)){
                     $app -> enqueueMessage(sprintf(Text::_('This add-on not supported for this component version %s'),
                         $compVersion), 'error');
                     return false;
