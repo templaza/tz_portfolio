@@ -91,7 +91,7 @@ class FilterHelper
                 }
             }
         }else{
-            $_options   = HTMLHelper::_('tzcategory.options', 'com_tz_portfolio_plus',array('filter.published' => 1));
+            $_options   = HTMLHelper::_('tzcategory.options', 'com_tz_portfolio',array('filter.published' => 1));
 
             $options    = array_merge($options, $_options);
         }
