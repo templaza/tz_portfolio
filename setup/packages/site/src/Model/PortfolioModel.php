@@ -109,10 +109,13 @@ class PortfolioModel extends ListModel
         $this -> setState('filter.searchword', $app->input->getString('searchword'));
         $this -> setState('filter.fields', $app -> input -> get('fields', array(), 'array'));
 
-        $this -> setState('filter.shownIds', $app -> input -> get('shownIds', array(), 'array'));
+        $shownIds   = ArrayHelper::toInteger($app -> input -> get('shownIds', array(), 'array'));
+        $this -> setState('filter.shownIds', array_values(array_unique(array_filter($shownIds))));
 
-        $this -> setState('filter.igCatId', $app -> input -> get('igCatId'));
-        $this -> setState('filter.igTagId', $app -> input -> get('igTagId'));
+        $igCatId    = $app -> input -> get('igCatId', null, 'raw');
+        $igTagId    = $app -> input -> get('igTagId', null, 'raw');
+        $this -> setState('filter.igCatId', is_array($igCatId) ? ArrayHelper::toInteger($igCatId) : (int) $igCatId);
+        $this -> setState('filter.igTagId', is_array($igTagId) ? ArrayHelper::toInteger($igTagId) : (int) $igTagId);
 
         $articleOrderDate	= $params->get('order_date', 'created');
 
@@ -248,7 +251,8 @@ class PortfolioModel extends ListModel
         }
 
         // Filter by shownids
-        $shownIds = $this -> getState('filter.shownIds', array());
+        $shownIds = ArrayHelper::toInteger((array) $this -> getState('filter.shownIds', array()));
+        $shownIds = array_filter($shownIds);
         if(count($shownIds)){
             $query -> where('c.id NOT IN( '.implode(',', $shownIds).')');
         }
@@ -267,8 +271,8 @@ class PortfolioModel extends ListModel
         if ($fields = $this->getState('filter.fields')) {
             if (count($fields)) {
                 $fields = array_filter($fields);
-                $fieldIds = array_keys($fields);
-                $fieldIds = array_unique($fieldIds);
+                $fieldIds = ArrayHelper::toInteger(array_keys($fields));
+                $fieldIds = array_unique(array_filter($fieldIds));
 
                 if ($extraFields = ExtraFieldsFrontHelper::getExtraFieldObjectById($fieldIds)) {
                     $where = array();
@@ -637,7 +641,7 @@ class PortfolioModel extends ListModel
         $this -> setState('filter.userId',$uid);
         $this -> setState('filter.tagId',$tagid);
         $this -> setState('filter.tagAlias',$data['tagAlias']);
-        $this -> setState('filter.shownIds',$data['shownIds']);
+        $this -> setState('filter.shownIds', array_values(array_filter(ArrayHelper::toInteger((array) $data['shownIds']))));
         $this -> setState('filter.fields',$data['fields']);
         $this -> setState('filter.searchword',$searchword);
         $this -> setState('filter.igCatId',$igCatId_filter);
