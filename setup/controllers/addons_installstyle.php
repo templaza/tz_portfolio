@@ -97,7 +97,7 @@ class TZ_PortfolioSetupControllerAddons_InstallStyle extends TZ_PortfolioSetupCo
 	}
 
 	/**
-	 * Make "<style> - Default" the default layout after a fresh install and give it the default layout builder
+	 * Make the style's default layout ("<style> - Default") the default layout after a fresh install and give it the default layout builder
 	 * structure when it has none, so the site renders articles with it.
 	 */
     protected function setDefaultStyle($style){
@@ -110,9 +110,10 @@ class TZ_PortfolioSetupControllerAddons_InstallStyle extends TZ_PortfolioSetupCo
             -> select($db -> quoteName(array('id', 'layout')))
             -> from($db -> quoteName('#__tz_portfolio_plus_templates'))
             -> where($db -> quoteName('template').' = :template')
-            -> where($db -> quoteName('title').' = :title')
             -> bind(':template', $style)
             -> bind(':title', $title)
+            // The title is translated by the style installer, so prefer "<style> - Default" but fall back to the oldest layout
+            -> order('CASE WHEN '.$db -> quoteName('title').' = :title THEN 0 ELSE 1 END ASC')
             -> order($db -> quoteName('id').' ASC');
         $db -> setQuery($query, 0, 1);
 
