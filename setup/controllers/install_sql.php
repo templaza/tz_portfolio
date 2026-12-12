@@ -113,10 +113,40 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
         // lets fix the created_by id
         $this->fixArticlesAuthorId();
 
+        // Fix extension of categories (E.g: default "Uncategorised" category)
+        $this -> fixCategoriesExtension();
+
         $this -> addDefaultStylePreset();
 
         $this->setInfo(Text::sprintf('COM_TZ_PORTFOLIO_INSTALLATION_SQL_EXECUTED_SUCCESS', $total), true);
         return $this->output();
+    }
+
+    /**
+     * Set extension of categories to com_tz_portfolio.
+     * Old sample sql created the default "Uncategorised" category with extension com_tz_portfolio_plus,
+     * so it was not listed in TZ Portfolio.
+     * Skip when TZ Portfolio Plus is still installed because it shares this table.
+     */
+    public function fixCategoriesExtension()
+    {
+        if(file_exists(JPATH_ADMINISTRATOR.'/components/com_tz_portfolio_plus/tz_portfolio_plus.xml')){
+            return;
+        }
+
+        $db     = Factory::getContainer()->get(DatabaseInterface::class);
+        $newExt = 'com_tz_portfolio';
+        $oldExt = 'com_tz_portfolio_plus';
+
+        $query  = $db -> getQuery(true);
+        $query -> update($db -> quoteName('#__tz_portfolio_plus_categories'));
+        $query -> set($db -> quoteName('extension').' = :newExt');
+        $query -> where($db -> quoteName('extension').' = :oldExt');
+        $query -> bind(':newExt', $newExt);
+        $query -> bind(':oldExt', $oldExt);
+
+        $db -> setQuery($query);
+        $db -> execute();
     }
 
     public function fixArticlesAuthorId()
