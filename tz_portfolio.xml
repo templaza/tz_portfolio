@@ -2,7 +2,7 @@
 <extension type="component" version="4.1" method="upgrade">
     <name>com_tz_portfolio</name>
     <author>TZ Portfolio</author>
-    <creationDate>November, 2026</creationDate>
+    <creationDate>December, 2026</creationDate>
     <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
     <license>GNU/GPL v3 or later http://www.gnu.org/licenses/gpl-3.0.html</license>
     <authorEmail>support@templaza.com</authorEmail>
@@ -19,7 +19,7 @@
     <youtubeUrl>https://www.youtube.com/channel/UCrLN8LMXTyTahwDKzQ-YOqg/videos</youtubeUrl>
     <tokenUrl>https://tzportfolio.com/blog/how-to-activate-tz-portfolio-pro.html</tokenUrl>
     <freelicenseUrl>https://tzportfolio.com/component/tz_envato_license/licenses.html</freelicenseUrl>
-    <version>4.1.2</version>
+    <version>5.0.0</version>
 
     <scriptfile>script.php</scriptfile>
 
