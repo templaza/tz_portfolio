@@ -1,5 +1,10 @@
 {
     "require": {
         "scssphp/scssphp": "^2.1"
+    },
+    "config": {
+        "platform": {
+            "php": "8.1.0"
+        }
     }
 }
