@@ -7,6 +7,7 @@ $tp-meta-selectors: '.tpp-item-created-by, .tpp-item-category, .tpp-item-parent-
 
 .tp-item-page,
 #portfolio,
+.tp-date-article,
 .tz_portfolio[id^="TzContent"] {
   --tp-accent: var(--cassiopeia-color-link, #2563eb);
   --tp-accent-soft: rgba(37, 99, 235, .08);

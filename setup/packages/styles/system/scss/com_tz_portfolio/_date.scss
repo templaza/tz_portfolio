@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Date view (articles grouped by month): a timeline of horizontal cards.
+   With "Article Columns" > 1 the items become vertical cards in a grid.
+   ========================================================================== */
+
+.tp-date-article {
+  color: var(--tp-text);
+
+  .page-heading,
+  .tp-category-title {
+    color: var(--tp-heading);
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+
+  /* ---------- First letter filter ---------- */
+  .tp-letters .uk-subnav {
+    gap: .375rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+
+    > li {
+      padding: 0;
+    }
+    > li > a {
+      min-width: 2.25rem;
+      justify-content: center;
+      padding: .3rem .6rem;
+      border: 1px solid var(--tp-border);
+      border-radius: 999px;
+      color: var(--tp-heading);
+      font-size: .8125rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    > li > a.uk-disabled {
+      color: var(--tp-muted);
+      opacity: .45;
+    }
+    > li.uk-active > a,
+    > li > a:not(.uk-disabled):hover {
+      border-color: var(--tp-accent);
+      background: var(--tp-accent);
+      color: #fff;
+    }
+  }
+
+  .tp-date-items {
+    padding-top: 0 !important;
+  }
+
+  /* ---------- Month heading ---------- */
+  .tp-date-group {
+    margin: 0;
+  }
+  .tp-date-group:not(:first-child) {
+    margin-top: 1rem;
+  }
+  .tp-date-heading {
+    display: flex !important;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1.5rem !important;
+    padding: 0 !important;
+    border: 0 !important;
+    color: var(--tp-heading) !important;
+    font-size: .8125rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+
+    &::before {
+      content: "";
+      flex: 0 0 auto;
+      width: .625rem;
+      height: .625rem;
+      border-radius: 50%;
+      background: var(--tp-accent);
+      box-shadow: 0 0 0 4px var(--tp-accent-soft);
+    }
+    &::after {
+      content: "";
+      flex: 1 1 auto;
+      height: 1px;
+      background: var(--tp-border);
+    }
+  }
+
+  /* ---------- Item: image on the left, text on the right ---------- */
+  .tp-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 2rem;
+    align-content: start;
+    margin: 0 0 2.5rem !important;
+    padding: 0;
+
+    > * {
+      grid-column: 1;
+      min-width: 0;
+    }
+  }
+  .tp-date-items:not(.tp-date-items--grid) .tp-item:has(> .tp-article-media) {
+    @media (min-width: 640px) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+
+      > * {
+        grid-column: 2;
+      }
+      > .tp-article-media {
+        grid-column: 1;
+        grid-row: 1 / span 12;
+        align-self: start;
+        margin: 0 !important;
+      }
+    }
+  }
+
+  .tp-article-media {
+    margin-bottom: 1.25rem !important;
+    overflow: hidden;
+    border-radius: var(--tp-radius);
+    background: var(--tp-surface);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .06);
+
+    a {
+      display: block;
+    }
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: var(--tp-card-ratio);
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+  }
+  .tp-item:hover .tp-article-media img {
+    transform: scale(1.04);
+  }
+
+  /* ---------- Title, meta, intro ---------- */
+  .tp-article-title {
+    margin: 0 0 .5rem;
+    color: var(--tp-heading);
+    font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.015em;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+
+  .tp-article-info {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+    margin: 0 0 .75rem !important;
+    color: var(--tp-muted);
+    font-size: .875rem;
+
+    > * {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    a {
+      color: var(--tp-heading);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--tp-accent);
+    }
+  }
+
+  .tp-introtext {
+    margin: 0 0 1rem;
+    color: var(--tp-text);
+    font-size: 1rem;
+    line-height: 1.65;
+
+    p {
+      margin: 0;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+    }
+  }
+
+  /* ---------- Extra fields: compact two-column details ---------- */
+  @include tp-extrafields(220px, .875rem);
+
+  .tp-extrafield__list {
+    margin: 0 0 1rem;
+    column-gap: 1.75rem;
+  }
+  .tp-extrafield__item {
+    padding: .55em 0;
+  }
+
+  /* ---------- Read more ---------- */
+  .tp-article-readmore {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    margin: 0 !important;
+    padding: 0;
+    color: var(--tp-accent);
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-transform: none;
+    text-decoration: none;
+    justify-self: start;
+
+    &::before {
+      display: none;
+    }
+    &::after {
+      content: "\2192";
+      transition: transform .2s ease;
+    }
+    &:hover,
+    &:focus {
+      color: var(--tp-heading);
+    }
+    &:hover::after {
+      transform: translateX(3px);
+    }
+  }
+
+  /* ---------- Several columns: vertical cards ---------- */
+  .tp-date-items--grid {
+    > .tp-date-group {
+      width: 100%;
+    }
+    .tp-item {
+      margin-bottom: 0 !important;
+    }
+  }
+
+  /* ---------- Pagination ---------- */
+  .tp-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--tp-border);
+
+    .tp-counter {
+      margin: 0;
+      color: var(--tp-muted);
+      font-size: .875rem;
+    }
+  }
+}
