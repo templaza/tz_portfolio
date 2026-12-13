@@ -93,9 +93,6 @@ class ModuleHelper extends JoomlaModuleHelper{
         if($tpTemplate){
             $tplParams  = $tpTemplate->params;
 
-            var_dump($tpTemplate);
-            die(__FILE__);
-
             $tpdefPath  = null;
             $tpPath     = null;
 
@@ -138,7 +135,6 @@ class ModuleHelper extends JoomlaModuleHelper{
 //                $docClone -> addStyleSheet(TZ_PortfolioUri::base(true) . '/templates/'
 //                    . $tpTemplate -> template . '/css/template.css', array('version' => 'auto'));
 
-//                var_dump($cssRelativePath);
 //                unset($docClone -> _styleSheets[TZ_PortfolioUri::base(true)
 //                    . '/css/style/elegant/style-fc36-f8ec2f40b743846bc9e1dd5edaf9e0ca.css']);
                 $docClone -> parse($docOptions);
@@ -283,20 +279,7 @@ class ModuleHelper extends JoomlaModuleHelper{
         $bPath = COM_TZ_PORTFOLIO_ADDON_PATH . '/' . $group . '/' . $name . '/'.$folder.'/'.$module
             .'/'. $cfglayout . '.php';
 
-//        var_dump('$bPath');
-//        var_dump($bPath);
-//        var_dump('$tPath');
-//        var_dump($tPath);
-//        var_dump('$mPath');
-//        var_dump($mPath);
-//        var_dump('$tpPath');
-//        var_dump($tpPath);
 //////        $bPath  = COM_TZ_PORTFOLIO_ADDON_PATH.'/'.$group.'/'.$name.
-////        var_dump(PathHelper::getModuleTmplPathOfAddOn($module, $group, $name, true));
-////        var_dump($folder);
-////        var_dump($module);
-////        var_dump($tpTemplate);
-//        die(__FILE__);
 
 //        if($files = Folder::files(COM_TZ_PORTFOLIO_SITE_HELPERS_PATH,'.php')){
 //            foreach ($files as $file){

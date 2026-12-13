@@ -35,6 +35,7 @@ use Joomla\Registry\Registry;
 use Joomla\Filesystem\Folder;
 use ScssPhp\ScssPhp\Compiler;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\CategoriesHelper;
 
 class TZ_PortfolioTemplate {
@@ -236,8 +237,14 @@ class TZ_PortfolioTemplate {
         }
         if($db = $table -> getDatabase()){
             $query  = $db -> getQuery(true);
+            $query -> select('*')
+                -> from($db -> quoteName('#__tz_portfolio_plus_templates'))
+                -> where($db -> quoteName('id').' = :id')
+                -> bind(':id', $id, ParameterType::INTEGER);
             $db -> setQuery($query);
-            $template   = $db -> loadObject();
+            if(!($template = $db -> loadObject())){
+                return false;
+            }
             if(is_string($template -> params)){
                 $_params = new Registry();
                 $_params -> loadString($template -> params);
