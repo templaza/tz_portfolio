@@ -1,13 +1,13 @@
 <?php
 /*------------------------------------------------------------------------
 
-# TZ Portfolio Plus Extension
+# TZ Portfolio Extension
 
 # ------------------------------------------------------------------------
 
 # Author:    DuongTVTemPlaza
 
-# Copyright: Copyright (C) 2011-2018 TZ Portfolio.com. All Rights Reserved.
+# Copyright: Copyright (C) 2011-2024 TZ Portfolio.com. All Rights Reserved.
 
 # @License - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
 
@@ -21,91 +21,94 @@
 
 -------------------------------------------------------------------------*/
 
+
 // no direct access
 defined('_JEXEC') or die;
 
-$params     = $this -> params;
-if($params -> get('show_about_author', 1) && ($author = $this -> authorAbout)){
-    $this -> document -> addStyleSheet(TZ_Portfolio_PlusUri::base(true).'/addons/user/profile/css/style.css',
-        array('version' => 'auto', 'relative' => true));
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Uri\Uri;
 
-    $avaName    =   '';
-    $arrName    =   explode(' ',$author -> name);
+$params = $this -> params;
+$author = $this -> authorAbout;
+$prefix = ''; // Options of the article view
 
-    for ($i=0; $i<count($arrName); $i++){
-        if ($word = trim($arrName[$i])) {
-            $avaName.=$word[0];
+if($author && $params -> get('show_'.$prefix.'about_author', 1)){
+    $initials   = '';
+    foreach (preg_split('/\s+/u', trim($author -> name)) as $word){
+        if($word !== ''){
+            $initials   .= mb_substr($word, 0, 1);
+        }
+    }
+    $initials   = mb_strtoupper(mb_substr($initials, 0, 2));
+
+    $avatar = '';
+    if($author -> avatar){
+        $avatar = HTMLHelper::_('cleanImageURL', $author -> avatar) -> url;
+        if(!preg_match('#^(https?:)?//#i', $avatar)){
+            $avatar = Uri::root() . ltrim($avatar, '/');
+        }
+    }
+
+    $showEmail  = $params -> get('show_'.$prefix.'email_user', 1) && $author -> email;
+    $showGender = $params -> get('show_'.$prefix.'gender_user', 1) && $author -> gender;
+    $showUrl    = $params -> get('show_'.$prefix.'url_user', 1) && !empty($author -> url);
+
+    $socials    = [];
+    if($params -> get('show_'.$prefix.'social_link_user', 1)){
+        foreach (['twitter', 'facebook', 'instagram', 'googleplus'] as $network){
+            if(!empty($author -> $network)){
+                $socials[$network]  = $author -> $network;
+            }
         }
     }
     ?>
-    <div class="tpp-author-about border p-3 mb-3">
+    <div class="tpp-author-about">
         <div class="media">
-            <div class="d-flex justify-content-center rounded-sm avatar media-left mr-3<?php echo (!$author -> avatar)? ' tpp-avatar__bg-'.rand(1,5):'';?>">
-                <?php if($author -> avatar){?>
-                    <img src="<?php echo JUri::root().$author -> avatar;?>" alt="<?php echo $author -> name;?>"/>
-                <?php }else{?>
-                    <span class="align-self-center symbol"><?php echo $avaName; ?></span>
-                <?php }?>
+            <div class="avatar<?php echo $avatar ? '' : ' tpp-avatar__bg-' . (($author -> id % 5) + 1); ?>">
+                <?php if($avatar){ ?>
+                    <img src="<?php echo $this -> escape($avatar); ?>" alt="<?php echo $this -> escape($author -> name); ?>" loading="lazy"/>
+                <?php }else{ ?>
+                    <span class="symbol" aria-hidden="true"><?php echo $this -> escape($initials); ?></span>
+                <?php } ?>
             </div>
             <div class="media-body">
-                <h3 class="h3 title"><?php echo $author -> name; ?></h3>
+                <h3 class="h3 title"><?php echo $this -> escape($author -> name); ?></h3>
 
-                <?php if(($params -> get('show_email_user', 1) && $author -> email) ||
-                    ($params -> get('show_gender_user', 1) && $author -> gender) ||
-                    ($params -> get('show_url_user',1) AND !empty($author -> url))){?>
-                    <ul class="list-inline ml-0 muted text-muted small mb-0">
-                        <?php if($params -> get('show_email_user', 1) && $author -> email){?>
-                            <li class="list-inline-item email"><?php echo JText::_('COM_TZ_PORTFOLIO_PLUS_EMAIL');?>
-                                <?php
-                                echo $author -> email;?></li>
+                <?php if($showEmail || $showGender || $showUrl){ ?>
+                    <ul class="list-inline muted text-muted small">
+                        <?php if($showEmail){ ?>
+                            <li class="list-inline-item email"><?php echo Text::_('COM_TZ_PORTFOLIO_EMAIL'); ?>
+                                <?php echo HTMLHelper::_('email.cloak', $author -> email); ?></li>
                         <?php } ?>
-                        <?php if($params -> get('show_gender_user', 1) && $author -> gender){?>
-                            <li class="list-inline-item"><?php echo JText::_('COM_TZ_PORTFOLIO_PLUS_GENDER');?><?php
-                                echo ($author -> gender == 'm')?JText::_('COM_TZ_PORTFOLIO_PLUS_MALE'):JText::_('COM_TZ_PORTFOLIO_PLUS_FEMALE');
-                                ?></li>
+                        <?php if($showGender){ ?>
+                            <li class="list-inline-item"><?php echo Text::_('COM_TZ_PORTFOLIO_GENDER'); ?>
+                                <?php echo Text::_($author -> gender == 'm' ? 'COM_TZ_PORTFOLIO_MALE' : 'COM_TZ_PORTFOLIO_FEMALE'); ?></li>
                         <?php } ?>
-                        <?php if($params -> get('show_url_user',1) AND !empty($author -> url)){?>
-                            <li class="list-inline-item">
-                                <?php echo JText::_('COM_TZ_PORTFOLIO_PLUS_WEBSITE');?>
-                                <a href="<?php echo $author -> url;?>" target="_blank">
-                                    <?php echo $author -> url;?>
-                                </a>
+                        <?php if($showUrl){ ?>
+                            <li class="list-inline-item"><?php echo Text::_('COM_TZ_PORTFOLIO_WEBSITE'); ?>
+                                <a href="<?php echo $this -> escape($author -> url); ?>" target="_blank" rel="noopener"><?php
+                                    echo $this -> escape($author -> url); ?></a>
                             </li>
                         <?php } ?>
                     </ul>
                 <?php } ?>
 
-                <?php if($params -> get('show_social_link_user', 1) && (!empty($author -> twitter)
-                        || !empty($author -> facebook) || !empty($author -> instagram)
-                        || !empty($author -> googleplus))){?>
+                <?php if(count($socials)){ ?>
                     <ul class="list-inline social small">
-                        <?php if($author -> twitter){?>
+                        <?php foreach ($socials as $network => $link){ ?>
                             <li class="list-inline-item">
-                                <a href="<?php echo $author -> twitter; ?>" target="_blank">Twitter</a>
-                            </li>
-                        <?php } ?>
-                        <?php if($author -> facebook){?>
-                            <li class="list-inline-item">
-                                <a href="<?php echo $author -> facebook; ?>" target="_blank">Facebook</a>
-                            </li>
-                        <?php } ?>
-                        <?php if($author -> instagram){?>
-                            <li class="list-inline-item">
-                                <a href="<?php echo $author -> instagram; ?>" target="_blank">Instagram</a>
-                            </li>
-                        <?php } ?>
-                        <?php if($author -> googleplus){?>
-                            <li class="list-inline-item">
-                                <a href="<?php echo $author -> googleplus; ?>" target="_blank">Google+</a>
+                                <a href="<?php echo $this -> escape($link); ?>" target="_blank" rel="noopener"><?php
+                                    echo Text::_('PLG_USER_PROFILE_' . strtoupper($network)); ?></a>
                             </li>
                         <?php } ?>
                     </ul>
                 <?php } ?>
             </div>
         </div>
-        <?php if($params -> get('show_description_user', 1)  AND !empty($author -> description)){?>
+        <?php if($params -> get('show_'.$prefix.'description_user', 1) && !empty($author -> description)){ ?>
             <div class="description">
-                <?php echo $author -> description; ?>
+                <?php echo HTMLHelper::_('content.prepare', $author -> description); ?>
             </div>
         <?php } ?>
     </div>

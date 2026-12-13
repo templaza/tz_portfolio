@@ -24,11 +24,12 @@ TZ_PortfolioAddOnContentVote = window.TZ_PortfolioAddOnContentVote || {
             notifyOptions = settings.notification,
             basePath = settings.basePath;
 
-        var addOnContentVote = Joomla.getOptions('com_tz_portfolio.addon.content.vote');
+        var addOnContentVote = Joomla.getOptions('com_tz_portfolio.addon.content.vote')
+            || window.TZ_PortfolioAddOnContentVote || {};
 
         // console.log(myOptions);
 		if(!basePath){
-		    basePath    = addOnContentVote.basePath;
+		    basePath    = addOnContentVote.basePath || "";
         }
 
         if (!reg.test(basePath)) {

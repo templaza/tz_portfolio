@@ -67,7 +67,7 @@ class HtmlView extends BaseHtmlView
 
             $wa -> registerAndUseScript('com_tz_portfolio.addon.content.vote', TZ_PortfolioUri::root()
                 . '/add-ons/content/vote/js/vote.tz_portfolio.js',
-                array('version' => 'auto', 'relative' => true));
+                array('version' => 'auto', 'relative' => true), [], ['jquery']);
 
             $this -> head['display']   = true;
         }

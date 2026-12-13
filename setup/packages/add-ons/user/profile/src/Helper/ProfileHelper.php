@@ -24,6 +24,7 @@
 namespace TemPlaza\Component\TZ_Portfolio\AddOn\User\Profile\Helper;
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\User\UserFactoryInterface;
 
 defined('_JEXEC') or die;
 
@@ -44,9 +45,9 @@ class ProfileHelper{
             return self::$cache[$storeId];
         }
 
-        $_author = Factory::getUser($authorId);
+        $_author = Factory::getContainer() -> get(UserFactoryInterface::class) -> loadUserById((int) $authorId);
 
-        if(!$_author){
+        if(!$_author || !$_author -> id){
             return false;
         }
 

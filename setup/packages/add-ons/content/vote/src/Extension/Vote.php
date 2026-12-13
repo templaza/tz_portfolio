@@ -136,7 +136,7 @@ class Vote extends AddOn
                     if(!$wa -> assetExists('script', 'com_tz_portfolio.addon.content.vote')){
                         $wa -> registerScript('com_tz_portfolio.addon.content.vote', TZ_PortfolioUri::root()
                             . '/add-ons/content/vote/js/vote.tz_portfolio.js',
-                            array('version' => 'auto', 'relative' => true));
+                            array('version' => 'auto', 'relative' => true), [], ['jquery']);
                     }
                     $wa -> useStyle('com_tz_portfolio.addon.content.vote')
                         -> useScript('com_tz_portfolio.addon.content.vote');
@@ -203,14 +203,16 @@ class Vote extends AddOn
             $this -> head[$vName]   = false;
         }
 
-        $html   = parent::onContentDisplayArticleView($context, $item, $params, $page, $layout);
+        // Add the options before rendering, on the application's document: the inline script of the
+        // layout reads them (they were missing on the article page, so vote.tz_portfolio.js failed)
         if(!$this -> head[$vName]){
-            $document   = Factory::getDocument();
-            $document -> addScriptOptions('com_tz_portfolio.addon.content.vote', [
+            Factory::getApplication() -> getDocument() -> addScriptOptions('com_tz_portfolio.addon.content.vote', [
                 'addonId'   => $this -> addon -> id,
-               'basePath'   => TZ_PortfolioUri::base(true). '/add-ons/content/vote'
+                'basePath'  => TZ_PortfolioUri::base(true). '/add-ons/content/vote'
             ]);
         }
+
+        $html   = parent::onContentDisplayArticleView($context, $item, $params, $page, $layout);
         $this -> head[$vName]   = true;
 
         return $html;
