@@ -81,8 +81,8 @@ class HtmlView extends BaseHtmlView
 
         if (empty($this->item->id))
         {
-            $authorised = $user->authorise('core.create', 'com_tz_portfolio_plus')
-                || count($user->getAuthorisedCategories('com_tz_portfolio_plus', 'core.create'));
+            $authorised = $user->authorise('core.create', 'com_tz_portfolio')
+                || count($user->getAuthorisedCategories('com_tz_portfolio', 'core.create'));
         }
         else
         {

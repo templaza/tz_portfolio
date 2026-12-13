@@ -74,6 +74,18 @@ $wa -> addInlineScript('
             }
         });
         $("#jform_catid").trigger("change");
+
+        // Show the media panel (image upload, video...) of the chosen media type.
+        var $mediaBox = $("#tp-edit-media");
+        $("#jform_type").on("change", function(){
+            var type = String(this.value || ""), found = false;
+            $mediaBox.find("[data-media-type]").each(function(){
+                var match = this.getAttribute("data-media-type") === type;
+                this.hidden = !match;
+                found = found || match;
+            });
+            $mediaBox.find("[data-media-hint]").prop("hidden", found || type !== "");
+        }).trigger("change");
         
         $(document).off("click.bs.tab.data-api")
 					.on("click.bs.tab.data-api", "[data-toggle=tab]", function (e) {
@@ -148,6 +160,27 @@ if(!$heading){
                             <?php echo $this->form->renderField('alias'); ?>
                         </div>
 
+                        <section class="tp-edit__card tp-edit__media" id="tp-edit-media">
+                            <h2 class="tp-edit__card-title"><?php echo Text::_('COM_TZ_PORTFOLIO_FORM_PANEL_MEDIA'); ?></h2>
+                            <?php echo $this->form->renderField('type'); ?>
+                            <?php
+                            // One panel per media type add-on; the script below shows the one that matches "Media Type".
+                            if($this -> plgTabs && count($this -> plgTabs)) {
+                                foreach ($this->plgTabs as $media) {
+                                    if(empty($media -> html)){
+                                        continue;
+                                    }
+                                    ?>
+                                    <div class="tp-edit__media-panel" data-media-type="<?php echo $this->escape($media -> type -> value); ?>">
+                                        <?php echo $media -> html; ?>
+                                    </div>
+                                    <?php
+                                }
+                            }
+                            ?>
+                            <p class="tp-edit__media-hint" data-media-hint hidden><?php echo Text::_('COM_TZ_PORTFOLIO_FORM_MEDIA_HINT'); ?></p>
+                        </section>
+
                         <?php
                         // Before description position
                         echo $this -> loadTemplate('addon_before_description');
@@ -158,16 +191,6 @@ if(!$heading){
                             <?php echo HTMLHelper::_('uitab.addTab', 'tp-tab-add-on', 'tp-tab-add-on__content', Text::_('COM_TZ_PORTFOLIO_TAB_CONTENT')); ?>
                             <?php echo $this->form->getInput('articletext'); ?>
                             <?php echo HTMLHelper::_('uitab.endTab'); ?>
-
-                            <?php
-                            if($this -> plgTabs && count($this -> plgTabs)) {
-                                foreach ($this->plgTabs as $media) {
-                                    echo HTMLHelper::_('uitab.addTab', 'tp-tab-add-on', 'tp-tab-add-on__mediatype-'.$media -> type -> value, $media -> type -> text);
-                                    echo $media -> html;
-                                    echo HTMLHelper::_('uitab.endTab');
-                                }
-                            }
-                            ?>
 
                             <?php
                             // Create extra fields tabs
@@ -221,7 +244,6 @@ if(!$heading){
 
                         <section class="tp-edit__card">
                             <h2 class="tp-edit__card-title"><?php echo Text::_('COM_TZ_PORTFOLIO_FORM_PANEL_DISPLAY'); ?></h2>
-                            <?php echo $this->form->renderField('type'); ?>
                             <?php echo $this->form->renderField('groupid'); ?>
                             <?php echo $this->form->renderField('template_id'); ?>
                             <?php echo $this -> form -> renderField('priority'); ?>
