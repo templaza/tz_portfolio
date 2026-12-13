@@ -118,6 +118,8 @@ class ExtraFieldsFrontHelper{
                 $_fieldObj = clone $field;
 
                 if(!empty($fieldClass)){
+                    // getInstance() returns one shared object per add-on: clone it so every field keeps its own id/params
+                    $fieldClass = clone $fieldClass;
                     $fieldClass->setField($_fieldObj);
                 }
             }

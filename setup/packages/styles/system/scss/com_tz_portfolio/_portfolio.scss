@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Portfolio view (view=portfolio): filter, item cards and "load more".
+   Scoped to #portfolio, the wrapper printed by tmpl/portfolio/default.php.
+   ========================================================================== */
+
+#portfolio {
+  color: var(--tp-text);
+
+  > .page-heading {
+    margin: 0 0 1.5rem;
+    color: var(--tp-heading);
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+
+  /* ---------- Filter ---------- */
+  .js-tp-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+
+    > .uk-grid {
+      margin-left: 0;
+      > * {
+        padding-left: 0;
+      }
+    }
+  }
+  .filter-title {
+    color: var(--tp-muted);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .uk-subnav-pill {
+    gap: .5rem;
+    margin-left: 0;
+
+    > * {
+      padding-left: 0;
+      margin-top: 0 !important;
+    }
+    > * > a {
+      padding: .45rem 1.1rem;
+      border: 1px solid var(--tp-border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--tp-text);
+      font-size: .875rem;
+      font-weight: 500;
+      line-height: 1.4;
+      text-transform: none;
+      text-decoration: none;
+      transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+    > * > a:hover,
+    > * > a:focus {
+      border-color: var(--tp-heading);
+      background: #fff;
+      color: var(--tp-heading);
+    }
+    > .uk-active > a,
+    > .uk-active > a:hover {
+      border-color: var(--tp-heading);
+      background: var(--tp-heading);
+      color: #fff;
+    }
+  }
+
+  /* ---------- Cards ---------- */
+  .js-tp-portfolio .uk-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--tp-border);
+    border-radius: var(--tp-radius);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: transparent;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 20px 40px -20px rgba(15, 23, 42, .35);
+    }
+  }
+  .js-tp-portfolio .uk-card-media-top {
+    overflow: hidden;
+    background: var(--tp-surface);
+
+    a {
+      display: block;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: var(--tp-card-ratio);
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+    }
+  }
+  .js-tp-portfolio .uk-card:hover .uk-card-media-top img {
+    transform: scale(1.04);
+  }
+  .js-tp-portfolio .uk-card-body {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+
+  .tp-item-title {
+    margin: 0 0 .5rem;
+    color: var(--tp-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    a:hover,
+    a:focus {
+      color: var(--tp-accent);
+    }
+  }
+
+  .tp-portfolio__info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin-bottom: .75rem !important;
+    color: var(--tp-muted);
+    font-size: .8125rem;
+
+    a {
+      color: var(--tp-heading);
+      font-weight: 600;
+      text-decoration: none;
+    }
+  }
+
+  .tp-item-introtext {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-bottom: 1rem !important;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    line-height: 1.6;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  /* Extra fields: compact rows inside the card */
+  @include tp-extrafields(100%, .875rem);
+
+  .tp-extrafield__list {
+    margin: 0 0 1.25rem !important;
+    border-bottom: 1px solid var(--tp-border);
+  }
+  .tp-extrafield__item {
+    padding: .55em 0;
+  }
+  .tp-extrafield__label {
+    font-size: .75em;
+  }
+
+  /* Read more: text link with an arrow */
+  .tp-item-readmore {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tp-accent);
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-transform: none;
+    text-decoration: none;
+
+    &::after {
+      content: "\2192";
+      transition: transform .2s ease;
+    }
+    &:hover,
+    &:focus {
+      background: none;
+      color: var(--tp-heading);
+    }
+    &:hover::after {
+      transform: translateX(3px);
+    }
+  }
+
+  /* Tags inside cards */
+  .tp-item-tags a,
+  .tpp-item-tags a {
+    text-decoration: none;
+  }
+
+  /* ---------- Load more ---------- */
+  .page-load {
+    text-align: center;
+  }
+  .js-view-more {
+    width: auto !important;
+    padding: 0 2rem;
+    border: 1px solid var(--tp-border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--tp-heading);
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 2.75rem;
+    text-transform: none;
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+
+    &:hover,
+    &:focus {
+      border-color: var(--tp-heading);
+      background: var(--tp-heading);
+      color: #fff;
+    }
+  }
+  .infinite-scroll-last,
+  .infinite-scroll-error {
+    color: var(--tp-muted);
+    font-size: .875rem;
+  }
+}

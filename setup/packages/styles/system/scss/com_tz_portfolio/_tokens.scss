@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Shared design tokens and mixins for the article and portfolio views.
+   Change the CSS custom properties to restyle both pages at once.
+   ========================================================================== */
+
+$tp-meta-selectors: '.tpp-item-created-by, .tpp-item-category, .tpp-item-parent-category, .tpp-item-hit, .tpp-item-published, .tpp-item-created, .tpp-item-modified';
+
+.tp-item-page,
+#portfolio {
+  --tp-accent: var(--cassiopeia-color-link, #2563eb);
+  --tp-accent-soft: rgba(37, 99, 235, .08);
+  --tp-heading: #0f172a;
+  --tp-text: #334155;
+  --tp-muted: #64748b;
+  --tp-border: #e2e8f0;
+  --tp-surface: #f8fafc;
+  --tp-radius: 16px;
+  --tp-radius-sm: 10px;
+  --tp-card-ratio: 4 / 3;
+}
+
+/* Extra fields as "label | value" rows (one or more columns, no leader dots).
+   $min: smallest width of a column of rows. */
+@mixin tp-extrafields($min: 340px, $font-size: 1rem) {
+  .tp-extrafield__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, #{$min}), 1fr));
+    column-gap: 2.5rem;
+    overflow: hidden;
+  }
+  .tp-extrafield__item {
+    /* Label and value side by side; the value drops below the label when there is no room */
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    align-items: baseline;
+    margin: -1px 0 0 !important; /* the first row's top border is clipped by the list */
+    padding: .8em 0;
+    border-top: 1px solid var(--tp-border);
+    font-size: $font-size;
+
+    > * {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+  }
+  .tp-extrafield__label {
+    flex: 0 0 38%;
+    min-width: 6rem;
+    color: var(--tp-muted);
+    font-size: .8125em;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+
+    .uk-leader-fill::after {
+      display: none;
+    }
+  }
+  .tp-extrafield__image img {
+    max-height: 1.25em;
+    width: auto;
+    margin-right: .35em;
+    vertical-align: -.2em;
+  }
+  .tp-extrafield__value {
+    flex: 1 1 9rem;
+    min-width: 0;
+    color: var(--tp-heading);
+    font-weight: 500;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+
+    > div,
+    p {
+      margin: 0;
+    }
+    /* Checkboxes, multiple select…: values as chips */
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .375rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      margin: 0;
+      padding: .05em .7em;
+      border: 1px solid var(--tp-border);
+      border-radius: 999px;
+      background: #fff;
+      font-size: .875em;
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+  }
+}

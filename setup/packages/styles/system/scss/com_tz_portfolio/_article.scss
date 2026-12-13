@@ -3,22 +3,10 @@
    A clean "case study" look. Everything is scoped to .tp-item-page and only
    uses class names printed by the core templates, so it works with the
    Layout Builder rows as well as the fallback layout (default.php).
-   Colours can be changed with the CSS custom properties below.
+   Colours come from the CSS custom properties in _tokens.scss.
    ========================================================================== */
 
-$tp-meta-selectors: '.tpp-item-created-by, .tpp-item-category, .tpp-item-parent-category, .tpp-item-hit, .tpp-item-published, .tpp-item-created, .tpp-item-modified';
-
 .tp-item-page {
-  --tp-accent: var(--cassiopeia-color-link, #2563eb);
-  --tp-accent-soft: rgba(37, 99, 235, .08);
-  --tp-heading: #0f172a;
-  --tp-text: #334155;
-  --tp-muted: #64748b;
-  --tp-border: #e2e8f0;
-  --tp-surface: #f8fafc;
-  --tp-radius: 16px;
-  --tp-radius-sm: 10px;
-
   color: var(--tp-text);
   font-size: 1.0625rem;
   line-height: 1.75;
@@ -180,60 +168,18 @@ $tp-meta-selectors: '.tpp-item-created-by, .tpp-item-category, .tpp-item-parent-
     }
   }
 
-  /* ---------- Extra fields: "project details" card ---------- */
+  /* ---------- Extra fields: "project details" panel ---------- */
+  @include tp-extrafields(340px, 1rem);
+
   .tp-extrafield__list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 1px;
-    margin: .75rem 0 .5rem !important;
-    overflow: hidden;
+    margin: 1rem 0 .5rem !important;
+    padding: 0 1.5rem;
     border: 1px solid var(--tp-border);
-    border-radius: var(--tp-radius-sm);
-    background: var(--tp-border);
+    border-radius: var(--tp-radius);
+    background: var(--tp-surface);
   }
   .tp-extrafield__item {
-    display: flex !important;
-    flex-direction: column;
-    gap: .15rem;
-    margin: 0 !important;
-    padding: 1rem 1.25rem;
-    background: #fff;
-
-    > * {
-      width: auto !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-  }
-  .tp-extrafield__label {
-    color: var(--tp-muted);
-    font-size: .75rem;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-
-    .uk-leader-fill::after {
-      display: none;
-    }
-  }
-  .tp-extrafield__image img {
-    max-height: 1.25em;
-    width: auto;
-    margin-right: .35em;
-    vertical-align: -.2em;
-  }
-  .tp-extrafield__value {
-    color: var(--tp-heading);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.5;
-    word-break: break-word;
-
-    ul {
-      margin: 0;
-      padding-left: 1.1em;
-    }
+    padding: 1rem 0;
   }
 
   /* ---------- Intro text (lead) ---------- */
@@ -490,7 +436,7 @@ $tp-meta-selectors: '.tpp-item-created-by, .tpp-item-category, .tpp-item-parent-
       margin-top: 1.25rem;
     }
     .tp-extrafield__list {
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      padding: 0 1rem;
     }
     #{$tp-meta-selectors},
     .tpp-addon-vote {

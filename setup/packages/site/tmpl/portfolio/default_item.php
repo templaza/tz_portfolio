@@ -36,9 +36,22 @@ if($items = $this -> items){
 //    $tpParams -> get('date_format', 'l, d F Y H:i')
     $date_format    = 'l, d F Y H:i';
     $enable_masonry = $pparams -> get('enable_masonry', 1);
+
+    // Responsive columns (UIkit child width): base size, then @s, @m, @l, @xl; "inherit" keeps the smaller size.
+    $gridClass  = array('js-tp-portfolio', 'uk-margin-medium-top');
+    foreach(array('xs' => 1, 's' => 2, 'm' => 3, 'l' => 'inherit', 'xl' => 'inherit') as $size => $default){
+        $columns    = (int) $pparams -> get('column_'.$size, $default);
+        if($columns >= 1 && $columns <= 6){
+            $gridClass[]    = 'uk-child-width-1-'.$columns.($size != 'xs'?'@'.$size:'');
+        }
+    }
+    $gap    = $pparams -> get('column_gap', 'default');
+    if(in_array($gap, array('small', 'medium', 'large', 'collapse'))){
+        $gridClass[]    = 'uk-grid-'.$gap;
+    }
 ?>
-<div class="js-tp-portfolio uk-child-width-1-2 uk-child-width-1-3@m uk-margin-medium-top" data-uk-grid="<?php
-echo $enable_masonry?' masonry: '.$pparams -> get('masonry_layout', 'pack'):'';?>">
+<div class="<?php echo implode(' ', $gridClass); ?>" data-uk-grid="<?php
+echo $enable_masonry?' masonry: '.$this -> escape($pparams -> get('masonry_layout', 'pack')):'';?>">
     <?php
     foreach($this -> items as $i => $item){
         $this -> item   = $item;

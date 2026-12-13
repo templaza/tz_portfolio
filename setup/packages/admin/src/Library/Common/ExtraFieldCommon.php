@@ -280,7 +280,19 @@ class ExtraFieldCommon implements BootableExtensionInterface,
                 $fieldValues = $this->field->value;
             }
 
-            self::$cache[$storeId] = $this->parseDefaultValues($fieldValues);
+            $fieldValues    = $this->parseDefaultValues($fieldValues);
+
+            // An option saved without a value uses its text as value, else it can't be selected or stored
+            if (is_array($fieldValues)) {
+                foreach ($fieldValues as $option) {
+                    if (is_object($option) && isset($option->text)
+                        && (!isset($option->value) || $option->value === '')) {
+                        $option->value = $option->text;
+                    }
+                }
+            }
+
+            self::$cache[$storeId] = $fieldValues;
         }
 
         $this -> checkValueInArticle(self::$cache[$storeId]);
