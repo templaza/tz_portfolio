@@ -197,15 +197,82 @@
     }
   }
 
-  /* ---------- Extra fields: compact two-column details ---------- */
-  @include tp-extrafields(220px, .875rem);
-
+  /* ---------- Extra fields: key facts flowing in a row ----------
+     Each field is a small block (label above value) so rows never
+     stretch; long values (chips) simply take more room. */
   .tp-extrafield__list {
-    margin: 0 0 1rem;
-    column-gap: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .875rem 2rem;
+    margin: 0 0 1.125rem;
+    padding: .875rem 0 0;
+    border-top: 1px solid var(--tp-border);
   }
   .tp-extrafield__item {
-    padding: .55em 0;
+    display: flex !important;
+    flex-direction: column;
+    gap: .2rem;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 0;
+
+    > * {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+  }
+  .tp-extrafield__label {
+    color: var(--tp-muted);
+    font-size: .6875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    .uk-leader-fill::after {
+      display: none;
+    }
+  }
+  .tp-extrafield__image img {
+    max-height: 1.25em;
+    width: auto;
+    margin-right: .35em;
+    vertical-align: -.2em;
+  }
+  .tp-extrafield__value {
+    color: var(--tp-heading);
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+
+    > div,
+    p {
+      margin: 0;
+    }
+    /* Checkboxes, multiple select…: values as chips */
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      margin: 0;
+      padding: 0 .55em;
+      border-radius: 999px;
+      background: var(--tp-accent-soft);
+      color: var(--tp-heading);
+      font-size: .8125rem;
+      line-height: 1.6;
+      white-space: nowrap;
+    }
   }
 
   /* ---------- Read more ---------- */
