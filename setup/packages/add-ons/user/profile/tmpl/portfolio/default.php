@@ -34,13 +34,8 @@ $author = $this -> authorAbout;
 $prefix = 'cat_'; // Options of the portfolio view
 
 if($author && $params -> get('show_'.$prefix.'about_author', 1)){
-    $initials   = '';
-    foreach (preg_split('/\s+/u', trim($author -> name)) as $word){
-        if($word !== ''){
-            $initials   .= mb_substr($word, 0, 1);
-        }
-    }
-    $initials   = mb_strtoupper(mb_substr($initials, 0, 2));
+    // Fallback avatar: the first letter of the name
+    $initials   = mb_strtoupper(mb_substr(trim($author -> name), 0, 1));
 
     $avatar = '';
     if($author -> avatar){
@@ -65,7 +60,7 @@ if($author && $params -> get('show_'.$prefix.'about_author', 1)){
     ?>
     <div class="tpp-author-about">
         <div class="media">
-            <div class="avatar<?php echo $avatar ? '' : ' tpp-avatar__bg-' . (($author -> id % 5) + 1); ?>">
+            <div class="avatar<?php echo $avatar ? '' : ' tpp-avatar__bg-' . (($author -> id % 6) + 1); ?>">
                 <?php if($avatar){ ?>
                     <img src="<?php echo $this -> escape($avatar); ?>" alt="<?php echo $this -> escape($author -> name); ?>" loading="lazy"/>
                 <?php }else{ ?>
