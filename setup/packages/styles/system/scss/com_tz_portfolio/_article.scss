@@ -81,11 +81,12 @@
 
   /* ---------- Meta: author, vote, category, hits, dates on one line ---------- */
   .inline-style > .uk-container > .uk-grid,
-  .uk-grid:has(> * > :is(#{$tp-meta-selectors})) {
+  .uk-grid:has(> * > :is(#{$tp-meta-selectors})),
+  .uk-grid:has(> * > .tpp-item > :is(#{$tp-meta-selectors}, .tpp-addon-vote)) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .5rem 1.5rem;
+    gap: .5rem 1.25rem;
     margin: 0 0 .5rem;
     padding: 0 0 1.25rem;
     border-bottom: 1px solid var(--tp-border);
@@ -94,6 +95,19 @@
       width: auto !important;
       margin: 0 !important;
       padding: 0 !important;
+    }
+  }
+  /* Several info elements placed in one column of the Layout Builder
+     (the row above draws the bottom border) */
+  .uk-grid > :has(> .tpp-item > :is(#{$tp-meta-selectors}, .tpp-addon-vote)) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.25rem;
+    width: 100% !important;
+
+    > .tpp-item {
+      margin: 0 !important;
     }
   }
   .tpp-flow-inline {
