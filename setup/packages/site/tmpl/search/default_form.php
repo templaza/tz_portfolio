@@ -29,72 +29,105 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
 
-$lang           = Factory::getLanguage();
-$upper_limit    = $lang->getUpperLimitSearchWord();
+$app            = Factory::getApplication();
+$upper_limit    = $app -> getLanguage() -> getUpperLimitSearchWord();
+$params         = $this -> params;
+$mnuActive      = $app -> getMenu() -> getActive();
+$itemId         = $mnuActive ? (int) $mnuActive -> id : 0;
+$actionUrl      = Route::_('index.php?option=com_tz_portfolio' . ($itemId ? '&Itemid=' . $itemId : ''));
+$resetUrl       = Route::_('index.php?option=com_tz_portfolio&view=search' . ($itemId ? '&Itemid=' . $itemId : ''));
 
-$params = $this -> params;
-//HTMLHelper::_('formbehavior.chosen', 'select');
+// Field groups that have something to show
+$groups = array();
+if($advFilterFields = $this -> advFilterFields){
+    foreach($advFilterFields as $group){
+        if(empty($group -> fields)){
+            continue;
+        }
+        $inputs = array();
+        foreach($group -> fields as $field){
+            if($searchinput = $field -> getSearchInput()){
+                $inputs[]   = $searchinput;
+            }
+        }
+        if(count($inputs)){
+            $group -> inputs    = $inputs;
+            $groups[]           = $group;
+        }
+    }
+}
 
-$menu       = Factory::getApplication() -> getMenu();
-$mnuActive  = $menu -> getActive()
+// Open the filter panel when a filter is in use
+$activeFilters  = array_filter((array) $app -> input -> get('fields', array(), 'array'), function($value){
+    return is_array($value) ? count(array_filter($value, 'strlen')) > 0 : (string) $value !== '';
+});
+$useTabs    = $params -> get('show_s_gfield_title', 1) && count($groups) > 1;
 ?>
-
-<form id="searchForm" class="uk-form-stacked" data-uk-margin action="<?php
-echo Route::_('index.php?option=com_tz_portfolio&Itemid='.$mnuActive -> id);?>" method="post">
-
-    <div class="uk-search uk-search-default uk-width-expand">
-        <input type="search" name="searchword" placeholder="<?php echo Text::_('COM_TZ_PORTFOLIO_SEARCH_KEYWORD'); ?>"
-               id="search-searchword" size="30" class="uk-search-input uk-width-expand" maxlength="<?php echo $upper_limit; ?>"
-               value="<?php echo $this->escape($this->state -> get('filter.searchword')); ?>" />
-        <button name="search" class="uk-search-icon-flip" data-uk-search-icon></button>
-<!--        <button name="search" onclick="this.form.submit()" class="uk-button uk-button-primary"-->
-<!--                data-uk-tooltip="title: --><?php //echo HTMLHelper::tooltipText('JSEARCH_FILTER_SUBMIT');
-//                ?><!--"><i class="fas fa-search"></i> --><?php //echo Text::_('JSEARCH_FILTER_SUBMIT'); ?><!--</button>-->
-    </div>
-
-    <?php if($params -> get('show_search_category',0)) { ?>
-        <div >
-            <label class="uk-form-label"
-                   for="catid"><?php echo Text::_('COM_TZ_PORTFOLIO_FILTER_CATEGORY'); ?></label>
-            <div class="uk-form-controls">
-                <select name="id" class="uk-select" id="catid">
+<form id="searchForm" class="tp-search__form" action="<?php echo $actionUrl; ?>" method="post">
+    <div class="tp-search__bar">
+        <div class="tp-search__field">
+            <span class="fas fa-magnifying-glass" aria-hidden="true"></span>
+            <label for="search-searchword" class="visually-hidden"><?php echo Text::_('COM_TZ_PORTFOLIO_SEARCH_KEYWORD'); ?></label>
+            <input type="search" name="searchword" id="search-searchword" size="30" maxlength="<?php echo $upper_limit; ?>"
+                   placeholder="<?php echo $this -> escape(rtrim(Text::_('COM_TZ_PORTFOLIO_SEARCH_KEYWORD'), ': ')); ?>"
+                   value="<?php echo $this->escape($this->state -> get('filter.searchword')); ?>" />
+        </div>
+        <?php if($params -> get('show_search_category',0)) { ?>
+            <div class="tp-search__category">
+                <label class="visually-hidden" for="catid"><?php echo Text::_('COM_TZ_PORTFOLIO_FILTER_CATEGORY'); ?></label>
+                <select name="id" class="form-select" id="catid">
                     <?php echo HTMLHelper::_('select.options', $this->catOptions, 'value', 'text',
                         $this->state->get('filter.category_id')); ?>
                 </select>
             </div>
-        </div>
-        <?php
-    }
-    if($advFilterFields = $this -> advFilterFields){
-        if($params -> get('show_s_gfield_title', 1)) {
-            $adv    = $advFilterFields;
-            $first  = array_shift($adv);
-            echo HTMLHelper::_('bootstrap.startTabSet', 'tz-search-', array('active' => 'tz-search-group-'.$first -> id));
-        }
-        foreach($advFilterFields as $i => $group) {
-            if(isset($group -> fields) && $group -> fields){
-                if($params -> get('show_s_gfield_title', 1)){
-                    echo HTMLHelper::_('bootstrap.addTab', 'tz-search-', 'tz-search-group-'.$group -> id, $group -> name);
+        <?php } ?>
+        <button type="submit" class="tp-search__submit">
+            <span class="fas fa-magnifying-glass" aria-hidden="true"></span>
+            <?php echo Text::_('JSEARCH_FILTER_SUBMIT'); ?>
+        </button>
+    </div>
+
+    <?php if(count($groups)){ ?>
+        <details class="tp-search__filters"<?php echo count($activeFilters) ? ' open' : ''; ?>>
+            <summary>
+                <span class="fas fa-sliders" aria-hidden="true"></span>
+                <?php echo Text::_('COM_TZ_PORTFOLIO_SEARCH_FILTERS'); ?>
+                <?php if(count($activeFilters)){ ?>
+                    <span class="tp-search__filters-count"><?php echo count($activeFilters); ?></span>
+                <?php } ?>
+            </summary>
+            <div class="tp-search__filters-body">
+                <?php
+                if($useTabs){
+                    echo HTMLHelper::_('uitab.startTabSet', 'tp-search-groups', array('active' => 'tp-search-group-' . $groups[0] -> id));
                 }
-                foreach($group -> fields as $field){
-                    if($searchinput = $field -> getSearchInput()){
-                        ?>
-                        <div>
-                            <?php echo $searchinput;?>
-                        </div>
-                        <?php
+                foreach($groups as $group){
+                    if($useTabs){
+                        echo HTMLHelper::_('uitab.addTab', 'tp-search-groups', 'tp-search-group-' . $group -> id, $this -> escape($group -> name));
+                    }
+                    ?>
+                    <div class="tp-search__fields">
+                        <?php foreach($group -> inputs as $input){ ?>
+                            <div class="tp-search__fieldbox"><?php echo $input; ?></div>
+                        <?php } ?>
+                    </div>
+                    <?php
+                    if($useTabs){
+                        echo HTMLHelper::_('uitab.endTab');
                     }
                 }
-                if($params -> get('show_s_gfield_title', 1)){
-                    echo HTMLHelper::_('bootstrap.endTab');
+                if($useTabs){
+                    echo HTMLHelper::_('uitab.endTabSet');
                 }
-            }
-        }
-
-        if($params -> get('show_s_gfield_title', 1)) {
-            echo HTMLHelper::_('bootstrap.endTabSet');
-        }
-    }
-    ?>
+                ?>
+                <div class="tp-search__filter-actions">
+                    <a class="tp-search__reset" href="<?php echo $resetUrl; ?>"><?php echo Text::_('JSEARCH_FILTER_CLEAR'); ?></a>
+                    <button type="submit" class="tp-search__submit tp-search__submit--small">
+                        <?php echo Text::_('COM_TZ_PORTFOLIO_SEARCH_APPLY_FILTERS'); ?>
+                    </button>
+                </div>
+            </div>
+        </details>
+    <?php } ?>
     <input type="hidden" name="task" value="search.search" />
 </form>

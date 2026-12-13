@@ -24,27 +24,23 @@
 //no direct access
 defined('_JEXEC') or die();
 
-use TemPlaza\Component\TZ_Portfolio\Site\Helper\ArticleHelper;
-
 if($this -> items):
     $params     = &$this -> params;
-    $col        = $params -> get('article_columns', 1);
+    $col        = (int) $params -> get('article_columns', 1);
 ?>
-    <div class="tp-search-results uk-padding-small uk-padding-remove-horizontal"<?php
-    echo $col > 1?' data-uk-grid':'';?> itemscope itemtype="http://schema.org/Blog" >
+    <div class="tp-search__results<?php echo $col > 1 ? ' tp-search__results--grid' : ''; ?>"<?php
+    echo $col > 1 ? ' style="--tp-search-cols: ' . $col . '"' : ''; ?> itemscope itemtype="http://schema.org/Blog">
         <?php
-        
         foreach($this -> items as $i => $item) {
             $this->item = $item;
         ?>
-            <div class="uk-article" itemprop="blogPost" itemscope itemtype="http://schema.org/BlogPosting">
+            <article class="tp-search-item" itemprop="blogPost" itemscope itemtype="http://schema.org/BlogPosting">
             <?php echo $this->loadTemplate('item'); ?>
-            </div>
+            </article>
         <?php
         }
         ?>
     </div>
-
     <?php if (($params->def('show_pagination', 1) == 1
         || ($params->get('show_pagination', 1) == 2)) && ($this->pagination->pagesTotal > 1)) : ?>
         <div class="tp-pagination">
@@ -53,7 +49,6 @@ if($this -> items):
                 <?php echo $this->pagination->getPagesCounter(); ?>
             </p>
             <?php endif; ?>
-
             <?php echo $this->pagination->getPagesLinks(); ?>
         </div>
     <?php endif;?>
