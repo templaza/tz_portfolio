@@ -518,7 +518,7 @@ class TZ_PortfolioTemplate {
                 $scss -> setImportPaths($importPaths);
                 $scss->setOutputStyle(\ScssPhp\ScssPhp\OutputStyle::COMPRESSED);
 
-                $content    = $scss -> compileString($compileCode);
+                $content    = $scss -> compileString($compileCode) -> getCss();
 
                 if(!file_exists($css_path)){
                     Folder::create($css_path);
@@ -545,7 +545,7 @@ class TZ_PortfolioTemplate {
     }
 
     protected static function clearCache($styleName = '', $bootverPrefix = '', $prefix = 'style') {
-        $template_dir   = COM_TZ_PORTFOLIO_PATH_SITE.'/css/style';
+        $template_dir   = COM_TZ_PORTFOLIO_MEDIA_PATH.'/css/style';
         $template_dir  .= $styleName?'/'.$styleName:'';
         $version = new Version();
         $version->refreshMediaVersion();
