@@ -1,0 +1,462 @@
+/* ==========================================================================
+   Front-end article form (Create / Edit article)
+   ========================================================================== */
+
+.tp-edit-page {
+  $tp-control-h: 2.75rem;
+
+  color: var(--tp-text);
+
+  /* ---------- Header ---------- */
+  .tp-edit__header {
+    margin-bottom: 1.5rem;
+  }
+  .tp-edit__heading {
+    margin: 0;
+    color: var(--tp-heading);
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+  .tp-edit__subtitle {
+    margin: .25rem 0 0;
+    color: var(--tp-heading);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .tp-edit__note {
+    margin: .35rem 0 0;
+    color: var(--tp-muted);
+    font-size: .875rem;
+  }
+
+  /* ---------- Main tabs: Details / Publishing / Options / Metadata ---------- */
+  joomla-tab#tp-tab-edit {
+    > div[role=tablist] {
+      gap: .25rem;
+      border: 0;
+      border-bottom: 1px solid var(--tp-border);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    > div[role=tablist] > button[role=tab] {
+      padding: .75rem 1rem;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      color: var(--tp-muted);
+      font-size: .9375rem;
+      font-weight: 600;
+
+      &:hover {
+        color: var(--tp-heading);
+      }
+      &[aria-selected=true] {
+        color: var(--tp-heading);
+      }
+      &[aria-selected=true]::after {
+        height: 2px;
+        bottom: 0;
+        border-radius: 2px;
+        background: var(--tp-accent);
+        opacity: 1;
+      }
+    }
+    > joomla-tab-element {
+      padding: 1.5rem 0 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  /* Joomla switches tabs to an accordion on small screens */
+  joomla-tab[view=accordion] {
+    gap: .5rem;
+
+    > button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: .85rem 1rem;
+      border: 1px solid var(--tp-border);
+      border-radius: var(--tp-radius-sm);
+      background: #fff;
+      box-shadow: none;
+      color: var(--tp-heading);
+      font-size: .9375rem;
+      font-weight: 600;
+      text-align: left;
+
+      &::after {
+        content: "\f078";
+        position: static;
+        height: auto;
+        background: none;
+        color: var(--tp-muted);
+        font-family: "Font Awesome 6 Free";
+        font-size: .75rem;
+        font-weight: 900;
+        opacity: 1;
+        transition: transform .2s ease;
+      }
+      &[aria-expanded=true] {
+        border-color: var(--tp-accent);
+        background: var(--tp-accent-soft);
+        color: var(--tp-accent);
+      }
+      &[aria-expanded=true]::after {
+        color: var(--tp-accent);
+        transform: rotate(180deg);
+      }
+    }
+    > joomla-tab-element {
+      padding: .75rem 0 .5rem !important;
+      border: 0;
+      background: transparent !important;
+      box-shadow: none;
+    }
+  }
+  .tp-edit__content joomla-tab[view=accordion] {
+    padding: .75rem;
+
+    > joomla-tab-element {
+      padding: .75rem 0 .25rem !important;
+    }
+  }
+
+  /* ---------- Details: main column + sidebar ---------- */
+  .tp-edit__layout {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+
+    @media (min-width: 960px) {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+    }
+  }
+  .tp-edit__main,
+  .tp-edit__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .tp-edit__card {
+    padding: 1.25rem;
+    border: 1px solid var(--tp-border);
+    border-radius: var(--tp-radius);
+    background: #fff;
+
+    > .control-group:last-child {
+      margin-bottom: 0;
+    }
+  }
+  .tp-edit__card-title {
+    margin: 0 0 1rem;
+    color: var(--tp-muted);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .tp-edit__card--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    column-gap: 1.5rem;
+  }
+  .tp-edit__card--title #jform_title {
+    min-height: 3.25rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  /* ---------- Content tabs (Content / media type / Fields / add-ons) ---------- */
+  .tp-edit__content {
+    overflow: hidden;
+    border: 1px solid var(--tp-border);
+    border-radius: var(--tp-radius);
+    background: #fff;
+
+    joomla-tab#tp-tab-add-on {
+      > div[role=tablist] {
+        border: 0;
+        border-bottom: 1px solid var(--tp-border);
+        border-radius: 0;
+        background: var(--tp-surface);
+        box-shadow: none;
+      }
+      > div[role=tablist] > button[role=tab] {
+        padding: .8rem 1.1rem;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        color: var(--tp-muted);
+        font-size: .875rem;
+        font-weight: 600;
+
+        &:hover,
+        &[aria-selected=true] {
+          color: var(--tp-heading);
+        }
+        &[aria-selected=true] {
+          background: #fff;
+        }
+        &[aria-selected=true]::after {
+          height: 2px;
+          bottom: -1px;
+          background: var(--tp-accent);
+          opacity: 1;
+        }
+      }
+      > joomla-tab-element {
+        padding: 1.25rem;
+        border: 0;
+        border-radius: 0;
+        background: #fff;
+        box-shadow: none;
+      }
+    }
+    .tox-tinymce {
+      border-color: var(--tp-border);
+      border-radius: var(--tp-radius-sm);
+    }
+  }
+
+  /* ---------- Fields ---------- */
+  .control-group {
+    margin: 0 0 1.1rem;
+  }
+  .control-label {
+    margin-bottom: .4rem;
+
+    label,
+    .form-label {
+      margin: 0;
+      color: var(--tp-heading);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    .star {
+      color: #dc2626;
+    }
+  }
+  .form-control,
+  .form-select,
+  .choices__inner,
+  .controls > input[type=text],
+  .controls > input[type=number],
+  .controls > textarea {
+    min-height: $tp-control-h;
+    border: 1px solid var(--tp-border);
+    border-radius: var(--tp-radius-sm);
+    background-color: #fff;
+    color: var(--tp-heading);
+    font-size: .9375rem;
+    box-shadow: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+
+    &:focus {
+      border-color: var(--tp-accent);
+      box-shadow: 0 0 0 3px var(--tp-accent-soft);
+      outline: 0;
+    }
+  }
+  .form-control[readonly],
+  .readonly {
+    background-color: var(--tp-surface);
+    color: var(--tp-muted);
+  }
+  .choices__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: .35rem .75rem;
+  }
+  .choices[data-type*=select-one] .choices__inner {
+    padding-right: 2.5rem;
+  }
+  .choices__list--multiple .choices__item {
+    border: 0;
+    border-radius: 999px;
+    background: var(--tp-accent-soft);
+    color: var(--tp-accent);
+    font-weight: 600;
+  }
+  .choices__list--dropdown {
+    border-color: var(--tp-border);
+    border-radius: var(--tp-radius-sm);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .12);
+  }
+  .form-text,
+  .controls > small,
+  .control-group small.form-text {
+    margin-top: .35rem;
+    color: var(--tp-muted);
+    font-size: .8125rem;
+    line-height: 1.45;
+  }
+  .input-group > .btn {
+    border-color: var(--tp-border);
+  }
+
+  /* Yes / No switchers */
+  .switcher {
+    border-radius: var(--tp-radius-sm);
+  }
+
+  /* ---------- Options accordion ---------- */
+  .accordion {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+  .accordion-item {
+    overflow: hidden;
+    border: 1px solid var(--tp-border) !important;
+    border-radius: var(--tp-radius) !important;
+  }
+  .accordion-button {
+    padding: 1rem 1.25rem;
+    color: var(--tp-heading);
+    font-weight: 600;
+    box-shadow: none;
+
+    &:not(.collapsed) {
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+    }
+    &:focus {
+      box-shadow: 0 0 0 3px var(--tp-accent-soft);
+    }
+  }
+  .accordion-body {
+    padding: 1.25rem;
+  }
+  .tp-edit__fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    column-gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .tip {
+    color: var(--tp-muted);
+    font-size: .875rem;
+  }
+
+  /* ---------- Action bar (sticks to the bottom while the form scrolls) ---------- */
+  .tp-edit__actions {
+    position: sticky;
+    bottom: 1rem;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .5rem;
+    margin-top: 1.5rem;
+    padding: .75rem;
+    border: 1px solid var(--tp-border);
+    border-radius: var(--tp-radius);
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .1);
+    backdrop-filter: blur(8px);
+  }
+  .tp-edit__history {
+    margin-right: auto;
+  }
+  .tp-edit__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    height: $tp-control-h;
+    padding: 0 1.1rem;
+    border: 1px solid var(--tp-border);
+    border-radius: var(--tp-radius-sm);
+    background: #fff;
+    color: var(--tp-heading);
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, filter .15s ease;
+
+    &:hover {
+      border-color: #cbd5e1;
+      background: var(--tp-surface);
+    }
+    &:focus-visible {
+      outline: 0;
+      box-shadow: 0 0 0 3px var(--tp-accent-soft);
+    }
+  }
+  .tp-edit__btn--primary {
+    border-color: var(--tp-accent);
+    background: var(--tp-accent);
+    color: #fff;
+
+    &:hover {
+      border-color: var(--tp-accent);
+      background: var(--tp-accent);
+      filter: brightness(1.1);
+    }
+  }
+  .tp-edit__btn--ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--tp-muted);
+
+    &:hover {
+      border-color: transparent;
+      color: var(--tp-heading);
+    }
+  }
+  .tp-edit__btn--danger {
+    border-color: #fecaca;
+    color: #b91c1c;
+
+    &:hover {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .tp-edit__card,
+    .tp-edit__content joomla-tab#tp-tab-add-on > joomla-tab-element {
+      padding: 1rem;
+    }
+    .tp-edit__actions {
+      bottom: .5rem;
+      flex-wrap: nowrap;
+      padding: .5rem;
+    }
+    .tp-edit__btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 0 .75rem;
+      font-size: .875rem;
+    }
+    .tp-edit__btn--ghost {
+      flex: 0 0 auto;
+      width: 2.75rem;
+      padding: 0;
+
+      .tp-edit__btn-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+    }
+  }
+}

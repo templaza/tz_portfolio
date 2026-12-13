@@ -99,14 +99,30 @@ $url    = 'index.php?option=com_tz_portfolio&view='.$this -> getName()
     .'&a_id=' . (int) $this->item->id;
 ?>
 
+<?php
+$user       = Factory::getApplication()->getIdentity();
+$canApprove = $user -> authorise('core.approve', 'com_tz_portfolio');
+$isNew      = empty($this -> item -> id);
+$saveText   = Text::_('JSAVE');
+if(!$canApprove){
+    $saveText   = Text::_('COM_TZ_PORTFOLIO_SUBMIT_APPROVE');
+}
+if($canApprove && ($this -> item -> state == 3 || $this -> item -> state == 4)){
+    $saveText   = Text::_('COM_TZ_PORTFOLIO_APPROVE_AND_PUBLISH');
+}
+$heading    = $params->get('show_page_heading') ? $params->get('page_heading') : '';
+if(!$heading){
+    $heading    = Text::_($isNew ? 'COM_TZ_PORTFOLIO_FORM_CREATE_HEADING' : 'COM_TZ_PORTFOLIO_FORM_EDIT_HEADING');
+}
+?>
 <div class="tp-edit-page<?php echo $this->pageclass_sfx; ?>">
-    <?php if ($params->get('show_page_heading')){ ?>
-        <div class="page-header">
-            <h1>
-                <?php echo $this->escape($params->get('page_heading')); ?>
-            </h1>
-        </div>
-    <?php } ?>
+    <div class="tp-edit__header">
+        <h1 class="tp-edit__heading"><?php echo $this->escape($heading); ?></h1>
+        <?php if(!$isNew && $this -> item -> title){ ?>
+            <p class="tp-edit__subtitle"><?php echo $this->escape($this -> item -> title); ?></p>
+        <?php } ?>
+        <p class="tp-edit__note"><?php echo Text::_('COM_TZ_PORTFOLIO_FORM_REQUIRED_NOTE'); ?></p>
+    </div>
 
     <form action="<?php echo Route::_($url);
     ?>" method="post" name="adminForm" id="adminForm" class="form-validate form-vertical"
@@ -117,87 +133,102 @@ $url    = 'index.php?option=com_tz_portfolio&view='.$this -> getName()
             <?php
             // Start tab general
             echo HTMLHelper::_('uitab.addTab', 'tp-tab-edit', 'tp-tab-edit__general', Text::_('JDETAILS')); ?>
-                <div class="row">
-                    <div class="col-md-6">
-                        <?php echo $this->form->renderField('title'); ?>
-                        <?php echo $this->form->renderField('alias'); ?>
-
-                        <div class="control-group">
-                            <div class="control-label">
-                                <label><?php echo $this->form->getLabel('tags');?></label>
-                            </div>
-                            <div class="controls">
-                                <?php echo $this -> form -> getInput('tags'); ?>
-                                <div><?php echo Text::_('COM_TZ_PORTFOLIO_FORM_TAGS_DESC');?></div>
-                            </div>
+                <div class="tp-edit__layout">
+                    <div class="tp-edit__main">
+                        <div class="tp-edit__card tp-edit__card--title">
+                            <?php echo $this->form->renderField('title'); ?>
+                            <?php echo $this->form->renderField('alias'); ?>
                         </div>
-                        <?php echo $this->form->renderField('state'); ?>
-                        <?php echo $this->form->renderField('access'); ?>
-                        <?php echo $this->form->renderField('id'); ?>
+
+                        <?php
+                        // Before description position
+                        echo $this -> loadTemplate('addon_before_description');
+                        ?>
+
+                        <div class="tp-edit__content">
+                        <?php echo HTMLHelper::_('uitab.startTabSet', 'tp-tab-add-on', array('active' => 'tp-tab-add-on__content')); ?>
+                            <?php echo HTMLHelper::_('uitab.addTab', 'tp-tab-add-on', 'tp-tab-add-on__content', Text::_('COM_TZ_PORTFOLIO_TAB_CONTENT')); ?>
+                            <?php echo $this->form->getInput('articletext'); ?>
+                            <?php echo HTMLHelper::_('uitab.endTab'); ?>
+
+                            <?php
+                            if($this -> plgTabs && count($this -> plgTabs)) {
+                                foreach ($this->plgTabs as $media) {
+                                    echo HTMLHelper::_('uitab.addTab', 'tp-tab-add-on', 'tp-tab-add-on__mediatype-'.$media -> type -> value, $media -> type -> text);
+                                    echo $media -> html;
+                                    echo HTMLHelper::_('uitab.endTab');
+                                }
+                            }
+                            ?>
+
+                            <?php
+                            // Create extra fields tabs
+                            echo HTMLHelper::_('uitab.addTab', 'tp-tab-add-on', 'tp-tab-add-on__fields', Text::_('COM_TZ_PORTFOLIO_TAB_FIELDS'));
+                            echo $this-> loadTemplate('extrafields');
+                            echo HTMLHelper::_('uitab.endTab');
+                            ?>
+
+                            <?php
+                            // Create advanced tabs from add-ons
+                            if(isset($this -> advancedDesc) && count($this -> advancedDesc)){
+                                foreach($this -> advancedDesc as $i => $advance){
+                                    echo HTMLHelper::_('uitab.addTab', 'tp-tab-add-on',
+                                        'tp-tab-add-on__'.$advance -> group.'-'.$advance -> addon, $advance -> title);
+                                    echo $advance -> html;
+                                    echo HTMLHelper::_('uitab.endTab');
+                                }
+                            }
+                            ?>
+
+                        <?php echo HTMLHelper::_('uitab.endTabSet'); ?>
+                        </div>
                     </div>
-                    <div class="col-md-6">
-                        <?php echo $this->form->renderField('catid'); ?>
-                        <?php echo $this->form->renderField('second_catid'); ?>
-                        <?php echo $this->form->renderField('groupid'); ?>
-                        <?php echo $this->form->renderField('type'); ?>
-                        <?php echo $this->form->renderField('featured'); ?>
-                        <?php echo $this->form->renderField('language'); ?>
-                        <?php echo $this->form->renderField('template_id'); ?>
-                        <?php echo $this -> form -> renderField('priority');?>
+
+                    <div class="tp-edit__aside">
+                        <section class="tp-edit__card">
+                            <h2 class="tp-edit__card-title"><?php echo Text::_('COM_TZ_PORTFOLIO_FORM_PANEL_PUBLISH'); ?></h2>
+                            <?php echo $this->form->renderField('state'); ?>
+                            <?php echo $this->form->renderField('featured'); ?>
+                            <?php echo $this->form->renderField('access'); ?>
+                            <?php echo $this->form->renderField('language'); ?>
+                            <?php if($isNew){ ?>
+                                <input type="hidden" name="<?php echo $this->form->getField('id')->name; ?>" value="0" />
+                            <?php }else{ ?>
+                                <?php echo $this->form->renderField('id'); ?>
+                            <?php } ?>
+                        </section>
+
+                        <section class="tp-edit__card">
+                            <h2 class="tp-edit__card-title"><?php echo Text::_('COM_TZ_PORTFOLIO_FORM_PANEL_ORGANISE'); ?></h2>
+                            <?php echo $this->form->renderField('catid'); ?>
+                            <?php echo $this->form->renderField('second_catid'); ?>
+                            <div class="control-group">
+                                <div class="control-label"><?php echo $this->form->getLabel('tags'); ?></div>
+                                <div class="controls">
+                                    <?php echo $this -> form -> getInput('tags'); ?>
+                                    <div class="form-text"><?php echo Text::_('COM_TZ_PORTFOLIO_FORM_TAGS_DESC'); ?></div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="tp-edit__card">
+                            <h2 class="tp-edit__card-title"><?php echo Text::_('COM_TZ_PORTFOLIO_FORM_PANEL_DISPLAY'); ?></h2>
+                            <?php echo $this->form->renderField('type'); ?>
+                            <?php echo $this->form->renderField('groupid'); ?>
+                            <?php echo $this->form->renderField('template_id'); ?>
+                            <?php echo $this -> form -> renderField('priority'); ?>
+                        </section>
                     </div>
                 </div>
-
-                <?php
-                // Before description position
-                echo $this -> loadTemplate('addon_before_description');
-                ?>
-
-                <?php echo HTMLHelper::_('uitab.startTabSet', 'tp-tab-add-on', array('active' => 'tp-tab-add-on__content')); ?>
-                    <?php echo HTMLHelper::_('uitab.addTab', 'tp-tab-add-on', 'tp-tab-add-on__content', Text::_('COM_TZ_PORTFOLIO_TAB_CONTENT')); ?>
-                    <?php echo $this->form->getInput('articletext'); ?>
-                    <?php echo HTMLHelper::_('uitab.endTab'); ?>
-
-                    <?php
-                    if($this -> plgTabs && count($this -> plgTabs)) {
-                        foreach ($this->plgTabs as $media) {
-                            echo HTMLHelper::_('uitab.addTab', 'tp-tab-add-on', 'tp-tab-add-on__mediatype-'.$media -> type -> value, $media -> type -> text);
-                            echo $media -> html;
-                            echo HTMLHelper::_('uitab.endTab');
-                        }
-                    }
-                    ?>
-
-                    <?php
-                    // Create extra fields tabs
-                    echo HTMLHelper::_('uitab.addTab', 'tp-tab-add-on', 'tp-tab-add-on__fields', Text::_('COM_TZ_PORTFOLIO_TAB_FIELDS'));
-                    echo $this-> loadTemplate('extrafields');
-                    echo HTMLHelper::_('uitab.endTab');
-                    ?>
-
-
-                    <?php
-                    // Create advanced tabs from add-ons
-                    if(isset($this -> advancedDesc) && count($this -> advancedDesc)){
-                        foreach($this -> advancedDesc as $i => $advance){
-                            $id              = 'tztabsaddonsplg_'.$advance -> group.'_'
-                                .$advance -> addon;
-
-                            echo HTMLHelper::_('uitab.addTab', 'tp-tab-add-on',
-                                'tp-tab-add-on__'.$advance -> group.'-'.$advance -> addon, $advance -> title);
-                            echo $advance -> html;
-                            echo HTMLHelper::_('uitab.endTab');
-                        }
-                    }
-                    ?>
-
-                <?php echo HTMLHelper::_('uitab.endTabSet'); ?>
 
             <?php echo HTMLHelper::_('uitab.endTab'); // End tab general ?>
 
             <?php // Start tab publishing
             echo HTMLHelper::_('uitab.addTab', 'tp-tab-edit', 'tp-tab-edit__publishing', Text::_('COM_TZ_PORTFOLIO_PUBLISHING')); ?>
-                <?php echo $this->form->renderField('publish_up'); ?>
-                <?php echo $this->form->renderField('publish_down'); ?>
+                <div class="tp-edit__card tp-edit__card--grid">
+                    <?php echo $this->form->renderField('publish_up'); ?>
+                    <?php echo $this->form->renderField('publish_down'); ?>
+                </div>
             <?php echo HTMLHelper::_('uitab.endTab'); // End tab publishing ?>
 
             <?php // Start tab options
@@ -215,7 +246,7 @@ $url    = 'index.php?option=com_tz_portfolio&view='.$this -> getName()
                         <?php if (isset($fieldSet->description) && trim($fieldSet->description)) { ?>
                             <p class="tip"><?php echo $this->escape(Text::_($fieldSet->description)); ?></p>
                         <?php } ?>
-                        <fieldset>
+                        <fieldset class="tp-edit__fieldset">
                             <?php foreach ($this->form->getFieldset($name) as $field) {
                                 echo $field->renderField();
                             } ?>
@@ -230,47 +261,38 @@ $url    = 'index.php?option=com_tz_portfolio&view='.$this -> getName()
             <?php // Start tab metadata
             echo HTMLHelper::_('uitab.addTab', 'tp-tab-edit', 'tp-tab-edit__metadata',
                 Text::_('COM_TZ_PORTFOLIO_METADATA')); ?>
-                <?php echo $this->loadTemplate('metadata'); ?>
+                <div class="tp-edit__card tp-edit__card--grid">
+                    <?php echo $this->loadTemplate('metadata'); ?>
+                </div>
             <?php echo HTMLHelper::_('uitab.endTab'); // End tab metadata ?>
 
         <?php echo HTMLHelper::_('uitab.endTabSet'); ?>
 
         <?php
-        // Before description position
+        // After description position
         echo $this -> loadTemplate('addon_after_description');
         ?>
 
-        <?php
-        $user       = Factory::getApplication()->getIdentity();
-        $canApprove = $user -> authorise('core.approve', 'com_tz_portfolio');
-        $saveText   = Text::_('JSAVE');
-        if(!$canApprove){
-            $saveText   = Text::_('COM_TZ_PORTFOLIO_SUBMIT_APPROVE');
-        }
-        if($canApprove && ($this -> item -> state == 3 || $this -> item -> state == 4)){
-            $saveText   = Text::_('COM_TZ_PORTFOLIO_APPROVE_AND_PUBLISH');
-        }
-        ?>
-        <div class="uk-margin-top" data-uk-margin>
-                <button type="button" class="uk-button uk-button-primary" onclick="Joomla.submitbutton('article.save')">
-                    <i class="fas fa-check"></i> <?php echo $saveText; ?>
-                </button>
-            <?php if(!$canApprove){ ?>
-                <button type="button" class="uk-button uk-button-primary" onclick="Joomla.submitbutton('article.draft')">
-                    <i class="fas fa-check"></i> <?php echo Text::_('COM_TZ_PORTFOLIO_SAVE_DRAFT') ?>
-                </button>
-            <?php } ?>
-            <?php if($canApprove && ($this -> item -> state == 3 || $this -> item -> state == 4)){ ?>
-                <button type="button" class="uk-button uk-button-primary" onclick="Joomla.submitbutton('article.reject')">
-                    <i class="fas fa-check"></i> <?php echo Text::_('COM_TZ_PORTFOLIO_REJECT') ?>
-                </button>
-            <?php } ?>
-                <button type="button" class="uk-button uk-button-danger" onclick="Joomla.submitbutton('article.cancel')">
-                    <i class="fas fa-times-circle"></i> <?php echo Text::_('JCANCEL') ?>
-                </button>
+        <div class="tp-edit__actions">
             <?php if ($params->get('save_history', 0) && $this->item->id) : ?>
-                <?php echo $this->form->getInput('contenthistory'); ?>
+                <div class="tp-edit__history"><?php echo $this->form->getInput('contenthistory'); ?></div>
             <?php endif; ?>
+            <button type="button" class="tp-edit__btn tp-edit__btn--ghost" title="<?php echo $this->escape(Text::_('JCANCEL')); ?>" onclick="Joomla.submitbutton('article.cancel')">
+                <span class="fas fa-times" aria-hidden="true"></span> <span class="tp-edit__btn-text"><?php echo Text::_('JCANCEL') ?></span>
+            </button>
+            <?php if($canApprove && ($this -> item -> state == 3 || $this -> item -> state == 4)){ ?>
+                <button type="button" class="tp-edit__btn tp-edit__btn--danger" onclick="Joomla.submitbutton('article.reject')">
+                    <span class="fas fa-ban" aria-hidden="true"></span> <?php echo Text::_('COM_TZ_PORTFOLIO_REJECT') ?>
+                </button>
+            <?php } ?>
+            <?php if(!$canApprove){ ?>
+                <button type="button" class="tp-edit__btn tp-edit__btn--secondary" onclick="Joomla.submitbutton('article.draft')">
+                    <span class="far fa-file-lines" aria-hidden="true"></span> <?php echo Text::_('COM_TZ_PORTFOLIO_SAVE_DRAFT') ?>
+                </button>
+            <?php } ?>
+            <button type="button" class="tp-edit__btn tp-edit__btn--primary" onclick="Joomla.submitbutton('article.save')">
+                <span class="fas fa-check" aria-hidden="true"></span> <?php echo $saveText; ?>
+            </button>
         </div>
 
         <input type="hidden" name="task" value="" />
