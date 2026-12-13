@@ -450,7 +450,9 @@ class HtmlView extends BaseHtmlView
 
             if($catAllow){
                 $category = Categories::getInstance('TZ_Portfolio')->get($this->item->catid);
-                while ($category && ($menu->query['option'] != 'com_tz_portfolio' || $menu->query['view'] == 'article' || $id != $category->id) && $category->id > 1)
+                // Stop at the root node: its id is the string 'root' and "'root' > 1" is true on PHP 8,
+                // so the old "id > 1" check let ROOT into the breadcrumb
+                while ($category && ($menu->query['option'] != 'com_tz_portfolio' || $menu->query['view'] == 'article' || $id != $category->id) && $category->level > 0)
                 {
                     $path[] = array('title' => $category->title, 'link' => RouteHelper::getCategoryRoute($category->id));
                     $category = $category->getParent();

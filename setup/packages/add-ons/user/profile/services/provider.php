@@ -53,7 +53,7 @@ return new class () implements ServiceProviderInterface {
             function (Container $container) {
                 $addon     = new Profile(
                     $container->get(DispatcherInterface::class),
-                    (array) AddonHelper::getAddOn('content', 'vote')
+                    (array) AddonHelper::getAddOn('user', 'profile')
                 );
 
                 $addon -> setApplication(Factory::getApplication());

@@ -43,7 +43,7 @@ if ($options)
     if($switcher){
         $class  = '';
         $attrib = null;
-        JHtml::_('script', 'system/fields/switcher.js', array('version' => 'auto', 'relative' => true));
+        \Joomla\CMS\HTML\HTMLHelper::_('script', 'system/fields/switcher.js', array('version' => 'auto', 'relative' => true));
     }
 ?>
 
@@ -63,7 +63,7 @@ if ($options)
         <?php
         if ($option->text == strtoupper($option->text))
         {
-            $text = JText::_($option->text);
+            $text = \Joomla\CMS\Language\Text::_($option->text);
         }
         else
         {

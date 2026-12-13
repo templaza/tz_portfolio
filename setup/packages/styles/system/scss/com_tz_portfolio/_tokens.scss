@@ -1,0 +1,18 @@
+// Design tokens of the portfolio view and mod_tz_portfolio for this style.
+// The other views get their tokens from the component CSS
+// (media/com_tz_portfolio/scss/component/_tokens.scss); override them here with
+// #{$tp-view-wrappers} { ... } to restyle those views for this style.
+
+#portfolio,
+.tz_portfolio[id^="TzContent"] {
+  --tp-accent: var(--cassiopeia-color-link, #2563eb);
+  --tp-accent-soft: rgba(37, 99, 235, .08);
+  --tp-heading: #0f172a;
+  --tp-text: #334155;
+  --tp-muted: #64748b;
+  --tp-border: #e2e8f0;
+  --tp-surface: #f8fafc;
+  --tp-radius: 16px;
+  --tp-radius-sm: 10px;
+  --tp-card-ratio: 4 / 3;
+}

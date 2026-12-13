@@ -34,7 +34,7 @@ if(($category = $this -> categoryAbout) && (($params -> get('show_cat_about_titl
         <h2 class="title"><?php echo $category -> title; ?></h2>
     <?php } ?>
     <?php if($params -> get('show_cat_about_image', 0) && $category -> images){?>
-    <img src="<?php echo JUri::root(true).'/'.$category -> images;?>" alt="<?php
+    <img src="<?php echo \Joomla\CMS\Uri\Uri::root(true).'/'.$category -> images;?>" alt="<?php
     echo $category -> title; ?>" class="mb-2"/>
     <?php } ?>
     <?php if($params -> get('show_cat_about_description', 0) && $category -> description){?>

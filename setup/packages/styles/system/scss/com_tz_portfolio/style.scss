@@ -14,5 +14,11 @@
 /* Import scss from core*/
 //@import '/media/com_tz_portfolio/scss/site/style';
 @import '../../../../../../media/com_tz_portfolio/scss/site/style';
+@import '../../../../../../media/com_tz_portfolio/scss/site/mixins';
 
 @import "basic";
+@import "tokens";
+/* Single article, date, categories, my articles, form and search are styled by
+   the component CSS (media/com_tz_portfolio/css/site.css). This style only
+   adds the portfolio listing and mod_tz_portfolio. */
+@import "portfolio";

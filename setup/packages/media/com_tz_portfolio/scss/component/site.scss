@@ -1,0 +1,24 @@
+/* ==========================================================================
+   TZ Portfolio - component CSS (front end)
+
+   Layout and components of the views that every style shares: single
+   article, date, categories, my articles, article form and search.
+   Compiled to media/com_tz_portfolio/css/site.css and site.min.css, loaded
+   by the "Load Component CSS" option (Options > Advanced).
+
+   A style changes the look by overriding the --tp-* tokens (see _tokens.scss)
+   and adds its own CSS on top; the portfolio listing stays in each style.
+
+   Rebuild after a change (from setup/packages):
+   sass --no-source-map media/com_tz_portfolio/scss/component/site.scss media/com_tz_portfolio/css/site.css
+   sass --no-source-map --style=compressed media/com_tz_portfolio/scss/component/site.scss media/com_tz_portfolio/css/site.min.css
+   ========================================================================== */
+
+@import "../site/mixins";
+@import "tokens";
+@import "article";
+@import "date";
+@import "categories";
+@import "myarticles";
+@import "form";
+@import "search";

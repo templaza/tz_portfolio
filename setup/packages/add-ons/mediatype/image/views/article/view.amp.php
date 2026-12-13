@@ -55,7 +55,7 @@ class PlgTZ_Portfolio_PlusMediaTypeImageViewArticle extends JViewLegacy{
                                 $image_url = str_replace('.' . $image_url_ext, '_' . $size . '.'
                                     . $image_url_ext, $image->url);
 
-                                $image->related_url = JURI::root() . $image_url;
+                                $image->related_url = \Joomla\CMS\Uri\Uri::root() . $image_url;
                             }
                         }
 
@@ -67,7 +67,7 @@ class PlgTZ_Portfolio_PlusMediaTypeImageViewArticle extends JViewLegacy{
                                 }
                                 $image_url = str_replace('.' . $image_url_ext, '_' . $size . '.'
                                     . $image_url_ext, $image->url);
-                                $image->url = JURI::root() . $image_url;
+                                $image->url = \Joomla\CMS\Uri\Uri::root() . $image_url;
 
 //                                if($this -> getLayout() != 'related') {
 //                                    JFactory::getDocument()->addCustomTag('<meta property="og:image" content="' . $image->url . '"/>');
@@ -81,7 +81,7 @@ class PlgTZ_Portfolio_PlusMediaTypeImageViewArticle extends JViewLegacy{
                                 $image_url_ext = File::getExt($image->url_detail);
                                 $image_url = str_replace('.' . $image_url_ext, '_' . $size . '.'
                                     . $image_url_ext, $image->url_detail);
-                                $image->url_detail = JURI::root() . $image_url;
+                                $image->url_detail = \Joomla\CMS\Uri\Uri::root() . $image_url;
                             }
                         }
 

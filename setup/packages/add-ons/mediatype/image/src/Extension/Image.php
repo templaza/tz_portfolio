@@ -152,6 +152,14 @@ class Image extends AddOn
                 $this -> setVariable('image_properties', $image_properties);
             }
             $this -> setVariable('item', $article);
+
+            // The add-on only has article and portfolio views: other listings (date, tags, users,
+            // featured, search) show the image like the portfolio view instead of nothing
+            if(in_array($context, ['com_tz_portfolio.date', 'com_tz_portfolio.tags', 'com_tz_portfolio.users',
+                'com_tz_portfolio.featured', 'com_tz_portfolio.search'])){
+                $context    = 'com_tz_portfolio.portfolio';
+            }
+
             return parent::onContentDisplayMediaType($context, $article, $params, $page, $layout);
         }
     }

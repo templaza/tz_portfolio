@@ -21,7 +21,7 @@
 defined('_JEXEC') or die;
 
 if($item && $image && isset($image -> url) && !empty($image -> url)):
-    $doc    = JFactory::getDocument();
+    $doc    = \Joomla\CMS\Factory::getDocument();
     $doc -> addStyleSheet(TZ_Portfolio_PlusUri::base().'/addons/mediatype/image/css/style.css', array('version' => 'auto'));
     $image_uikit  =   $params->get('mt_image_uikit',0);
     if($params -> get('mt_show_image',1)):

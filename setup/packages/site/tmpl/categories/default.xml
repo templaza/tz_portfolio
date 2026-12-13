@@ -33,6 +33,26 @@
 		</field>
 	</fieldset>
 	<fieldset name="basic" label="JGLOBAL_CATEGORIES_OPTIONS">
+			<field name="categories_layout" type="list"
+				default="list"
+				label="COM_TZ_PORTFOLIO_CATEGORIES_LAYOUT_LABEL"
+				description="COM_TZ_PORTFOLIO_CATEGORIES_LAYOUT_DESC"
+			>
+				<option value="list">COM_TZ_PORTFOLIO_CATEGORIES_LAYOUT_LIST</option>
+				<option value="grid">COM_TZ_PORTFOLIO_CATEGORIES_LAYOUT_GRID</option>
+			</field>
+
+			<field name="categories_columns" type="list"
+				default="3"
+				label="COM_TZ_PORTFOLIO_CATEGORIES_COLUMNS_LABEL"
+				description="COM_TZ_PORTFOLIO_CATEGORIES_COLUMNS_DESC"
+				showon="categories_layout:grid"
+			>
+				<option value="2">J2</option>
+				<option value="3">J3</option>
+				<option value="4">J4</option>
+			</field>
+
 
 			<field name="show_base_description" type="list"
 				label="JGLOBAL_FIELD_SHOW_BASE_DESCRIPTION_LABEL"

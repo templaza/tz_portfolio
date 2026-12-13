@@ -21,22 +21,39 @@
 
 -------------------------------------------------------------------------*/
 
-namespace TemPlaza\Component\TZ_Portfolio\AddOn\Content\Vote\Site\Model;
+
+namespace TemPlaza\Component\TZ_Portfolio\AddOn\User\Profile\Site\Model;
 
 // No direct access.
 defined('_JEXEC') or die;
 
-use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
-use TemPlaza\Component\TZ_Portfolio\AddOn\Content\Vote\Helper\VoteHelper;
+use TemPlaza\Component\TZ_Portfolio\AddOn\User\Profile\Helper\ProfileHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\AddOn\AddOnItemModel;
 
 class PortfolioModel extends AddOnItemModel {
 
     protected $authorId;
 
-    public function getAuthorAbout($authorId = null){
-        $authorId   = $authorId?$authorId:$this -> authorId;
+    public function __construct($config = [], $factory = null)
+    {
+        parent::__construct($config, $factory);
 
-        return PlgTZ_Portfolio_PlusUserProfileHelper::getAuthorAbout($authorId);
+        if(isset($config['authorId'])){
+            $this -> authorId   = (int) $config['authorId'];
+        }
+    }
+
+    /**
+     * Get the information of the article's author (or of the given user).
+     */
+    public function getAuthorAbout($authorId = null){
+        $authorId   = $authorId ?: $this -> authorId;
+
+        if(!$authorId && $this -> article){
+            $authorId   = !empty($this -> article -> author_id) ? $this -> article -> author_id
+                : ($this -> article -> created_by ?? 0);
+        }
+
+        return ProfileHelper::getAuthorAbout((int) $authorId);
     }
 }

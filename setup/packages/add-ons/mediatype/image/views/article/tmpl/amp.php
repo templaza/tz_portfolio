@@ -38,7 +38,7 @@ if($item && $image && isset($image -> url) && !empty($image -> url)):
     <div class="tz_portfolio_plus_image">
         <?php if(isset($image -> url_detail) && trim($image -> url_detail)){
             $orgUrlDetail     = TZ_Portfolio_PlusFrontHelper::getImageURLBySize($orgImage -> url_detail);
-            $propertiesDetail = JImage::getImageFileProperties(JPATH_SITE.'/'.$orgUrlDetail);
+            $propertiesDetail = \Joomla\CMS\Image\Image::getImageFileProperties(JPATH_SITE.'/'.$orgUrlDetail);
 //            var_dump($image -> url_detail);
 //            var_dump($orgImage -> url_detail);
 //            var_dump($propertiesDetail); die();
@@ -51,7 +51,7 @@ if($item && $image && isset($image -> url) && !empty($image -> url)):
         <?php }else{
 
             $orgUrl     = TZ_Portfolio_PlusFrontHelper::getImageURLBySize($orgImage -> url);
-            $properties = JImage::getImageFileProperties(JPATH_SITE.'/'.$orgUrl); ?>
+            $properties = \Joomla\CMS\Image\Image::getImageFileProperties(JPATH_SITE.'/'.$orgUrl); ?>
             <amp-img src="<?php echo $image -> url;?>"
                      width="<?php echo $properties -> width;?>"
                      height="<?php echo $properties -> height;?>"

@@ -76,7 +76,7 @@ class GroupController extends FormController
                     }
                     else
                     {
-                        Factory::getApplication() -> enqueueMessage(JText::_('JLIB_APPLICATION_ERROR_DELETE_NOT_PERMITTED'), 'error');
+                        Factory::getApplication() -> enqueueMessage(\Joomla\CMS\Language\Text::_('JLIB_APPLICATION_ERROR_DELETE_NOT_PERMITTED'), 'error');
                         return false;
                     }
                 }

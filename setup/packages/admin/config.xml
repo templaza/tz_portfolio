@@ -281,10 +281,67 @@
                    type="text"
                    default="No more items to load"
                    label="COM_TZ_PORTFOLIO_NO_MORE_PAGE_TEXT"/>
-            <field name="tz_column_width"
-                   type="text"
-                   default="360"
-                   label="COM_TZ_PORTFOLIO_TZ_COLUMN_WIDTH"/>
+            <field type="spacer" name="spacer_portfolio_columns"
+                   class="alert alert-info btn-block"
+                   label="COM_TZ_PORTFOLIO_COLUMNS_TITLE"
+                   description="COM_TZ_PORTFOLIO_COLUMNS_DESC"/>
+            <field type="list" name="column_xs" default="1"
+                   label="COM_TZ_PORTFOLIO_COLUMNS_XS">
+                <option value="1">J1</option>
+                <option value="2">J2</option>
+                <option value="3">J3</option>
+                <option value="4">J4</option>
+                <option value="5">J5</option>
+                <option value="6">J6</option>
+            </field>
+            <field type="list" name="column_s" default="2"
+                   label="COM_TZ_PORTFOLIO_COLUMNS_S">
+                <option value="inherit">COM_TZ_PORTFOLIO_COLUMNS_INHERIT</option>
+                <option value="1">J1</option>
+                <option value="2">J2</option>
+                <option value="3">J3</option>
+                <option value="4">J4</option>
+                <option value="5">J5</option>
+                <option value="6">J6</option>
+            </field>
+            <field type="list" name="column_m" default="3"
+                   label="COM_TZ_PORTFOLIO_COLUMNS_M">
+                <option value="inherit">COM_TZ_PORTFOLIO_COLUMNS_INHERIT</option>
+                <option value="1">J1</option>
+                <option value="2">J2</option>
+                <option value="3">J3</option>
+                <option value="4">J4</option>
+                <option value="5">J5</option>
+                <option value="6">J6</option>
+            </field>
+            <field type="list" name="column_l" default="inherit"
+                   label="COM_TZ_PORTFOLIO_COLUMNS_L">
+                <option value="inherit">COM_TZ_PORTFOLIO_COLUMNS_INHERIT</option>
+                <option value="1">J1</option>
+                <option value="2">J2</option>
+                <option value="3">J3</option>
+                <option value="4">J4</option>
+                <option value="5">J5</option>
+                <option value="6">J6</option>
+            </field>
+            <field type="list" name="column_xl" default="inherit"
+                   label="COM_TZ_PORTFOLIO_COLUMNS_XL">
+                <option value="inherit">COM_TZ_PORTFOLIO_COLUMNS_INHERIT</option>
+                <option value="1">J1</option>
+                <option value="2">J2</option>
+                <option value="3">J3</option>
+                <option value="4">J4</option>
+                <option value="5">J5</option>
+                <option value="6">J6</option>
+            </field>
+            <field type="list" name="column_gap" default="default"
+                   label="COM_TZ_PORTFOLIO_COLUMN_GAP">
+                <option value="small">COM_TZ_PORTFOLIO_COLUMN_GAP_SMALL</option>
+                <option value="default">COM_TZ_PORTFOLIO_COLUMN_GAP_DEFAULT</option>
+                <option value="medium">COM_TZ_PORTFOLIO_COLUMN_GAP_MEDIUM</option>
+                <option value="large">COM_TZ_PORTFOLIO_COLUMN_GAP_LARGE</option>
+                <option value="collapse">COM_TZ_PORTFOLIO_COLUMN_GAP_COLLAPSE</option>
+            </field>
             <field type="radio"
                    layout="joomla.form.field.radio.switcher"
                    name="remember_recent_article"
@@ -804,6 +861,14 @@
                    label="COM_TZ_PORTFOLIO_UIKIT_LOADING">
                 <option value="cdn">COM_TZ_PORTFOLIO_CDN</option>
                 <option value="local">COM_TZ_PORTFOLIO_LOCAL</option>
+            </field>
+            <field type="radio" name="load_component_css"
+                   layout="joomla.form.field.radio.switcher"
+                   default="1" class="switcher btn-group"
+                   label="COM_TZ_PORTFOLIO_LOAD_COMPONENT_CSS_LABEL"
+                   description="COM_TZ_PORTFOLIO_LOAD_COMPONENT_CSS_DESC">
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
             </field>
 <!--            <field type="radio" name="enable_jquery"-->
 <!--                   layout="joomla.form.field.radio.switcher"-->

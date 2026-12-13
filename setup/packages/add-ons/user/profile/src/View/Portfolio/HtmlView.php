@@ -21,16 +21,15 @@
 
 -------------------------------------------------------------------------*/
 
+
 namespace TemPlaza\Component\TZ_Portfolio\AddOn\User\Profile\Site\View\Portfolio;
 
 // No direct access.
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\Uri\Uri;
-use Joomla\Filesystem\File;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
-use Joomla\CMS\WebAsset\WebAssetManager;
+use Joomla\Registry\Registry;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioUri;
 
 /**
@@ -44,9 +43,15 @@ class HtmlView extends BaseHtmlView
 
     public function display($tpl = null){
         $state                  = $this -> get('State');
-        $addon                  = $state -> get($this -> getName().'.addon');
-        $this -> params         = $addon -> params;
+        $params                 = $state ? $state -> get('params') : null;
+        $this -> params         = $params instanceof Registry ? $params : new Registry($params);
         $this -> authorAbout    = $this -> get('AuthorAbout');
+
+        if($this -> authorAbout){
+            Factory::getApplication() -> getDocument() -> getWebAssetManager() -> registerAndUseStyle('com_tz_portfolio.addon.user.profile',
+                TZ_PortfolioUri::root() . '/add-ons/user/profile/css/style.css', ['version' => 'auto']);
+        }
+
         return parent::display($tpl);
     }
 }

@@ -26,28 +26,36 @@ defined('_JEXEC') or die();
 
 use Joomla\CMS\Language\Text;
 
-$params = &$this -> params;
+$params     = &$this -> params;
+$searchword = (string) $this -> state -> get('filter.searchword');
 ?>
-<div class="tz-search<?php echo $this->pageclass_sfx;?>" data-uk-margin="margin: uk-margin-top">
+<div class="tp-search-page tz-search<?php echo $this->pageclass_sfx;?>">
     <?php if ($params->get('show_page_heading', 1)){ ?>
-    <h1 class="page-heading">
-        <?php echo $this->escape($params->get('page_heading')); ?>
-    </h1>
+    <div class="tp-search__header">
+        <h1 class="page-heading tp-search__heading">
+            <?php echo $this->escape($params->get('page_heading')); ?>
+        </h1>
+    </div>
     <?php } ?>
 
-    <?php
-    echo $this->loadTemplate('form');
-    ?>
+    <?php echo $this->loadTemplate('form'); ?>
 
-    <div class="tp-search-total">
-        <?php echo Text::plural('COM_TZ_PORTFOLIO_SEARCH_KEYWORD_N_RESULTS', '<span class="uk-badge">'
-            . $this -> total. '</span>');?>
+    <div class="tp-search__summary">
+        <?php echo Text::plural('COM_TZ_PORTFOLIO_SEARCH_KEYWORD_N_RESULTS', '<strong>' . (int) $this -> total . '</strong>'); ?>
+        <?php if($searchword !== ''){ ?>
+            <span class="tp-search__keyword"><?php echo $this -> escape($searchword); ?></span>
+        <?php } ?>
     </div>
 
     <?php if($this -> items){
         echo $this -> loadTemplate('results');
-    }else{
-        echo $this->loadTemplate('error');
+    }else{ ?>
+        <div class="tp-search__empty">
+            <span class="fas fa-magnifying-glass" aria-hidden="true"></span>
+            <p><?php echo $searchword !== ''
+                    ? Text::sprintf('COM_TZ_PORTFOLIO_SEARCH_EMPTY_NONE', $this -> escape($searchword))
+                    : Text::_('COM_TZ_PORTFOLIO_SEARCH_EMPTY_START'); ?></p>
+        </div>
+        <?php echo $this->loadTemplate('error');
     } ?>
 </div>
-

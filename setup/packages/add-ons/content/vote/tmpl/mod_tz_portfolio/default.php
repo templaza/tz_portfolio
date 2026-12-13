@@ -69,7 +69,7 @@ if(isset($item) && $item){
                         }
                     });
                 });
-            })(jQuery);');
+            })(jQuery);', [], [], ['com_tz_portfolio.addon.content.vote']);
         }
         ?>
 

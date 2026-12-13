@@ -128,7 +128,7 @@ class Text extends ExtraFieldCommon
         {
             return false;
         }
-        $invalid_message = JText::sprintf('COM_TZ_PORTFOLIO_EXTRAFIELDS_FIELD_VALUE_IS_INVALID', $this->getTitle());
+        $invalid_message = \Joomla\CMS\Language\Text::sprintf('COM_TZ_PORTFOLIO_EXTRAFIELDS_FIELD_VALUE_IS_INVALID', $this->getTitle());
 
 
         $invalid_message = htmlspecialchars($invalid_message, ENT_COMPAT, 'UTF-8');

@@ -69,7 +69,7 @@ class TPJGrid {
             return false;
         }
         $_attributes2   = array('class' => 'text-danger text-error');
-        $_attributes    = array('onclick' => 'return listItemTask(\''
+        $_attributes    = array('onclick' => 'return Joomla.listItemTask(\''
             .$checkbox.$i.'\',\''.$prefix.'.delete\')');
         $_attributes2   = array_merge($_attributes2, $attributes);
         $_attributes    = array_merge($_attributes2, $_attributes);

@@ -1,0 +1,477 @@
+/* ==========================================================================
+   Search page
+   ========================================================================== */
+
+.tp-search-page {
+  $tp-control-h: 3rem;
+
+  color: var(--tp-text);
+
+  .tp-search__header {
+    margin-bottom: 1.25rem;
+  }
+  .tp-search__heading {
+    margin: 0;
+    color: var(--tp-heading);
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+
+  /* ---------- Search bar ---------- */
+  .tp-search__form {
+    margin-bottom: 1.5rem;
+  }
+  .tp-search__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .5rem;
+    border: 1px solid var(--tp-border);
+    border-radius: var(--tp-radius);
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .05);
+  }
+  .tp-search__field {
+    position: relative;
+    flex: 1 1 16rem;
+    min-width: 0;
+
+    > .fas {
+      position: absolute;
+      top: 50%;
+      left: 1rem;
+      color: var(--tp-muted);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    input {
+      width: 100%;
+      height: $tp-control-h;
+      padding: 0 1rem 0 2.75rem;
+      border: 0;
+      border-radius: var(--tp-radius-sm);
+      background: transparent;
+      color: var(--tp-heading);
+      font-size: 1.0625rem;
+      outline: 0;
+
+      &:focus {
+        background: var(--tp-surface);
+      }
+    }
+  }
+  .tp-search__category {
+    flex: 0 1 14rem;
+
+    .form-select {
+      height: $tp-control-h;
+      border-color: var(--tp-border);
+      border-radius: var(--tp-radius-sm);
+      color: var(--tp-heading);
+    }
+  }
+  .tp-search__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    height: $tp-control-h;
+    padding: 0 1.4rem;
+    border: 0;
+    border-radius: var(--tp-radius-sm);
+    background: var(--tp-accent);
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: filter .15s ease;
+
+    &:hover,
+    &:focus-visible {
+      filter: brightness(1.1);
+    }
+  }
+  .tp-search__submit--small {
+    height: 2.5rem;
+    padding: 0 1.1rem;
+    font-size: .9375rem;
+  }
+
+  /* ---------- Filters (extra fields) ---------- */
+  .tp-search__filters {
+    margin-top: .75rem;
+    border: 1px solid var(--tp-border);
+    border-radius: var(--tp-radius);
+    background: #fff;
+
+    > summary {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .85rem 1.1rem;
+      color: var(--tp-heading);
+      font-weight: 600;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &::after {
+        content: "\f078";
+        margin-left: auto;
+        color: var(--tp-muted);
+        font-family: "Font Awesome 6 Free";
+        font-size: .75rem;
+        font-weight: 900;
+        transition: transform .2s ease;
+      }
+      .fas {
+        color: var(--tp-accent);
+      }
+    }
+    &[open] > summary {
+      border-bottom: 1px solid var(--tp-border);
+
+      &::after {
+        transform: rotate(180deg);
+      }
+    }
+  }
+  .tp-search__filters-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding: 0 .35rem;
+    border-radius: 999px;
+    background: var(--tp-accent);
+    color: #fff;
+    font-size: .75rem;
+  }
+  .tp-search__filters-body {
+    padding: 1.1rem;
+  }
+  .tp-search__fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem 1.25rem;
+  }
+  .tp-search__fieldbox {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    min-width: 0;
+
+    > * {
+      margin: 0 !important;
+    }
+    label {
+      color: var(--tp-heading);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    input[type=text],
+    input[type=search],
+    input[type=number],
+    select,
+    .form-control,
+    .form-select {
+      width: 100% !important;
+      max-width: none;
+      min-height: 2.75rem;
+      border: 1px solid var(--tp-border);
+      border-radius: var(--tp-radius-sm);
+      background-color: #fff;
+      color: var(--tp-heading);
+      font-size: .9375rem;
+
+      &:focus {
+        border-color: var(--tp-accent);
+        box-shadow: 0 0 0 3px var(--tp-accent-soft);
+        outline: 0;
+      }
+    }
+    // Add-ons that print a bare <select> (e.g. Radio) get the same look as .form-select
+    select:not([multiple]):not(.form-select) {
+      appearance: none;
+      padding: .375rem 2.25rem .375rem .75rem;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right .75rem center;
+      background-size: 16px 12px;
+    }
+    select[multiple] {
+      min-height: 6.5rem;
+      padding: .35rem;
+    }
+    input[type=checkbox],
+    input[type=radio] {
+      accent-color: var(--tp-accent);
+    }
+  }
+  .tp-search__filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--tp-border);
+  }
+  .tp-search__reset {
+    color: var(--tp-muted);
+    font-size: .9375rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--tp-heading);
+    }
+  }
+
+  /* Field group tabs */
+  joomla-tab#tp-search-groups {
+    > div[role=tablist] {
+      gap: .25rem;
+      margin-bottom: 1rem;
+      border: 0;
+      border-bottom: 1px solid var(--tp-border);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    > div[role=tablist] > button[role=tab] {
+      padding: .6rem .9rem;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      color: var(--tp-muted);
+      font-size: .875rem;
+      font-weight: 600;
+
+      &[aria-selected=true] {
+        color: var(--tp-heading);
+      }
+      &[aria-selected=true]::after {
+        height: 2px;
+        bottom: 0;
+        background: var(--tp-accent);
+        opacity: 1;
+      }
+    }
+    > joomla-tab-element {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  /* ---------- Summary + empty state ---------- */
+  .tp-search__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 1rem;
+    color: var(--tp-muted);
+    font-size: .9375rem;
+
+    strong {
+      color: var(--tp-heading);
+    }
+  }
+  .tp-search__keyword {
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    background: var(--tp-accent-soft);
+    color: var(--tp-accent);
+    font-weight: 600;
+  }
+  .tp-search__empty {
+    padding: 3rem 1.5rem;
+    border: 1px dashed var(--tp-border);
+    border-radius: var(--tp-radius);
+    background: var(--tp-surface);
+    color: var(--tp-muted);
+    text-align: center;
+
+    .fas {
+      display: inline-grid;
+      place-items: center;
+      width: 3.5rem;
+      height: 3.5rem;
+      margin-bottom: .75rem;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--tp-accent);
+      font-size: 1.25rem;
+    }
+    p {
+      max-width: 28rem;
+      margin: 0 auto;
+    }
+  }
+
+  /* ---------- Results ---------- */
+  .tp-search__results {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .tp-search__results--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+
+    @media (min-width: 960px) {
+      grid-template-columns: repeat(var(--tp-search-cols, 3), minmax(0, 1fr));
+    }
+  }
+  .tp-search-item {
+    position: relative;
+    display: grid;
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid var(--tp-border);
+    border-radius: var(--tp-radius);
+    background: #fff;
+    transition: box-shadow .2s ease, transform .2s ease;
+
+    &:hover {
+      box-shadow: 0 14px 32px rgba(15, 23, 42, .08);
+      transform: translateY(-2px);
+    }
+  }
+  .tp-search__results:not(.tp-search__results--grid) .tp-search-item:has(> .tp-search-item__media) {
+    @media (min-width: 640px) {
+      grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+
+      // The media add-on wraps the <img> in its own elements, so pin the
+      // image to the media column to make it cover the full card height.
+      .tp-search-item__media {
+        position: relative;
+        min-height: 12rem;
+
+        img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          aspect-ratio: auto;
+        }
+      }
+    }
+  }
+  .tp-search-item__media {
+    margin: 0;
+    overflow: hidden;
+    background: var(--tp-surface);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: var(--tp-card-ratio);
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+  }
+  .tp-search-item:hover .tp-search-item__media img {
+    transform: scale(1.04);
+  }
+  .tp-search-item__body {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    min-width: 0;
+    padding: 1.25rem 1.4rem;
+  }
+  .tp-search-item__edit {
+    position: absolute;
+    top: .75rem;
+    right: .75rem;
+    z-index: 2;
+  }
+  .tp-search-item__title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+
+    a {
+      color: var(--tp-heading);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--tp-accent);
+      }
+    }
+  }
+  .tp-search-item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .9rem;
+    margin: 0;
+    color: var(--tp-muted);
+    font-size: .8125rem;
+
+    > * {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    a {
+      color: inherit;
+    }
+  }
+  .tp-introtext {
+    color: var(--tp-text);
+    font-size: .9375rem;
+    line-height: 1.6;
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+  .tp-search-item {
+    @include tp-key-facts;
+
+    .tp-extrafield__list {
+      margin: 0;
+    }
+    .tp-introtext {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+    }
+  }
+  .tp-search-item__more {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    align-self: flex-start;
+    margin-top: .25rem;
+    color: var(--tp-accent);
+    font-size: .9375rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    .fas {
+      transition: transform .2s ease;
+    }
+    &:hover .fas {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .tp-search__submit {
+      flex: 1 1 100%;
+    }
+    .tp-search__category {
+      flex: 1 1 100%;
+    }
+  }
+}

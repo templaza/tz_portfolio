@@ -56,7 +56,7 @@ echo $this->pageclass_sfx;?>" itemscope itemtype="http://schema.org/Blog">
                 ?>
 
             <div class="tp-date-items uk-padding-small uk-padding-remove-horizontal<?php
-            echo $col > 1?' uk-child-with-1-'.$col:'';?>"<?php
+            echo $col > 1 ? ' tp-date-items--grid uk-grid-medium uk-child-width-1-1 uk-child-width-1-2@s uk-child-width-1-'.(int) $col.'@m' : '';?>"<?php
             echo $col > 1?' data-uk-grid':'';?> itemscope itemtype="http://schema.org/Blog" >
                 <?php
                 $col        = $this->params -> get('article_columns', 1);

@@ -40,16 +40,17 @@ if($item = $this -> item):
         // Display media from plugin of group tz_portfolio_mediatype
         echo $this -> loadTemplate('item_media');
         ?>
+        <div class="tp-search-item__body">
 
 <!--        <div class="uk-card-header">-->
             <?php if ($params -> get('access-edit')){ ?>
-                <div class="uk-float-right"><?php echo HTMLHelper::_('icon.edit', $item, $params); ?></div>
+                <div class="tp-search-item__edit"><?php echo HTMLHelper::_('tpicon.edit', $item, $params); ?></div>
             <?php } ?>
 
             <?php if($params -> get('show_search_title',1)){ ?>
-            <h3 class="tp-article-title uk-article-title" itemprop="name">
+            <h3 class="tp-search-item__title" itemprop="name">
                 <?php if($params->get('cat_link_titles',1)) { ?>
-                    <a href="<?php echo $item ->link; ?>"  itemprop="url" class="uk-link-reset">
+                    <a href="<?php echo $item ->link; ?>"  itemprop="url">
                         <?php echo $this->escape($item -> title); ?>
                     </a>
                 <?php }else { ?>
@@ -67,7 +68,7 @@ if($item = $this -> item):
                 or !empty($item -> event -> beforeDisplayAdditionInfo)
                 or !empty($item -> event -> afterDisplayAdditionInfo)) :
                 ?>
-                <div class="tp-article-info uk-article-meta uk-margin-top uk-margin-bottom uk-grid-small" data-uk-grid>
+                <div class="tp-article-info tp-search-item__meta">
 
                     <?php echo $item -> event -> beforeDisplayAdditionInfo;?>
 
@@ -206,9 +207,10 @@ if($item = $this -> item):
             <?php echo $this -> loadTemplate('item_extrafields');?>
 
             <?php if($params -> get('show_search_readmore',1)){?>
-            <a class="uk-button uk-button-text tp-article-readmore uk-margin-small-top" href="<?php
+            <a class="tp-search-item__more" href="<?php
             echo $item ->link; ?>">
                 <?php echo Text::sprintf('COM_TZ_PORTFOLIO_READ_MORE'); ?>
+                <span class="fas fa-arrow-right" aria-hidden="true"></span>
             </a>
             <?php }?>
 
@@ -216,7 +218,7 @@ if($item = $this -> item):
             //Call event onContentAfterDisplay on plugin
             echo $item->event->afterDisplayContent;
             ?>
-<!--        </div>-->
+        </div>
     <?php
     // End Description and some info
     }?>

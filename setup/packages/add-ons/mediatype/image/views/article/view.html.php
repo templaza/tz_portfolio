@@ -44,7 +44,7 @@ class PlgTZ_Portfolio_PlusMediaTypeImageViewArticle extends JViewLegacy{
         if($item){
             if($media = $item -> media){
                 if(isset($media -> image)){
-                    $doc    = JFactory::getDocument();
+                    $doc    = \Joomla\CMS\Factory::getDocument();
                     $doc -> addStyleSheet(TZ_Portfolio_PlusUri::root(true).'/css/jquery.fancybox.min.css', array('version' => 'auto'));
                     $doc -> addScript(TZ_Portfolio_PlusUri::root(true).'/js/jquery.fancybox.min.js', array('version' => 'auto'));
                     $doc -> addScript(TZ_Portfolio_PlusUri::root(true).'/addons/mediatype/image/js/lightbox.min.js');
@@ -69,7 +69,7 @@ class PlgTZ_Portfolio_PlusMediaTypeImageViewArticle extends JViewLegacy{
                                 $image_url = str_replace('.' . $image_url_ext, '_' . $size . '.'
                                     . $image_url_ext, $image->url);
 
-                                $image->related_url = JURI::base( true ) . '/' . $image_url;
+                                $image->related_url = \Joomla\CMS\Uri\Uri::base( true ) . '/' . $image_url;
                             }
                         }
 
@@ -84,12 +84,12 @@ class PlgTZ_Portfolio_PlusMediaTypeImageViewArticle extends JViewLegacy{
                                 if ($params->get('mt_image_uikit',0) && file_exists(JPATH_BASE.'/'.$image_url)) {
                                     $this->image_properties =   getimagesize(JPATH_BASE.'/'.$image_url);
                                 }
-                                $image->url = JURI::base( true ) . '/' . $image_url;
+                                $image->url = \Joomla\CMS\Uri\Uri::base( true ) . '/' . $image_url;
 
                                 if($this -> getLayout() != 'related') {
-                                    JFactory::getDocument()->addCustomTag('<meta property="og:image" content="' . $image->url . '"/>');
+                                    \Joomla\CMS\Factory::getDocument()->addCustomTag('<meta property="og:image" content="' . $image->url . '"/>');
                                     if ($author = $item->author_info) {
-                                        JFactory::getDocument()->setMetaData('twitter:image', $image->url);
+                                        \Joomla\CMS\Factory::getDocument()->setMetaData('twitter:image', $image->url);
                                     }
                                 }
                             }
@@ -101,7 +101,7 @@ class PlgTZ_Portfolio_PlusMediaTypeImageViewArticle extends JViewLegacy{
                                 if ($params->get('mt_image_uikit',0) && file_exists(JPATH_BASE.'/'.$image_url)) {
                                     $this->image_properties =   getimagesize(JPATH_BASE.'/'.$image_url);
                                 }
-                                $image->url_detail = JURI::base( true ) . '/' . $image_url;
+                                $image->url_detail = \Joomla\CMS\Uri\Uri::base( true ) . '/' . $image_url;
                             }
                         }
 

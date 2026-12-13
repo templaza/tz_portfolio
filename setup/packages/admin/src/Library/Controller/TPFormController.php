@@ -332,7 +332,7 @@ class TPFormController extends FormController {
      */
     public function cancel($key = null)
     {
-        JSession::checkToken() or jexit(Text::_('JINVALID_TOKEN'));
+        \Joomla\CMS\Session\Session::checkToken() or jexit(Text::_('JINVALID_TOKEN'));
 
         $app = Factory::getApplication();
         $model = $this->getModel();

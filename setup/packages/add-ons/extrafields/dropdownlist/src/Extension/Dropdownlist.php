@@ -78,7 +78,7 @@ class Dropdownlist extends ExtraFieldCommon
 
                 if ($_optionText == strtoupper($_optionText))
                 {
-                    $text = JText::_($_optionText);
+                    $text = \Joomla\CMS\Language\Text::_($_optionText);
                 }
                 else
                 {
@@ -172,7 +172,7 @@ class Dropdownlist extends ExtraFieldCommon
                 $lang = Factory::getApplication()->getLanguage();
                 $lang->load('com_tz_portfolio_plus', JPATH_SITE);
 
-                $firstOption->text = JText::sprintf('COM_TZ_PORTFOLIO_PLUS_OPTION_SELECT', $this->getTitle());
+                $firstOption->text = \Joomla\CMS\Language\Text::sprintf('COM_TZ_PORTFOLIO_OPTION_SELECT', $this->getTitle());
                 $firstOption->value = '';
 
                 array_unshift($options, $firstOption);

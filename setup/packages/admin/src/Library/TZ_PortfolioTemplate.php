@@ -35,6 +35,7 @@ use Joomla\Registry\Registry;
 use Joomla\Filesystem\Folder;
 use ScssPhp\ScssPhp\Compiler;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\CategoriesHelper;
 
 class TZ_PortfolioTemplate {
@@ -236,8 +237,14 @@ class TZ_PortfolioTemplate {
         }
         if($db = $table -> getDatabase()){
             $query  = $db -> getQuery(true);
+            $query -> select('*')
+                -> from($db -> quoteName('#__tz_portfolio_plus_templates'))
+                -> where($db -> quoteName('id').' = :id')
+                -> bind(':id', $id, ParameterType::INTEGER);
             $db -> setQuery($query);
-            $template   = $db -> loadObject();
+            if(!($template = $db -> loadObject())){
+                return false;
+            }
             if(is_string($template -> params)){
                 $_params = new Registry();
                 $_params -> loadString($template -> params);
@@ -518,7 +525,7 @@ class TZ_PortfolioTemplate {
                 $scss -> setImportPaths($importPaths);
                 $scss->setOutputStyle(\ScssPhp\ScssPhp\OutputStyle::COMPRESSED);
 
-                $content    = $scss -> compileString($compileCode);
+                $content    = $scss -> compileString($compileCode) -> getCss();
 
                 if(!file_exists($css_path)){
                     Folder::create($css_path);
@@ -545,7 +552,7 @@ class TZ_PortfolioTemplate {
     }
 
     protected static function clearCache($styleName = '', $bootverPrefix = '', $prefix = 'style') {
-        $template_dir   = COM_TZ_PORTFOLIO_PATH_SITE.'/css/style';
+        $template_dir   = COM_TZ_PORTFOLIO_MEDIA_PATH.'/css/style';
         $template_dir  .= $styleName?'/'.$styleName:'';
         $version = new Version();
         $version->refreshMediaVersion();

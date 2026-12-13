@@ -215,10 +215,63 @@
                     <option value="pack">COM_TZ_PORTFOLIO_PACK</option>
                     <option value="next">JNEXT</option>
                 </field>
-<!--                <field type="list" name="column_number"-->
-<!--                       label="MOD_TZ_PORTFOLIO_COLUMN_NUMBER">-->
-
-<!--                </field>-->
+                <field type="list" name="column_xs" default="1"
+                       label="MOD_TZ_PORTFOLIO_COLUMNS_XS">
+                    <option value="1">J1</option>
+                    <option value="2">J2</option>
+                    <option value="3">J3</option>
+                    <option value="4">J4</option>
+                    <option value="5">J5</option>
+                    <option value="6">J6</option>
+                </field>
+                <field type="list" name="column_s" default="2"
+                       label="MOD_TZ_PORTFOLIO_COLUMNS_S">
+                    <option value="inherit">MOD_TZ_PORTFOLIO_COLUMNS_INHERIT</option>
+                    <option value="1">J1</option>
+                    <option value="2">J2</option>
+                    <option value="3">J3</option>
+                    <option value="4">J4</option>
+                    <option value="5">J5</option>
+                    <option value="6">J6</option>
+                </field>
+                <field type="list" name="column_m" default="3"
+                       label="MOD_TZ_PORTFOLIO_COLUMNS_M">
+                    <option value="inherit">MOD_TZ_PORTFOLIO_COLUMNS_INHERIT</option>
+                    <option value="1">J1</option>
+                    <option value="2">J2</option>
+                    <option value="3">J3</option>
+                    <option value="4">J4</option>
+                    <option value="5">J5</option>
+                    <option value="6">J6</option>
+                </field>
+                <field type="list" name="column_l" default="inherit"
+                       label="MOD_TZ_PORTFOLIO_COLUMNS_L">
+                    <option value="inherit">MOD_TZ_PORTFOLIO_COLUMNS_INHERIT</option>
+                    <option value="1">J1</option>
+                    <option value="2">J2</option>
+                    <option value="3">J3</option>
+                    <option value="4">J4</option>
+                    <option value="5">J5</option>
+                    <option value="6">J6</option>
+                </field>
+                <field type="list" name="column_xl" default="inherit"
+                       label="MOD_TZ_PORTFOLIO_COLUMNS_XL">
+                    <option value="inherit">MOD_TZ_PORTFOLIO_COLUMNS_INHERIT</option>
+                    <option value="1">J1</option>
+                    <option value="2">J2</option>
+                    <option value="3">J3</option>
+                    <option value="4">J4</option>
+                    <option value="5">J5</option>
+                    <option value="6">J6</option>
+                </field>
+                <field type="list" name="column_gap" default="default"
+                       label="MOD_TZ_PORTFOLIO_COLUMN_GAP">
+                    <option value="small">MOD_TZ_PORTFOLIO_COLUMN_GAP_SMALL</option>
+                    <option value="default">MOD_TZ_PORTFOLIO_COLUMN_GAP_DEFAULT</option>
+                    <option value="medium">MOD_TZ_PORTFOLIO_COLUMN_GAP_MEDIUM</option>
+                    <option value="large">MOD_TZ_PORTFOLIO_COLUMN_GAP_LARGE</option>
+                    <option value="collapse">MOD_TZ_PORTFOLIO_COLUMN_GAP_COLLAPSE</option>
+                </field>
 <!--                <field name="width_element" type="number" class="btn-group" default="300"-->
 <!--                       label="MOD_TZ_PORTFOLIO_WIDTH_ELEMENT_LABEL"/>-->
 <!--                <field name="height_element" type="number" class="btn-group" default=""-->

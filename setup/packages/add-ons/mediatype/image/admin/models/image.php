@@ -33,7 +33,7 @@ class PlgTZ_Portfolio_PlusMediaTypeModelImage extends TZ_Portfolio_PlusPluginMod
 
     public function save($data){
 
-        $app    = JFactory::getApplication();
+        $app    = \Joomla\CMS\Factory::getApplication();
         $input  = $app -> input;
 
         $_data  = array('id' => ($data -> id), 'asset_id' => ($data -> asset_id),'media' => '{}');
@@ -127,8 +127,8 @@ class PlgTZ_Portfolio_PlusMediaTypeModelImage extends TZ_Portfolio_PlusPluginMod
                         $image_url  = TZ_Portfolio_PlusFrontHelper::getImageURLBySize($media -> url,
                             $size ->image_name_prefix);
 
-                        if(file_exists(JPath::clean(JPATH_ROOT . DIRECTORY_SEPARATOR . $image_url))) {
-                            File::delete(JPath::clean(JPATH_ROOT . DIRECTORY_SEPARATOR . $image_url));
+                        if(file_exists(\Joomla\Filesystem\Path::clean(JPATH_ROOT . DIRECTORY_SEPARATOR . $image_url))) {
+                            File::delete(\Joomla\Filesystem\Path::clean(JPATH_ROOT . DIRECTORY_SEPARATOR . $image_url));
                         }
                     }elseif(isset($image_data['url']) && empty($image_data['url']) && !empty($alias)){
                         // Remove all old images of this article if it has images
@@ -146,8 +146,8 @@ class PlgTZ_Portfolio_PlusMediaTypeModelImage extends TZ_Portfolio_PlusPluginMod
                         $image_url  = TZ_Portfolio_PlusFrontHelper::getImageURLBySize($media -> url_detail,
                             $size ->image_name_prefix);
 
-                        if(file_exists(JPath::clean(JPATH_ROOT . DIRECTORY_SEPARATOR . $image_url))) {
-                            File::delete(JPath::clean(JPATH_ROOT . DIRECTORY_SEPARATOR . $image_url));
+                        if(file_exists(\Joomla\Filesystem\Path::clean(JPATH_ROOT . DIRECTORY_SEPARATOR . $image_url))) {
+                            File::delete(\Joomla\Filesystem\Path::clean(JPATH_ROOT . DIRECTORY_SEPARATOR . $image_url));
                         }
                     }elseif(isset($image_data['url_detail']) && empty($image_data['url_detail']) && !empty($alias)){
                         // Remove all old images of this article if it has images
@@ -168,7 +168,7 @@ class PlgTZ_Portfolio_PlusMediaTypeModelImage extends TZ_Portfolio_PlusPluginMod
 
                 $image_url  = TZ_Portfolio_PlusFrontHelper::getImageURLBySize($media -> url, 'o');
 
-                if(File::delete(JPath::clean(JPATH_ROOT . DIRECTORY_SEPARATOR . $image_url))){
+                if(File::delete(\Joomla\Filesystem\Path::clean(JPATH_ROOT . DIRECTORY_SEPARATOR . $image_url))){
                     $image_data['url']    = '';
                     unset($image_data['url_remove']);
                 }
@@ -208,7 +208,7 @@ class PlgTZ_Portfolio_PlusMediaTypeModelImage extends TZ_Portfolio_PlusPluginMod
 
         $images         = array();
         $images_hover   = array();
-        $imageObj       = new JImage();
+        $imageObj       = new \Joomla\CMS\Image\Image();
 
         // Upload image or image hover
         if($files = $input -> files -> get('jform', array(), 'array')) {
@@ -345,19 +345,19 @@ class PlgTZ_Portfolio_PlusMediaTypeModelImage extends TZ_Portfolio_PlusPluginMod
             //-- Check image information --//
             // Check MIME Type
             if (!in_array($imageMimeType, $mime_types)) {
-                $app->enqueueMessage(JText::_('PLG_MEDIATYPE_IMAGE_ERROR_WARNINVALID_MIME'), 'notice');
+                $app->enqueueMessage(\Joomla\CMS\Language\Text::_('PLG_MEDIATYPE_IMAGE_ERROR_WARNINVALID_MIME'), 'notice');
                 return false;
             }
 
             // Check file type
             if (!in_array($imageType, $file_types)) {
-                $app->enqueueMessage(JText::_('PLG_MEDIATYPE_IMAGE_ERROR_WARNFILETYPE'), 'notice');
+                $app->enqueueMessage(\Joomla\CMS\Language\Text::_('PLG_MEDIATYPE_IMAGE_ERROR_WARNFILETYPE'), 'notice');
                 return false;
             }
 
             // Check file size
             if ($imageSize > $file_sizes) {
-                $app->enqueueMessage(JText::_('PLG_MEDIATYPE_IMAGE_ERROR_WARNFILETOOLARGE'), 'notice');
+                $app->enqueueMessage(\Joomla\CMS\Language\Text::_('PLG_MEDIATYPE_IMAGE_ERROR_WARNFILETOOLARGE'), 'notice');
                 return false;
             }
             //-- End check image information --//
@@ -367,7 +367,7 @@ class PlgTZ_Portfolio_PlusMediaTypeModelImage extends TZ_Portfolio_PlusPluginMod
 
                 $image_url  = TZ_Portfolio_PlusFrontHelper::getImageURLBySize($media -> url, 'o');
 
-                $imgPath  = JPath::clean(JPATH_ROOT.DIRECTORY_SEPARATOR.'/'.$image_url);
+                $imgPath  = \Joomla\Filesystem\Path::clean(JPATH_ROOT.DIRECTORY_SEPARATOR.'/'.$image_url);
 
                 if(file_exists($imgPath)) {
                     File::delete($imgPath);
@@ -389,19 +389,19 @@ class PlgTZ_Portfolio_PlusMediaTypeModelImage extends TZ_Portfolio_PlusPluginMod
             //-- Check image information --//
             // Check MIME Type
             if (!in_array($image_hoverMimeType, $mime_types)) {
-                $app->enqueueMessage(JText::_('PLG_MEDIATYPE_IMAGE_ERROR_WARNINVALID_MIME'), 'notice');
+                $app->enqueueMessage(\Joomla\CMS\Language\Text::_('PLG_MEDIATYPE_IMAGE_ERROR_WARNINVALID_MIME'), 'notice');
                 return false;
             }
 
             // Check file type
             if (!in_array($image_hoverType, $file_types)) {
-                $app->enqueueMessage(JText::_('PLG_MEDIATYPE_IMAGE_ERROR_WARNFILETYPE'), 'notice');
+                $app->enqueueMessage(\Joomla\CMS\Language\Text::_('PLG_MEDIATYPE_IMAGE_ERROR_WARNFILETYPE'), 'notice');
                 return false;
             }
 
             // Check file size
             if ($image_hoverSize > $file_sizes) {
-                $app->enqueueMessage(JText::_('PLG_MEDIATYPE_IMAGE_ERROR_WARNFILETOOLARGE'), 'notice');
+                $app->enqueueMessage(\Joomla\CMS\Language\Text::_('PLG_MEDIATYPE_IMAGE_ERROR_WARNFILETOOLARGE'), 'notice');
                 return false;
             }
             //-- End check image information --//
@@ -412,7 +412,7 @@ class PlgTZ_Portfolio_PlusMediaTypeModelImage extends TZ_Portfolio_PlusPluginMod
                 $image_url  = str_replace('.'.File::getExt($image_url),'_o'
                     .'.'.File::getExt($image_url),$image_url);
 
-                $imgDetailPath  = JPath::clean(JPATH_ROOT.DIRECTORY_SEPARATOR.'/'.$image_url);
+                $imgDetailPath  = \Joomla\Filesystem\Path::clean(JPATH_ROOT.DIRECTORY_SEPARATOR.'/'.$image_url);
                 if(file_exists($imgDetailPath)) {
                     File::delete($imgDetailPath);
                 }
@@ -456,7 +456,7 @@ class PlgTZ_Portfolio_PlusMediaTypeModelImage extends TZ_Portfolio_PlusPluginMod
                             $image_url  = str_replace('.'.File::getExt($image_url),'_'.$size ->image_name_prefix
                                 .'.'.File::getExt($image_url),$image_url);
 
-                            $imgPath  = JPath::clean(JPATH_ROOT.DIRECTORY_SEPARATOR.'/'.$image_url);
+                            $imgPath  = \Joomla\Filesystem\Path::clean(JPATH_ROOT.DIRECTORY_SEPARATOR.'/'.$image_url);
                             if(file_exists($imgPath)) {
                                 File::delete($imgPath);
                             }
@@ -493,7 +493,7 @@ class PlgTZ_Portfolio_PlusMediaTypeModelImage extends TZ_Portfolio_PlusPluginMod
                                 .'.'.File::getExt($image_url_detail),$image_url_detail);
 
 
-                            $imgDetailPath  = JPath::clean(JPATH_ROOT.DIRECTORY_SEPARATOR.'/'.$image_url_detail);
+                            $imgDetailPath  = \Joomla\Filesystem\Path::clean(JPATH_ROOT.DIRECTORY_SEPARATOR.'/'.$image_url_detail);
                             if(file_exists($imgDetailPath)) {
                                 File::delete($imgDetailPath);
                             }

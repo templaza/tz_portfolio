@@ -47,7 +47,7 @@ class PlgTZ_Portfolio_PlusMediaTypeImageViewPortfolio extends JViewLegacy{
                     if(isset($image -> url) && $image -> url) {
 
                         if(!$this -> head) {
-                            $doc = JFactory::getDocument();
+                            $doc = \Joomla\CMS\Factory::getDocument();
                             $doc->addStyleSheet(TZ_Portfolio_PlusUri::base(true) . '/addons/mediatype/image/css/style.css', array('version' => 'auto'));
                             $this -> head   = true;
                         }
@@ -66,7 +66,7 @@ class PlgTZ_Portfolio_PlusMediaTypeImageViewPortfolio extends JViewLegacy{
                                 if ($params->get('mt_image_uikit',0) && file_exists(JPATH_BASE.'/'.$image_url)) {
                                     $this->image_properties =   getimagesize(JPATH_BASE.'/'.$image_url);
                                 }
-                                $image->url = JURI::base( true ) . '/' . $image_url;
+                                $image->url = \Joomla\CMS\Uri\Uri::base( true ) . '/' . $image_url;
                             }
                         }
                         $this->image = $image;
