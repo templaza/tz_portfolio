@@ -5,59 +5,160 @@
 .tp-myarticles-page {
   color: var(--tp-text);
 
-  /* ---------- Header: title + "Submit new article" ---------- */
-  .tp-myarticles__header {
+  .page-heading {
+    margin: 0 0 1.5rem;
+    color: var(--tp-heading);
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+
+  /* ---------- Toolbar: search tools + "Submit new article" on one row ---------- */
+  $tp-control-h: 2.75rem;
+
+  .tp-myarticles__toolbar {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-
-    .page-heading {
-      margin: 0;
-      color: var(--tp-heading);
-      font-weight: 800;
-      letter-spacing: -.02em;
-    }
+    align-items: flex-start;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+  }
+  .tp-myarticles__search {
+    flex: 1 1 32rem;
+    min-width: 0;
   }
   .tp-myarticles__new {
+    flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     gap: .5rem;
-    margin-left: auto;
-    padding: .6rem 1.1rem;
-    border-radius: 999px;
+    height: $tp-control-h;
+    padding: 0 1.1rem;
+    border-radius: var(--tp-radius-sm);
     background: var(--tp-accent);
     color: #fff;
     font-size: .9375rem;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1;
+    white-space: nowrap;
     text-decoration: none;
-    box-shadow: 0 6px 16px -8px var(--tp-accent);
-    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    transition: filter .2s ease;
 
     &:hover,
     &:focus {
       color: #fff;
-      filter: brightness(1.08);
-      transform: translateY(-1px);
+      filter: brightness(1.1);
     }
   }
 
-  /* ---------- Search tools ---------- */
   .js-stools {
-    margin-bottom: 1.25rem;
+    margin: 0;
+  }
+  .js-stools-container-bar,
+  .js-stools-container-bar .btn-toolbar {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0;
   }
   .js-stools-container-bar .btn-toolbar {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: .5rem;
-    justify-content: flex-start;
   }
-  .js-stools .form-control,
-  .js-stools .form-select {
-    min-height: 2.75rem;
+  .js-stools .btn-group,
+  .js-stools .ordering-select,
+  .js-stools .js-stools-field-list {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Search field with its button attached */
+  .js-stools .filter-search-bar {
+    flex: 1 1 14rem;
+    min-width: 12rem;
+    max-width: 24rem;
+  }
+  .js-stools .filter-search-bar .input-group {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .js-stools .filter-search-bar input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: $tp-control-h;
+    padding: 0 .875rem;
+    border: 1px solid var(--tp-border);
+    border-right: 0;
+    border-radius: var(--tp-radius-sm) 0 0 var(--tp-radius-sm) !important;
+    background: #fff;
+    color: var(--tp-heading);
+    font-size: .9375rem;
+    box-shadow: none;
+    outline: 0;
+  }
+  .js-stools .filter-search-bar input:focus {
+    border-color: var(--tp-accent);
+  }
+  .js-stools .filter-search-bar .btn.filter-search-bar__button {
+    flex: 0 0 auto;
+    width: $tp-control-h;
+    justify-content: center;
+    padding: 0 !important;
+    border-color: var(--tp-accent) !important;
+    border-radius: 0 var(--tp-radius-sm) var(--tp-radius-sm) 0 !important;
+    background: var(--tp-accent) !important;
+    color: #fff !important;
+  }
+
+  /* Buttons and selects share one height and radius */
+  .js-stools .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    height: $tp-control-h;
+    padding: 0 1rem;
+    border: 1px solid var(--tp-border);
+    border-radius: var(--tp-radius-sm) !important;
+    background: #fff;
+    color: var(--tp-heading);
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: none;
+
+    &:hover,
+    &:focus {
+      border-color: var(--tp-accent);
+      background: #fff;
+      color: var(--tp-accent);
+    }
+  }
+  .js-stools .filter-search-actions {
+    display: inline-flex;
+    gap: .25rem;
+  }
+  .js-stools .js-stools-btn-clear {
+    border-color: transparent;
+    background: transparent;
+    color: var(--tp-muted);
+
+    &:hover,
+    &:focus {
+      border-color: transparent;
+      background: var(--tp-surface);
+      color: var(--tp-heading);
+    }
+  }
+  .js-stools .ordering-select {
+    display: flex;
+    gap: .5rem;
+    margin-left: auto !important;
+  }
+  .js-stools .form-select,
+  .js-stools select {
+    height: $tp-control-h;
+    padding-top: 0;
+    padding-bottom: 0;
     border: 1px solid var(--tp-border);
     border-radius: var(--tp-radius-sm);
     background-color: #fff;
@@ -70,56 +171,25 @@
       box-shadow: 0 0 0 3px var(--tp-accent-soft);
     }
   }
-  .js-stools .input-group > .form-control {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-  }
-  .js-stools .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    min-height: 2.75rem;
-    padding: .5rem 1rem;
-    border: 1px solid var(--tp-border);
-    border-radius: var(--tp-radius-sm);
-    background: #fff;
-    color: var(--tp-heading);
-    font-size: .9375rem;
-    font-weight: 600;
-    box-shadow: none;
-
-    &:hover,
-    &:focus {
-      border-color: var(--tp-accent);
-      color: var(--tp-accent);
-    }
-  }
-  .js-stools .input-group > .btn {
-    border-color: var(--tp-accent);
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    background: var(--tp-accent);
-    color: #fff;
-  }
-  .js-stools .filter-search-actions {
-    display: inline-flex;
-    gap: .5rem;
-
-    > .btn {
-      border-radius: var(--tp-radius-sm) !important;
-    }
-  }
-  .js-stools .js-stools-btn-clear {
-    border-color: transparent;
-    background: transparent;
-    color: var(--tp-muted);
-  }
   .js-stools-container-filters {
     margin-top: .75rem;
-    padding: 1rem;
-    border: 1px solid var(--tp-border);
-    border-radius: var(--tp-radius);
-    background: var(--tp-surface);
+
+    &.js-stools-container-filters-visible,
+    &[style*="block"] {
+      padding: 1rem;
+      border: 1px solid var(--tp-border);
+      border-radius: var(--tp-radius);
+      background: var(--tp-surface);
+    }
+  }
+  @media (max-width: 639px) {
+    .js-stools .filter-search-bar {
+      max-width: none;
+      flex-basis: 100%;
+    }
+    .js-stools .ordering-select {
+      margin-left: 0 !important;
+    }
   }
 
   /* ---------- Table ---------- */

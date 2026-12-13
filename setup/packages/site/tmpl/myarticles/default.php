@@ -88,19 +88,11 @@ $statuses   = [
 ?>
 
 <div class="tp-myarticles-page<?php echo $this->pageclass_sfx;?>">
-    <div class="tp-myarticles__header">
-        <?php if ($params->get('show_page_heading', 1)) : ?>
-            <h1 class="page-heading">
-                <?php echo $this->escape($params->get('page_heading')); ?>
-            </h1>
-        <?php endif; ?>
-        <?php if ($canCreate) : ?>
-            <a class="tp-myarticles__new" href="<?php echo $createUrl; ?>">
-                <span class="fas fa-plus" aria-hidden="true"></span>
-                <?php echo Text::_('COM_TZ_PORTFOLIO_CREATE_ARTICLE'); ?>
-            </a>
-        <?php endif; ?>
-    </div>
+    <?php if ($params->get('show_page_heading', 1)) : ?>
+        <h1 class="page-heading">
+            <?php echo $this->escape($params->get('page_heading')); ?>
+        </h1>
+    <?php endif; ?>
 
     <form action="<?php echo Route::_($url);
     ?>" method="post" name="adminForm" id="adminForm">
@@ -115,10 +107,20 @@ $statuses   = [
         <?php echo HTMLHelper::_('tzbootstrap.startcontainer', '10', !empty($this -> sidebar));?>
 
             <div class="tpContainer">
-                <?php
-                // Search tools bar
-                echo LayoutHelper::render('joomla.searchtools.default', array('view' => $this));
-                ?>
+                <div class="tp-myarticles__toolbar">
+                    <div class="tp-myarticles__search">
+                        <?php
+                        // Search tools bar
+                        echo LayoutHelper::render('joomla.searchtools.default', array('view' => $this));
+                        ?>
+                    </div>
+                    <?php if ($canCreate) : ?>
+                        <a class="tp-myarticles__new" href="<?php echo $createUrl; ?>">
+                            <span class="fas fa-plus" aria-hidden="true"></span>
+                            <?php echo Text::_('COM_TZ_PORTFOLIO_CREATE_ARTICLE'); ?>
+                        </a>
+                    <?php endif; ?>
+                </div>
 
                 <?php if (empty($this->items)){ ?>
                     <div class="tp-myarticles__empty alert-no-items">
