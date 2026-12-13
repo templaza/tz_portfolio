@@ -148,12 +148,16 @@ TZ_PortfolioAddOnContentVote = window.TZ_PortfolioAddOnContentVote || {
                 // Ajax voting complete
                 settings.ajaxComplete(result, rEl, newRatingCount, newRatingPoint);
 
-                UIkit.notification({
-                    message: result.message,
-                    status: ((result.success == true) ? "success" : "danger"),
-                    pos: 'top-right',
-                    timeout: notifyOptions.effect
-                });
+                if (result.message) {
+                    var toast = document.createElement("div");
+                    toast.className = "tp-toast tp-toast--" + ((result.success == true) ? "success" : "danger");
+                    toast.setAttribute("role", "status");
+                    toast.textContent = $("<div>").html(result.message).text();
+                    document.body.appendChild(toast);
+                    setTimeout(function () {
+                        toast.remove();
+                    }, parseInt(notifyOptions.ttl, 10) || 4000);
+                }
 
                 // var notification = new window.NotificationFx({
                 //     wrapper: (notifyOptions.wrapper?notifyOptions.wrapper:document.body),

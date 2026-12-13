@@ -111,6 +111,9 @@ class TZ_PortfolioSetupControllerInstall_Copy extends TZ_PortfolioSetupControlle
             $totalFolders++;
         }
 
+        // Remove the files that this version no longer ships
+        $this->removeObsoleteFiles($type);
+
         // Replace uninstall sql of TZ Portfolio Plus
         $tzplusPath = JPATH_ADMINISTRATOR.'/components/com_tz_portfolio_plus';
         if(file_exists($tzplusPath.'/tz_portfolio_plus.xml')
@@ -121,5 +124,43 @@ class TZ_PortfolioSetupControllerInstall_Copy extends TZ_PortfolioSetupControlle
         $result = $this->getResultObj(Text::sprintf('COM_TZ_PORTFOLIO_SETUP_COPY_FILES_SUCCESS', $totalFiles, $totalFolders), true);
 
         return $this->output($result);
+    }
+
+    /**
+     * Delete the files of older versions that are not shipped any more, so
+     * an upgrade leaves the same files as a new install.
+     *
+     * @param   string  $type  The package that was copied (admin, site or media).
+     *
+     * @since   5.0.0
+     */
+    protected function removeObsoleteFiles($type)
+    {
+        $obsolete   = array(
+            // UIkit was replaced by the tp-* layout layer (css/grid.css, js/tp-portfolio.js) in 5.0.0
+            'admin' => array(
+                JPATH_ADMINISTRATOR . '/components/com_tz_portfolio/src/Library/Helper/UIkitHelper.php',
+            ),
+            'media' => array(
+                JPATH_ROOT . '/media/com_tz_portfolio/css/uikit.css',
+                JPATH_ROOT . '/media/com_tz_portfolio/css/uikit.min.css',
+                JPATH_ROOT . '/media/com_tz_portfolio/css/uikit-rtl.css',
+                JPATH_ROOT . '/media/com_tz_portfolio/css/uikit-rtl.min.css',
+                JPATH_ROOT . '/media/com_tz_portfolio/js/uikit.js',
+                JPATH_ROOT . '/media/com_tz_portfolio/js/uikit.min.js',
+                JPATH_ROOT . '/media/com_tz_portfolio/js/uikit-icons.js',
+                JPATH_ROOT . '/media/com_tz_portfolio/js/uikit-icons.min.js',
+            ),
+        );
+
+        if (empty($obsolete[$type])) {
+            return;
+        }
+
+        foreach ($obsolete[$type] as $file) {
+            if (is_file($file)) {
+                File::delete($file);
+            }
+        }
     }
 }

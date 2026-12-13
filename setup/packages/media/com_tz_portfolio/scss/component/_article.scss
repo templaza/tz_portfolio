@@ -12,7 +12,7 @@
   line-height: 1.75;
 
   /* The layout builder wraps every row in a container: no double gutters inside the component */
-  .uk-container-expand {
+  .tp-container-expand {
     padding-left: 0;
     padding-right: 0;
   }
@@ -80,9 +80,9 @@
   }
 
   /* ---------- Meta: author, vote, category, hits, dates on one line ---------- */
-  .inline-style > .uk-container > .uk-grid,
-  .uk-grid:has(> * > :is(#{$tp-meta-selectors})),
-  .uk-grid:has(> * > .tpp-item > :is(#{$tp-meta-selectors}, .tpp-addon-vote)) {
+  .inline-style > .tp-container > .tp-row,
+  .tp-row:has(> * > :is(#{$tp-meta-selectors})),
+  .tp-row:has(> * > .tpp-item > :is(#{$tp-meta-selectors}, .tpp-addon-vote)) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -99,7 +99,7 @@
   }
   /* Several info elements placed in one column of the Layout Builder
      (the row above draws the bottom border) */
-  .uk-grid > :has(> .tpp-item > :is(#{$tp-meta-selectors}, .tpp-addon-vote)) {
+  .tp-row > :has(> .tpp-item > :is(#{$tp-meta-selectors}, .tpp-addon-vote)) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -218,7 +218,7 @@
     margin-top: 1.5rem;
 
     > * + *,
-    .uk-grid > * > * + * {
+    .tp-row > * > * + * {
       margin-top: 1.25em;
     }
     p {

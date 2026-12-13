@@ -81,11 +81,8 @@ class Text extends ExtraFieldCommon
             $class[] = 'autosuggest';
         }
 
-        if(Factory::getApplication() -> isClient('administrator') && !in_array('form-control', $class)){
+        if(!in_array('form-control', $class)){
             $class[]    = 'form-control';
-        }
-        if(!in_array('uk-input', $class)){
-            $class[]    = 'uk-input';
         }
 
         if ($class)

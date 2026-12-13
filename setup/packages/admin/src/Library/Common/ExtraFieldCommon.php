@@ -514,7 +514,7 @@ class ExtraFieldCommon implements BootableExtensionInterface,
             return $html;
         }
 
-        $this -> setAttribute('class', 'form-control uk-input', 'input');
+        $this -> setAttribute('class', 'form-control', 'input');
 
         $html           = '<input name="'.$this -> name.'" id="'.$this -> getId().'" '
             .($this -> isRequired()?' required=""':''). $this->getAttribute(null, null, "input") .'/>';

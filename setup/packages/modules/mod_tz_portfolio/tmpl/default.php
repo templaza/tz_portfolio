@@ -39,7 +39,7 @@ $doc = Factory::getDocument();
 
 $wa = $doc -> getWebAssetManager();
 
-$wa -> usePreset('com_tz_portfolio.uikit');
+$wa -> usePreset('com_tz_portfolio.layout');
 
 $show_filter    = $params -> get('show_filter', 1);
 
@@ -73,17 +73,15 @@ $show_filter    = $params -> get('show_filter', 1);
 ?>
 <div id="TzContent<?php echo $module->id; ?>" class="tz_portfolio<?php
 echo $moduleclass_sfx;?>">
-    <div data-uk-filter="target: #js-mod-tp-portfolio<?php echo $module->id?>" data-uk-margin>
+    <div class="tp-portfolio__body" data-tp-filter="#js-mod-tp-portfolio<?php echo $module->id?>">
         <?php if($show_filter && (isset($filter_tag) || isset($filter_cat))):?>
             <div class="js-tp-filter">
                 <div class="filter-title"><?php echo Text::_('MOD_TZ_PORTFOLIO_FILTER');?></div>
-                <div class="uk-grid-small uk-grid-divider uk-child-width-auto" data-uk-grid>
-                    <div>
-                        <ul class="uk-subnav uk-subnav-pill js-tp-filter-list" data-uk-margin>
-                            <li class="uk-active" data-uk-filter-control><a href="#"><?php echo Text::_('JALL');?></a></li>
+                        <ul class="tp-pills js-tp-filter-list">
+                            <li class="tp-active" data-tp-filter-control=""><a href="#" aria-pressed="true"><?php echo Text::_('JALL');?></a></li>
                             <?php if($params->get('tz_filter_type','categories') == 'tags' && $filter_tag):?>
                                 <?php foreach($filter_tag as $i => $itag):?>
-                                <li data-uk-filter-control="[data-filter-tag*='<?php echo $itag -> id;
+                                <li data-tp-filter-control="[data-filter-tag~='<?php echo $itag -> id;
                                 ?>']">
                                     <a href="#<?php echo $itag -> alias; ?>" data-tp-filter-tag-id="<?php echo $itag -> id; ?>">
                                         <?php echo $itag -> title;?>
@@ -93,7 +91,7 @@ echo $moduleclass_sfx;?>">
                             <?php endif;?>
                             <?php if($params->get('tz_filter_type','categories') == 'categories' && $filter_cat): ?>
                                 <?php foreach($filter_cat as $i => $icat):?>
-                                    <li data-uk-filter-control="[data-filter-category*='<?php echo $icat -> id;
+                                    <li data-tp-filter-control="[data-filter-category~='<?php echo $icat -> id;
                                     ?>']">
                                         <a href="#<?php echo $icat -> alias; ?>" data-tp-filter-tag-id="<?php echo $icat -> id; ?>">
                                             <?php echo $icat -> title;?>
@@ -102,27 +100,25 @@ echo $moduleclass_sfx;?>">
                                 <?php endforeach;?>
                             <?php endif;?>
                         </ul>
-                    </div>
-                </div>
             </div>
         <?php endif?>
 
         <?php
-        // Responsive columns (UIkit child width): base size, then @s, @m, @l, @xl; "inherit" keeps the smaller size.
-        $gridClass  = array('uk-margin-medium-top');
+        // Responsive columns: base size, then @s, @m, @l, @xl; "inherit" keeps the smaller size.
+        $gridClass  = array('tp-grid', 'tp-portfolio__grid');
         foreach(array('xs' => 1, 's' => 2, 'm' => 3, 'l' => 'inherit', 'xl' => 'inherit') as $size => $default){
             $columns    = (int) $params -> get('column_'.$size, $default);
             if($columns >= 1 && $columns <= 6){
-                $gridClass[]    = 'uk-child-width-1-'.$columns.($size != 'xs'?'@'.$size:'');
+                $gridClass[]    = 'tp-cols-'.$columns.($size != 'xs'?'@'.$size:'');
             }
         }
         $gap    = $params -> get('column_gap', 'default');
         if(in_array($gap, array('small', 'medium', 'large', 'collapse'))){
-            $gridClass[]    = 'uk-grid-'.$gap;
+            $gridClass[]    = 'tp-gap-'.$gap;
         }
         ?>
-        <div id="js-mod-tp-portfolio<?php echo $module->id?>" class="<?php echo implode(' ', $gridClass); ?>" data-uk-grid="<?php
-        echo $params -> get('enable_masonry', 1)?' masonry: '.htmlspecialchars($params -> get('masonry_layout', 'pack'), ENT_QUOTES):'';?>">
+        <div id="js-mod-tp-portfolio<?php echo $module->id?>" class="<?php echo implode(' ', $gridClass); ?>"<?php
+        echo $params -> get('enable_masonry', 1)?' data-tp-masonry="'.($params -> get('masonry_layout', 'pack') == 'next' ? 'next' : 'pack').'"':'';?>>
             <?php foreach ($list as $i => $item) : ?>
                 <?php
                 $cat_filter    = array();
@@ -144,12 +140,12 @@ echo $moduleclass_sfx;?>">
             echo $item -> title;?>" data-date="<?php echo strtotime($item -> created);
             ?>" data-hits="<?php echo (int) $item -> hits; ?>"<?php
             echo !empty($tag_filter)?' data-filter-tag="'.implode(' ',$tag_filter).'"':''?> data-tp-id="<?php echo $item -> id; ?>">
-                <div class="uk-card uk-card-default">
+                <div class="tp-card">
                     <?php
                     if(isset($item->event->onContentDisplayMediaType)){
                         if($item->event->onContentDisplayMediaType && !empty($item->event->onContentDisplayMediaType)){
                             ?>
-                        <div class="tpp-portfolio__media uk-card-media-top">
+                        <div class="tpp-portfolio__media tp-card__media">
                             <?php echo $item->event->onContentDisplayMediaType;?>
                         </div>
                         <?php }
@@ -157,7 +153,7 @@ echo $moduleclass_sfx;?>">
 
                     <?php if(!isset($item -> mediatypes) ||
                         (isset($item -> mediatypes) && !in_array($item -> type,$item -> mediatypes))){?>
-                    <div class="uk-card-body">
+                    <div class="tp-card__body">
                         <?php
                         if ($item -> params -> get('show_title', 1)) {
                             echo '<h3 class="title"><a href="' . $item->link . '">' . $item->title . '</a></h3>';
@@ -178,7 +174,7 @@ echo $moduleclass_sfx;?>">
                             or !empty($item -> event -> beforeDisplayAdditionInfo)
                             or !empty($item -> event -> afterDisplayAdditionInfo)) {
                             ?>
-                        <div class="tpp-portfolio__info uk-article-meta uk-margin-bottom">
+                        <div class="tpp-portfolio__info">
                             <?php
                             if (isset($item->event->beforeDisplayAdditionInfo)) {
                                 echo $item->event->beforeDisplayAdditionInfo;
@@ -234,7 +230,7 @@ echo $moduleclass_sfx;?>">
                         if($item -> params -> get('show_readmore',1)){
                             ?>
                             <a href="<?php echo $item->link?>"
-                               class="uk-button uk-button-primary tp-item-readmore"><?php
+                               class="tp-item-readmore"><?php
                                 echo $item -> params -> get('readmore_text','Read More');?></a>
                         <?php }?>
                     </div>
@@ -250,7 +246,7 @@ echo $moduleclass_sfx;?>">
     <div class="tp-portfolio__action text-center mb-3">
         <a href="<?php echo $params -> get('view_all_link');?>"<?php
         echo ($target = $params -> get('view_all_target'))?' target="'
-            .$target.'"':'';?> class="uk-button uk-button-primary btn-view-all"><?php
+            .$target.'"':'';?> class="btn btn-primary btn-view-all"><?php
             echo $params -> get('view_all_text', 'View All Portfolios');?></a>
     </div>
     <?php } ?>

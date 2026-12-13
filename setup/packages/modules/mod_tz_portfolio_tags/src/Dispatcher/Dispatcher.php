@@ -77,9 +77,7 @@ class Dispatcher extends AbstractModuleDispatcher implements HelperFactoryAwareI
         $data['list']           = $helper -> getList($params, $this -> getApplication());
         $data['articleCount']   = $helper -> getArticleTotal();
 
-        if($params -> get('enable_uikit', 1)){
-            $wa -> usePreset('com_tz_portfolio.uikit');
-        }
+        $wa -> usePreset('com_tz_portfolio.layout');
 
         return $data;
     }

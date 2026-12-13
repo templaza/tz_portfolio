@@ -44,7 +44,7 @@ class LayoutBuilderHelper
 
     public const BREAKPOINTS = ['xs', 's', 'm', 'l', 'xl'];
 
-    /** Lower and upper bound (px) of each breakpoint, as in UIkit. */
+    /** Lower and upper bound (px) of each breakpoint (same as css/grid.css). */
     protected const RANGES = ['xs' => [0, 639], 's' => [640, 959], 'm' => [960, 1199], 'l' => [1200, 1599], 'xl' => [1600, 0]];
 
     protected const WIDTHS = ['1-1', '1-2', '1-3', '2-3', '1-4', '3-4', '1-5', '2-5', '3-5', '4-5', '1-6', '5-6',
@@ -136,7 +136,7 @@ class LayoutBuilderHelper
 
         $vis = self::parseVisibility($c['responsiveclass'] ?? '');
 
-        // UIkit has no offsets; v1 printed them as plain classes, so keep them as classes.
+        // The layout grid has no offsets; v1 printed them as plain classes, so keep them as classes.
         $offsets = [];
         foreach (['xs', 'sm', 'md', 'lg'] as $k) {
             if (!empty($c['col-' . $k . '-offset'])) {
@@ -387,7 +387,7 @@ class LayoutBuilderHelper
     /* Rendering helpers                                                   */
     /* ------------------------------------------------------------------ */
 
-    /** UIkit width classes of a column, mobile first. A column always gets a base width. */
+    /** Width classes of a column (css/grid.css), mobile first. A column always gets a base width. */
     public static function widthClasses(array $width): string
     {
         $classes = [];
@@ -396,10 +396,10 @@ class LayoutBuilderHelper
             if ($v === '' || !in_array($v, self::WIDTHS, true)) {
                 continue;
             }
-            $classes[] = 'uk-width-' . $v . ($bp === 'xs' ? '' : '@' . $bp);
+            $classes[] = 'tp-w-' . $v . ($bp === 'xs' ? '' : '@' . $bp);
         }
         if (empty($width['xs'])) {
-            array_unshift($classes, 'uk-width-1-1');
+            array_unshift($classes, 'tp-w-1-1');
         }
 
         return implode(' ', $classes);
@@ -438,25 +438,25 @@ class LayoutBuilderHelper
     public static function containerClass(string $container): string
     {
         return [
-            'default' => 'uk-container',
-            'small'   => 'uk-container uk-container-small',
-            'large'   => 'uk-container uk-container-large',
-            'xlarge'  => 'uk-container uk-container-xlarge',
-            'expand'  => 'uk-container uk-container-expand',
+            'default' => 'tp-container',
+            'small'   => 'tp-container tp-container-small',
+            'large'   => 'tp-container tp-container-large',
+            'xlarge'  => 'tp-container tp-container-xlarge',
+            'expand'  => 'tp-container tp-container-expand',
         ][$container] ?? '';
     }
 
     public static function gridClasses(array $settings): string
     {
-        $classes = [];
+        $classes = ['tp-row'];
         if (!empty($settings['gap'])) {
-            $classes[] = 'uk-grid-' . $settings['gap'];
+            $classes[] = 'tp-gap-' . $settings['gap'];
         }
         if (!empty($settings['align'])) {
-            $classes[] = 'uk-flex-' . $settings['align'];
+            $classes[] = 'tp-row--' . $settings['align'];
         }
         if (!empty($settings['match'])) {
-            $classes[] = 'uk-grid-match';
+            $classes[] = 'tp-row--match';
         }
 
         return implode(' ', $classes);

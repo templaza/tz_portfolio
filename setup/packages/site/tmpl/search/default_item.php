@@ -42,7 +42,6 @@ if($item = $this -> item):
         ?>
         <div class="tp-search-item__body">
 
-<!--        <div class="uk-card-header">-->
             <?php if ($params -> get('access-edit')){ ?>
                 <div class="tp-search-item__edit"><?php echo HTMLHelper::_('tpicon.edit', $item, $params); ?></div>
             <?php } ?>
@@ -172,8 +171,6 @@ if($item = $this -> item):
             endif;
             //-- End display some information --//
             ?>
-<!--        </div>-->
-<!--        <div class="uk-card-body">-->
             <?php
             if(!$params -> get('show_search_intro',1)) {
                 //Call event onContentAfterTitle on plugin

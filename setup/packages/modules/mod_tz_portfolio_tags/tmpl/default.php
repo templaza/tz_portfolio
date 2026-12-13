@@ -38,7 +38,7 @@ if($list){
     $itemid     = $input -> getInt('Itemid');
     $tidActive  = ($option == 'com_tz_portfolio' && $tid && $itemid == $menuActive)?$tid:0;
 ?>
-<ul class="mod_tz_tag<?php echo $moduleclass_sfx;?> uk-grid-small" data-uk-grid>
+<ul class="mod_tz_tag<?php echo $moduleclass_sfx;?> tp-inline">
     <?php if($params -> get('show_tag_all', 0)){ ?>
     <li class="tag_item<?php echo ($option == 'com_tz_portfolio' && !$tid && $itemid == $menuActive)?' active':''; ?>">
         <?php if ($params -> get('enable_link', 1)) { ?>
@@ -62,7 +62,7 @@ if($list){
             $fontSize   = 'font-size: '.($tag -> size / 10).'px';
         }
         if ($params -> get('enable_link', 1)) { ?>
-        <a href="<?php echo $tag->link; ?>" class="uk-link"<?php
+        <a href="<?php echo $tag->link; ?>"<?php
         echo $fontSize?' style="'.$fontSize.'"':'';?>><?php
             echo $tag->title; ?><?php
             if($params -> get('show_article_counter', 1)){

@@ -77,9 +77,7 @@ class Dispatcher extends AbstractModuleDispatcher implements HelperFactoryAwareI
         $data['advfilter']       = $helper -> getAdvFilterFields($params);
         $data['categoryOptions'] = $helper -> getCategoriesOptions($params, $this->getApplication());
 
-        if($params -> get('enable_uikit', 1)){
-            $wa -> usePreset('com_tz_portfolio.uikit');
-        }
+        $wa -> usePreset('com_tz_portfolio.layout');
 
 //        $data['button_text']    = htmlspecialchars($params->get('button_text',
 //            Text::_('MOD_TZ_PORTFOLIO_FILTER_SEARCHBUTTON_TEXT')), ENT_COMPAT, 'UTF-8');
@@ -97,7 +95,6 @@ class Dispatcher extends AbstractModuleDispatcher implements HelperFactoryAwareI
 //    public function dispatch()
 //    {
 ////        $wa     = Factory::getDocument() -> getWebAssetManager();
-////        $wa -> usePreset('com_tz_portfolio.uikit');
 //
 //        parent::dispatch();
 //    }

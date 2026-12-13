@@ -49,7 +49,7 @@ if ($list):
                         echo '<a href="' . $item->link . '"><img src="' . Uri::base() . $item->images . '" alt="' . $item->title . '"/></a>';
                     } ?>
                     <?php if ($params->get('show_title', 1)): ?>
-                        <a href="<?php echo $item->link ?>" class="uk-link"><?php echo $item->title; ?>
+                        <a href="<?php echo $item->link ?>"><?php echo $item->title; ?>
                             <?php if (isset($item->total)): ?>
                                 <span>(<?php echo $item->total ?>)</span>
                             <?php endif; ?>
@@ -61,16 +61,17 @@ if ($list):
                     } ?>
                 </div>
             <?php elseif ($subLevel > 0): ?>
-                <div class="item level<?php echo $item->level - 1; ?> haschild" data-uk-accordion>
-                    <div class="uk-position-relative">
-                        <a id="category-btn-<?php echo $item->id; ?>" href="#category-<?php echo $item->id; ?>"
-                           class="uk-accordion-title uk-position-right uk-position-absolute"></a>
+                <div class="item level<?php echo $item->level - 1; ?> haschild">
+                    <div class="tp-tree__node">
+                        <button type="button" id="category-btn-<?php echo $item->id; ?>" class="tp-toggle"
+                                data-tp-toggle="#category-<?php echo $item->id; ?>" aria-controls="category-<?php echo $item->id; ?>"
+                                aria-expanded="false" aria-label="<?php echo htmlspecialchars($item->title, ENT_QUOTES, 'UTF-8'); ?>"></button>
 
                         <?php if ($params->get('show_image', 1) && $item->images) {
                             echo '<a href="' . $item->link . '"><img src="' . Uri::base() . $item->images . '" alt="' . $item->title . '"/></a>';
                         } ?>
                         <?php if ($params->get('show_title', 1)): ?>
-                            <a href="<?php echo $item->link ?>" class="uk-link"><?php echo $item->title; ?>
+                            <a href="<?php echo $item->link ?>"><?php echo $item->title; ?>
                                 <?php if (isset($item->total)): ?>
                                     <span>(<?php echo $item->total ?>)</span>
                                 <?php endif; ?>
@@ -81,14 +82,14 @@ if ($list):
                             echo '<div class="tz_desc">' . $item->description . '</div>';
                         } ?>
 
-                        <div class="sub-menu-category sub-menu-category-<?php echo $subLevel; ?> uk-accordion-content uk-padding-small uk-padding-remove-vertical uk-padding-remove-right uk-margin-remove-top" id="category-<?php echo $item->id; ?>">
+                        <div class="sub-menu-category sub-menu-category-<?php echo $subLevel; ?> tp-tree__children" id="category-<?php echo $item->id; ?>" hidden>
             <?php elseif ($subLevel < 0): ?>
                 <div class="item level<?php echo $item->level - 1; ?>">
                     <?php if ($params->get('show_image', 1) && $item->images) {
                         echo '<a href="' . $item->link . '"><img src="' . Uri::base() . $item->images . '" alt="' . $item->title . '"/></a>';
                     } ?>
                     <?php if ($params->get('show_title', 1)): ?>
-                        <a href="<?php echo $item->link ?>" class="uk-link"><?php echo $item->title; ?>
+                        <a href="<?php echo $item->link ?>"><?php echo $item->title; ?>
                             <?php if (isset($item->total)): ?>
                                 <span>(<?php echo $item->total ?>)</span>
                             <?php endif; ?>

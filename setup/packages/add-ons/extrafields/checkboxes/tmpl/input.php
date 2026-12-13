@@ -73,7 +73,7 @@ if ($options)
             }
 
             $this->setAttribute("value", htmlspecialchars($optValue, ENT_COMPAT, 'UTF-8'), "input");
-            $this -> setAttribute("class", "uk-checkbox", "input");
+            $this -> setAttribute("class", "form-check-input", "input");
 
             if (in_array($optValue, $value))
             {

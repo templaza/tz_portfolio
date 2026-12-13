@@ -42,11 +42,11 @@ $doc        = Factory::getDocument();
 ?>
 
 <div class="tp-item-page item-page<?php echo $this->pageclass_sfx?>"  itemscope itemtype="http://schema.org/Article">
-    <div class="tp-item-page__inner" data-uk-margin>
+    <div class="tp-item-page__inner">
         <meta itemprop="inLanguage" content="<?php
         echo ($item->language === '*') ? Factory::getConfig()->get('language') : $item->language; ?>" />
         <?php if ($this->params->get('show_page_heading', 1)) : ?>
-            <h1 class="uk-article-title tp-heading-title">
+            <h1 class="tp-heading-title">
             <?php echo $this->escape($this->params->get('page_heading')); ?>
             </h1>
         <?php endif; ?>
@@ -75,7 +75,7 @@ $doc        = Factory::getDocument();
                 $modified_date = $this -> loadTemplate('modified_date');
             ?>
             <?php if($author_info || $created_date || $category || $hits || $published_date || $modified_date): ?>
-            <div class="uk-article-meta">
+            <div class="tp-article-meta">
                 <?php if($author_info):?>
                     <?php echo $author_info;?>
                 <?php endif;?>
@@ -100,7 +100,7 @@ $doc        = Factory::getDocument();
             <?php echo $item -> event -> afterDisplayAdditionInfo; ?>
 
             <?php if($introtext = $this -> loadTemplate('introtext')):?>
-            <div class="tpp-item-introtext uk-text-lead">
+            <div class="tpp-item-introtext">
                 <?php echo $introtext;?>
             </div>
             <?php endif;?>

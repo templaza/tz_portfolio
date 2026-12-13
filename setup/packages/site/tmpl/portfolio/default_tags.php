@@ -29,12 +29,12 @@ use Joomla\CMS\Language\Text;
 $params     = $this -> item -> params;
 if($params -> get('show_cat_tags',0) && $this -> item && isset($this -> item -> tags)){
     ?>
-    <div class="tpp-item-tags uk-margin-bottom">
-        <span data-uk-icon="icon: tag; ratio: 0.75"></span>
+    <div class="tpp-item-tags">
+        <span class="tp-icon fas fa-tag" aria-hidden="true"></span>
         <?php echo Text::sprintf('COM_TZ_PORTFOLIO_TAGS',''); ?>
         <?php foreach($this -> item -> tags as $i => $item): ?>
             <?php if($params -> get('cat_link_tag', 1)){ ?>
-                <a href="<?php echo $item ->link; ?>" class="uk-link-text">#<?php echo $item -> title;?></a>
+                <a href="<?php echo $item ->link; ?>">#<?php echo $item -> title;?></a>
             <?php }else{ ?>
                 <span><?php echo $item -> title;?></span>
             <?php }?>

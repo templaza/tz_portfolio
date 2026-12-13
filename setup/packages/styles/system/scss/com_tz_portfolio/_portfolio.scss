@@ -4,6 +4,9 @@
    and .tz_portfolio#TzContent<module id> (mod_tz_portfolio/tmpl/default.php).
    ========================================================================== */
 
+#portfolio {
+  margin-bottom: 40px;
+}
 #portfolio,
 .tz_portfolio[id^="TzContent"] {
   color: var(--tp-text);
@@ -17,18 +20,18 @@
   }
 
   /* ---------- Filter ---------- */
-  .js-tp-filter {
+  .js-tp-filter,
+  .js-tp-sort {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: .5rem 1rem;
-
-    > .uk-grid {
-      margin-left: 0;
-      > * {
-        padding-left: 0;
-      }
-    }
+  }
+  .js-tp-filter + .js-tp-sort {
+    margin-top: .75rem;
+  }
+  .tp-portfolio__grid {
+    margin-top: 40px;
   }
   .filter-title {
     color: var(--tp-muted);
@@ -37,7 +40,7 @@
     letter-spacing: .08em;
     text-transform: uppercase;
   }
-  .uk-subnav-pill {
+  .tp-pills {
     gap: .5rem;
     margin-left: 0;
 
@@ -64,8 +67,8 @@
       background: #fff;
       color: var(--tp-heading);
     }
-    > .uk-active > a,
-    > .uk-active > a:hover {
+    > .tp-active > a,
+    > .tp-active > a:hover {
       border-color: var(--tp-heading);
       background: var(--tp-heading);
       color: #fff;
@@ -73,7 +76,8 @@
   }
 
   /* ---------- Cards ---------- */
-  .uk-card {
+  .tp-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -89,7 +93,7 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 20px 40px -20px rgba(15, 23, 42, .35);
     }
   }
-  .uk-card-media-top {
+  .tp-card__media {
     overflow: hidden;
     background: var(--tp-surface);
 
@@ -105,15 +109,19 @@
       transition: transform .6s cubic-bezier(.2, .7, .2, 1);
     }
   }
-  .uk-card:hover .uk-card-media-top img {
+  .tp-card:hover .tp-card__media img {
     transform: scale(1.04);
   }
-  .uk-card-body {
+  .tp-card__body {
     padding: 1.25rem 1.5rem 1.5rem;
+  }
+  .tp-card__edit {
+    float: right;
+    margin-left: .5rem;
   }
 
   .tp-item-title,
-  .uk-card-body > .title {
+  .tp-card__body > .title {
     margin: 0 0 .5rem;
     color: var(--tp-heading);
     font-size: 1.25rem;
@@ -180,7 +188,7 @@
   }
 
   .tp-item-introtext,
-  .uk-card-body > .description {
+  .tp-card__body > .description {
     display: -webkit-box;
     overflow: hidden;
     margin-bottom: 1rem !important;
@@ -250,6 +258,7 @@
   }
   .js-view-more {
     width: auto !important;
+    cursor: pointer;
     padding: 0 2rem;
     border: 1px solid var(--tp-border);
     border-radius: 999px;

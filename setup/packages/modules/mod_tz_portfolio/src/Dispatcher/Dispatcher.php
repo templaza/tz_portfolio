@@ -67,7 +67,6 @@ class Dispatcher extends AbstractModuleDispatcher implements HelperFactoryAwareI
 
         $wa -> getRegistry() -> addExtensionRegistryFile('com_tz_portfolio');
         $wa -> registerScript($module -> module.'.resize', Uri::base().'/media/'.$module -> module);
-//        $wa -> usePreset('com_tz_portfolio.uikit');
 
         // "Load Style": add the compiled CSS of the chosen TZ Portfolio style (or the default style)
         if($data['params'] -> get('load_style', 0)){
@@ -100,7 +99,6 @@ class Dispatcher extends AbstractModuleDispatcher implements HelperFactoryAwareI
 //    public function dispatch()
 //    {
 ////        $wa     = Factory::getDocument() -> getWebAssetManager();
-////        $wa -> usePreset('com_tz_portfolio.uikit');
 //
 //        parent::dispatch();
 //    }

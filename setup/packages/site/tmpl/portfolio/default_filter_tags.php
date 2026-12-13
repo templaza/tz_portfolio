@@ -27,7 +27,7 @@ defined('_JEXEC') or die;
 ?>
 <?php if($this -> itemTags):?>
     <?php foreach($this -> itemTags as $item):?>
-    <li data-uk-filter-control="[data-filter-tag*='<?php echo $item -> id;
+    <li data-tp-filter-control="[data-filter-tag~='<?php echo $item -> id;
     ?>']">
         <a href="#<?php echo $item -> alias; ?>" data-tp-filter-tag-id="<?php echo $item -> id; ?>">
             <?php echo $item -> title;?>

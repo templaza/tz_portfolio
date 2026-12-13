@@ -27,7 +27,7 @@ defined('_JEXEC') or die('Restricted access');
 if($item = $this -> item) {
     if($item->event->onContentDisplayMediaType && !empty($item->event->onContentDisplayMediaType)){
 ?>
-<div class="tp-article-media uk-margin-bottom">
+<div class="tp-article-media">
     <?php echo $item->event->onContentDisplayMediaType; ?>
 </div>
 <?php }

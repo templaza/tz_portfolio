@@ -1,0 +1,404 @@
+/* ==========================================================================
+   TZ Portfolio - layout layer (replaces UIkit since TZ Portfolio 5)
+
+   Framework-free rows, columns, card grids, masonry, visibility helpers and
+   a few small components used by the views, the Layout Builder and the
+   modules. Compiled alone to css/grid.css so modules can load it without the
+   view styles. Breakpoints are the ones the stored settings use:
+   s >= 640px, m >= 960px, l >= 1200px, xl >= 1600px.
+   ========================================================================== */
+
+$tp-breakpoints: (s: 640px, m: 960px, l: 1200px, xl: 1600px);
+$tp-fractions: ('1-1': 1, '1-2': .5, '1-3': .33333, '2-3': .66667, '1-4': .25, '3-4': .75,
+  '1-5': .2, '2-5': .4, '3-5': .6, '4-5': .8, '1-6': .16667, '5-6': .83333);
+$tp-fixed: (small: 150px, medium: 300px, large: 450px, xlarge: 600px, 2xlarge: 750px);
+
+@mixin tp-bp($bp) {
+  @if $bp == xs {
+    @content;
+  } @else {
+    @media (min-width: map-get($tp-breakpoints, $bp)) {
+      @content;
+    }
+  }
+}
+
+/* Gaps ------------------------------------------------------------------- */
+.tp-row,
+.tp-grid {
+  --tp-gap: 30px;
+}
+@media (min-width: 1200px) {
+  .tp-row,
+  .tp-grid {
+    --tp-gap: 40px;
+  }
+}
+.tp-gap-small { --tp-gap: 15px; }
+.tp-gap-medium { --tp-gap: 30px; }
+.tp-gap-large { --tp-gap: 40px; }
+.tp-gap-collapse { --tp-gap: 0px; }
+@media (min-width: 1200px) {
+  .tp-gap-large { --tp-gap: 70px; }
+}
+
+/* Rows and widths (Layout Builder, modules) -------------------------------
+   width of a/b = (100% + gap) * a/b - gap, so columns and gaps add up to 100% */
+.tp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tp-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > * {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+  }
+  > [class*="tp-w-"] {
+    flex: none;
+    width: calc((100% + var(--tp-gap)) * var(--tp-f, 1) - var(--tp-gap));
+  }
+}
+.tp-row--middle { align-items: center; }
+.tp-row--bottom { align-items: flex-end; }
+.tp-row--match {
+  > * {
+    display: flex;
+    flex-direction: column;
+  }
+  > * > :not([class*="tp-w-"]) {
+    flex: auto;
+  }
+}
+
+@each $bp in (xs, s, m, l, xl) {
+  $suffix: if($bp == xs, '', '\\@#{$bp}');
+  @include tp-bp($bp) {
+    @each $name, $f in $tp-fractions {
+      .tp-row > .tp-w-#{$name}#{$suffix} {
+        --tp-f: #{$f};
+        flex: none;
+        width: calc((100% + var(--tp-gap)) * var(--tp-f) - var(--tp-gap));
+      }
+    }
+    .tp-row > .tp-w-auto#{$suffix} {
+      flex: none;
+      width: auto;
+    }
+    .tp-row > .tp-w-expand#{$suffix} {
+      flex: 1;
+      width: auto;
+      min-width: 1px;
+    }
+    @each $name, $px in $tp-fixed {
+      .tp-row > .tp-w-#{$name}#{$suffix} {
+        flex: none;
+        width: $px;
+        max-width: 100%;
+      }
+    }
+  }
+}
+
+/* Card grids (portfolio, date, categories) -------------------------------- */
+.tp-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--tp-cols, 1), minmax(0, 1fr));
+  gap: var(--tp-gap);
+
+  > * {
+    min-width: 0;
+  }
+  > [hidden] {
+    display: none !important;
+  }
+}
+@each $bp in (xs, s, m, l, xl) {
+  $suffix: if($bp == xs, '', '\\@#{$bp}');
+  @include tp-bp($bp) {
+    @for $i from 1 through 6 {
+      .tp-cols-#{$i}#{$suffix} { --tp-cols: #{$i}; }
+    }
+  }
+}
+
+/* Masonry: tp-portfolio.js sets grid-row-end: span N on each item (1px rows).
+   Without JavaScript the grid stays a regular grid. */
+.tp-grid[data-tp-masonry].tp-masonry--ready {
+  grid-auto-rows: 1px;
+  row-gap: 0;
+  align-items: start;
+}
+.tp-grid[data-tp-masonry="pack"].tp-masonry--ready {
+  grid-auto-flow: row dense;
+}
+
+/* Items shown by the filter or added by "load more" */
+.tp-anim-in {
+  animation: tp-scale-up .35s ease-out both;
+}
+@keyframes tp-scale-up {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-anim-in { animation: none; }
+}
+
+/* Containers (Layout Builder rows) ---------------------------------------- */
+.tp-container {
+  box-sizing: content-box;
+  max-width: var(--tp-container-max, 1200px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+
+  .tp-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+@media (min-width: 640px) {
+  .tp-container { padding-left: 30px; padding-right: 30px; }
+}
+@media (min-width: 960px) {
+  .tp-container { padding-left: 40px; padding-right: 40px; }
+}
+.tp-container-small { --tp-container-max: 900px; }
+.tp-container-large { --tp-container-max: 1400px; }
+.tp-container-xlarge { --tp-container-max: 1600px; }
+.tp-container-expand { --tp-container-max: none; }
+
+/* Visibility -------------------------------------------------------------- */
+@each $bp, $min in $tp-breakpoints {
+  @media (max-width: $min - .02px) {
+    .tp-visible\@#{$bp} { display: none !important; }
+  }
+  @media (min-width: $min) {
+    .tp-hidden\@#{$bp} { display: none !important; }
+  }
+}
+
+/* Pills (filter, sort, letters) ------------------------------------------- */
+.tp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li > a,
+  > li > span {
+    display: inline-block;
+    padding: .3rem .9rem;
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+  }
+  > li.tp-active > a {
+    background: var(--tp-accent, #2563eb);
+    color: #fff;
+  }
+  > li.tp-disabled > a,
+  > li.tp-disabled > span,
+  > li > a.tp-disabled {
+    opacity: .45;
+    pointer-events: none;
+  }
+}
+
+/* Simple lists ------------------------------------------------------------ */
+.tp-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li + li {
+    margin-top: .5rem;
+  }
+}
+.tp-nowrap {
+  white-space: nowrap;
+}
+
+/* Card base (styles restyle it) ------------------------------------------- */
+.tp-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+}
+.tp-grid[data-tp-masonry].tp-masonry--ready > * > .tp-card {
+  height: auto;
+}
+.tp-card__media img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.tp-card__body {
+  padding: 1.25rem;
+}
+
+/* Expand / collapse button (mod_tz_portfolio_categories) ------------------ */
+.tp-tree__node {
+  position: relative;
+}
+.tp-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: .45rem;
+    height: .45rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translate(-50%, -70%) rotate(45deg);
+    transition: transform .2s ease;
+  }
+  &[aria-expanded="true"]::before {
+    transform: translate(-50%, -30%) rotate(-135deg);
+  }
+}
+.tp-tree__children {
+  padding-left: 1rem;
+}
+
+/* Loading spinner (load more) --------------------------------------------- */
+.tp-spinner {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  opacity: .6;
+  animation: tp-spin .75s linear infinite;
+}
+@keyframes tp-spin {
+  to { transform: rotate(360deg); }
+}
+.page-load-status {
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+.page-load {
+  margin-top: 40px;
+}
+
+/* Dialog (approve, reject...) ----------------------------------------------- */
+.tp-dialog {
+  width: min(560px, calc(100vw - 2rem));
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, .25);
+
+  &::backdrop {
+    background: rgba(15, 23, 42, .5);
+  }
+}
+.tp-dialog__header,
+.tp-dialog__body,
+.tp-dialog__footer {
+  padding: 1rem 1.5rem;
+}
+.tp-dialog__header {
+  border-bottom: 1px solid #e2e8f0;
+
+  h4 {
+    margin: 0;
+  }
+}
+.tp-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+  border-top: 1px solid #e2e8f0;
+}
+.tp-dialog__close {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  border: 0;
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Toast (vote) ------------------------------------------------------------ */
+.tp-toast {
+  position: fixed;
+  z-index: 1060;
+  top: 1rem;
+  left: 50%;
+  max-width: calc(100vw - 2rem);
+  padding: .75rem 1.25rem;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .25);
+  transform: translateX(-50%);
+  animation: tp-toast-in .25s ease-out both;
+}
+.tp-toast--success { background: #166534; }
+.tp-toast--danger { background: #b91c1c; }
+@keyframes tp-toast-in {
+  from { opacity: 0; transform: translate(-50%, -.5rem); }
+  to { opacity: 1; transform: translateX(-50%); }
+}
+
+/* Dropdown built on <details> (article icons) ----------------------------- */
+.tp-dropdown {
+  position: relative;
+  display: inline-block;
+
+  > summary {
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+  > :not(summary) {
+    position: absolute;
+    z-index: 1020;
+    top: calc(100% + .25rem);
+    right: 0;
+    min-width: 12rem;
+    margin: 0;
+    padding: .5rem 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .12);
+    list-style: none;
+  }
+}

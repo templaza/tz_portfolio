@@ -136,12 +136,12 @@ class TPJGrid {
             $html   = preg_replace('/(<[span|i].*?class=["|\'].*?)(icon-checkedout)(.*?["|\'])/','$1fas fa-lock$3', $html);
         }
         // Add btn-outline-secondary class
-        if(!preg_match('/<[a|button].*?class=["|\'].*?(uk-button uk-button-default).*?["|\']/', $html)){
-            $html   = preg_replace('/(<[a|button].*?class=["|\'])(.*?["|\'])/','$1uk-button uk-button-default $2', $html);
+        if(!preg_match('/<[a|button].*?class=["|\'].*?(btn btn-outline-secondary).*?["|\']/', $html)){
+            $html   = preg_replace('/(<[a|button].*?class=["|\'])(.*?["|\'])/','$1btn btn-outline-secondary $2', $html);
         }
         // Replace btn-sm class
-        if(!preg_match('/<[a|button].*?class=["|\'].*?(uk-button-small).*?["|\']/', $html)){
-            $html   = preg_replace('/(<[a|button].*?class=["|\'])(.*?["|\'])/','$1uk-button-small $2', $html);
+        if(!preg_match('/<[a|button].*?class=["|\'].*?(btn-sm).*?["|\']/', $html)){
+            $html   = preg_replace('/(<[a|button].*?class=["|\'])(.*?["|\'])/','$1btn-sm $2', $html);
         }
         return $html;
     }
