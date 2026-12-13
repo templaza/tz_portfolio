@@ -53,16 +53,24 @@ $wa -> addInlineScript('
     "use strict";
     $(document).ready(function(){
         $("#jform_catid").on("change",function(){
-            $("#jform_second_catid option[value="+ this.value +"]:selected").removeAttr("selected");
-            $("#jform_second_catid option:disabled").removeAttr("disabled");
-            $("#jform_second_catid option[value="+this.value+"]").attr("disabled","disabled");
-            $("#jform_second_catid").trigger("liszt:updated");
-            
-            var __second_fancy  = $("#jform_second_catid").closest("joomla-field-fancy-select")[0];
+            // The main category cannot also be a secondary category.
+            var catId   = String(this.value || ""),
+                $second = $("#jform_second_catid"),
+                $same   = $second.find("option").filter(function(){ return this.value === catId; });
+
+            $second.find("option:disabled").prop("disabled", false);
+            if(catId !== ""){
+                $same.prop("selected", false).prop("disabled", true);
+            }
+            $second.trigger("liszt:updated");
+
+            var __second_fancy  = $second.closest("joomla-field-fancy-select")[0];
             if(typeof __second_fancy !== "undefined" && typeof __second_fancy.choicesInstance !== "undefined"){
                 __second_fancy.enableAllOptions();
-                __second_fancy.choicesInstance.removeActiveItemsByValue(this.value);
-                __second_fancy.disableByValue(this.value);
+                if(catId !== ""){
+                    __second_fancy.choicesInstance.removeActiveItemsByValue(catId);
+                    __second_fancy.disableByValue(catId);
+                }
             }
         });
         $("#jform_catid").trigger("change");

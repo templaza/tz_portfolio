@@ -36,13 +36,13 @@
 		</field>
 
 		<field name="catid" type="categoryedit"
-               extension="com_tz_portfolio_plus"
+               extension="com_tz_portfolio"
 			   class="inputbox" required="true"
 			   label="COM_TZ_PORTFOLIO_MAIN_CATEGORY"
 			   description="JFIELD_CATEGORY_DESC">
 		</field>
 		<field name="second_catid" type="categoryedit"
-               extension="com_tz_portfolio_plus" multiple="true"
+               extension="com_tz_portfolio" multiple="true"
 			   class="inputbox"
 			   layout="joomla.form.field.list-fancy-select"
 			   label="COM_TZ_PORTFOLIO_SECONDARY_CATEGORY"
