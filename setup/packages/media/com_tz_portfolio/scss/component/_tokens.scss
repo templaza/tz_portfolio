@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Design tokens of the component views (single article, date, categories,
+   my articles, article form, search).
+
+   They are wrapped in :where() so they have no specificity: a style or a
+   template overrides them with any selector, whatever the load order, e.g.
+   .tp-search-page { --tp-accent: #e11d48; }
+   ========================================================================== */
+
+:where(#{$tp-view-wrappers}) {
+  --tp-accent: var(--cassiopeia-color-link, #2563eb);
+  --tp-accent-soft: rgba(37, 99, 235, .08);
+  --tp-heading: #0f172a;
+  --tp-text: #334155;
+  --tp-muted: #64748b;
+  --tp-border: #e2e8f0;
+  --tp-surface: #f8fafc;
+  --tp-radius: 16px;
+  --tp-radius-sm: 10px;
+  --tp-card-ratio: 4 / 3;
+}

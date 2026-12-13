@@ -203,6 +203,17 @@ class DisplayController extends BaseController
     public function parseDocument(&$view = null){
         if($view){
             if(isset($view -> document)){
+                // Component CSS: shared layout of the article, date, categories, my articles,
+                // form and search views. Styles only override its --tp-* tokens.
+                if(Factory::getApplication() -> getParams() -> get('load_component_css', 1)) {
+                    /* @var \Joomla\CMS\WebAsset\WebAssetManager $siteWa */
+                    $siteWa = $view -> document -> getWebAssetManager();
+                    $siteWa -> getRegistry() -> addExtensionRegistryFile('com_tz_portfolio');
+                    if($siteWa -> assetExists('style', 'com_tz_portfolio.site')) {
+                        $siteWa -> useStyle('com_tz_portfolio.site');
+                    }
+                }
+
                 if($template = TZ_PortfolioTemplate::getTemplate(true)) {
                     if(file_exists(COM_TZ_PORTFOLIO_STYLE_PATH.DIRECTORY_SEPARATOR.$template -> template)) {
 

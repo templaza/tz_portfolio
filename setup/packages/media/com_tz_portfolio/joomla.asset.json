@@ -11,6 +11,11 @@
       "uri": "com_tz_portfolio/admin-style.min.css"
     },
     {
+      "name": "com_tz_portfolio.site",
+      "type": "style",
+      "uri": "com_tz_portfolio/site.min.css"
+    },
+    {
       "name": "com_tz_portfolio.style.system.style",
       "type": "style",
       "uri": "com_tz_portfolio/style/system/style.min.css"
