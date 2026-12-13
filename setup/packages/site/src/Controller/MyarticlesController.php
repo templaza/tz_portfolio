@@ -39,6 +39,31 @@ defined('_JEXEC') or die;
 
 class MyarticlesController extends ArticlesController
 {
+    /**
+     * The front-end list these tasks return to (the admin "articles" view does not exist on the site).
+     */
+    protected $view_list = 'myarticles';
+
+    public function __construct($config = array(), $factory = null, $app = null, $input = null)
+    {
+        parent::__construct($config, $factory, $app, $input);
+
+        // Keep the menu item, so the redirect lands on the My Articles page with its settings.
+        if ($itemId = $this->input->getInt('Itemid')) {
+            $this->view_list = 'myarticles&Itemid=' . $itemId;
+        }
+    }
+
+    /**
+     * Toggle featured, then go back to My Articles instead of the admin articles view.
+     */
+    public function featured()
+    {
+        parent::featured();
+
+        $this->setRedirect(Route::_('index.php?option=' . $this->option . '&view=' . $this->view_list, false));
+    }
+
     public function search(){
         // Slashes cause errors, <> get stripped anyway later on. # causes problems.
         $badchars = array('#', '>', '<', '\\');

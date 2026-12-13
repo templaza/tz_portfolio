@@ -286,7 +286,7 @@ $statuses   = [
                                             }
                                             if($canApprove && $filterPublished != -2){ ?>
                                                 <li><?php echo HTMLHelper::_('tpjgrid.featuredLink',$item -> featured, $i,
-                                                        $this -> getName(), $canChange) ?></li>
+                                                        $this -> getName(), 'cb', $canChange) ?></li>
                                             <?php } ?>
                                         <?php
                                         }
