@@ -127,6 +127,20 @@ class Vote extends AddOn
                         'addonId'   => $this -> addon -> id,
                         'basePath'   => TZ_PortfolioUri::base(true). '/add-ons/content/vote'
                     ]);
+
+                    // Modules are not rendered by the add-on's views, so load the stars' CSS and JS here
+                    $wa = $document -> getWebAssetManager();
+                    if(!$wa -> assetExists('style', 'com_tz_portfolio.addon.content.vote')){
+                        $wa -> registerStyle('com_tz_portfolio.addon.content.vote', TZ_PortfolioUri::root()
+                            . '/add-ons/content/vote/css/vote.css');
+                    }
+                    if(!$wa -> assetExists('script', 'com_tz_portfolio.addon.content.vote')){
+                        $wa -> registerScript('com_tz_portfolio.addon.content.vote', TZ_PortfolioUri::root()
+                            . '/add-ons/content/vote/js/vote.tz_portfolio.js',
+                            array('version' => 'auto', 'relative' => true));
+                    }
+                    $wa -> useStyle('com_tz_portfolio.addon.content.vote')
+                        -> useScript('com_tz_portfolio.addon.content.vote');
                 }
 
 

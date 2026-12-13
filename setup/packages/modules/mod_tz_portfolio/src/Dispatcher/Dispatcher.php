@@ -32,6 +32,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\WebAsset\WebAssetManager;
 use Joomla\Input\Input;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Extension\TZ_PortfolioComponent;
+use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioTemplate;
 
 defined('_JEXEC') or die;
 
@@ -67,6 +68,19 @@ class Dispatcher extends AbstractModuleDispatcher implements HelperFactoryAwareI
         $wa -> getRegistry() -> addExtensionRegistryFile('com_tz_portfolio');
         $wa -> registerScript($module -> module.'.resize', Uri::base().'/media/'.$module -> module);
 //        $wa -> usePreset('com_tz_portfolio.uikit');
+
+        // "Load Style": add the compiled CSS of the chosen TZ Portfolio style (or the default style)
+        if($data['params'] -> get('load_style', 0)){
+            $tplId      = (int) $data['params'] -> get('template_id', 0);
+            $template   = $tplId ? TZ_PortfolioTemplate::getTemplateById($tplId) : TZ_PortfolioTemplate::getTemplate(true);
+
+            if($template && !empty($template -> template)
+                && $cssRelativePath = TZ_PortfolioTemplate::getCssStyleName($template -> template,
+                    $data['params'], $template -> params -> get('colors', array()))){
+                $wa -> registerAndUseStyle('com_tz_portfolio.style.'.$template -> template,
+                    COM_TZ_PORTFOLIO_MEDIA_BASE.'/css/'.$cssRelativePath, array('version' => 'auto'));
+            }
+        }
 
         $data['list'] = $helper -> getList($data['params'], $this->getApplication());
 

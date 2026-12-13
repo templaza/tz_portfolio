@@ -1,9 +1,11 @@
 /* ==========================================================================
-   Portfolio view (view=portfolio): filter, item cards and "load more".
-   Scoped to #portfolio, the wrapper printed by tmpl/portfolio/default.php.
+   Portfolio view (view=portfolio) and the TZ Portfolio module (mod_tz_portfolio):
+   filter, item cards and "load more". Scoped to #portfolio (tmpl/portfolio/default.php)
+   and .tz_portfolio#TzContent<module id> (mod_tz_portfolio/tmpl/default.php).
    ========================================================================== */
 
-#portfolio {
+#portfolio,
+.tz_portfolio[id^="TzContent"] {
   color: var(--tp-text);
 
   > .page-heading {
@@ -71,7 +73,7 @@
   }
 
   /* ---------- Cards ---------- */
-  .js-tp-portfolio .uk-card {
+  .uk-card {
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -87,7 +89,7 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 20px 40px -20px rgba(15, 23, 42, .35);
     }
   }
-  .js-tp-portfolio .uk-card-media-top {
+  .uk-card-media-top {
     overflow: hidden;
     background: var(--tp-surface);
 
@@ -103,14 +105,15 @@
       transition: transform .6s cubic-bezier(.2, .7, .2, 1);
     }
   }
-  .js-tp-portfolio .uk-card:hover .uk-card-media-top img {
+  .uk-card:hover .uk-card-media-top img {
     transform: scale(1.04);
   }
-  .js-tp-portfolio .uk-card-body {
+  .uk-card-body {
     padding: 1.25rem 1.5rem 1.5rem;
   }
 
-  .tp-item-title {
+  .tp-item-title,
+  .uk-card-body > .title {
     margin: 0 0 .5rem;
     color: var(--tp-heading);
     font-size: 1.25rem;
@@ -128,7 +131,8 @@
     }
   }
 
-  .tp-portfolio__info {
+  .tp-portfolio__info,
+  .tpp-portfolio__info {
     display: flex;
     flex-wrap: wrap;
     gap: .25rem 1rem;
@@ -141,9 +145,42 @@
       font-weight: 600;
       text-decoration: none;
     }
+    /* Module meta: "Label: value" blocks */
+    > div {
+      margin: 0;
+    }
+    .text {
+      color: var(--tp-muted);
+    }
+    .TzVote {
+      display: flex;
+      flex-basis: 100%;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .25em .5em;
+
+      > span:first-child,
+      .content_rating,
+      .rating {
+        white-space: nowrap;
+      }
+      .content_rating {
+        display: inline-flex;
+        align-items: center;
+        gap: .4em;
+      }
+    }
+    .rating > .rating-item,
+    .rating-item > span {
+      color: #f59e0b;
+    }
+    .rating > .rating-item {
+      font-weight: 400; /* keep the outline star ("far") */
+    }
   }
 
-  .tp-item-introtext {
+  .tp-item-introtext,
+  .uk-card-body > .description {
     display: -webkit-box;
     overflow: hidden;
     margin-bottom: 1rem !important;

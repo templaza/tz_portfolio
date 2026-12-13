@@ -6,7 +6,8 @@
 $tp-meta-selectors: '.tpp-item-created-by, .tpp-item-category, .tpp-item-parent-category, .tpp-item-hit, .tpp-item-published, .tpp-item-created, .tpp-item-modified';
 
 .tp-item-page,
-#portfolio {
+#portfolio,
+.tz_portfolio[id^="TzContent"] {
   --tp-accent: var(--cassiopeia-color-link, #2563eb);
   --tp-accent-soft: rgba(37, 99, 235, .08);
   --tp-heading: #0f172a;
