@@ -383,7 +383,7 @@ class HtmlView extends BaseHtmlView
             $path = array(array('title' => $this->category->title, 'link' => ''));
             $category = $this->category->getParent();
 
-            while (($menu->query['option'] != 'com_tz_portfolio' || $menu->query['view'] == 'article' || $id != $category->id) && $category->id > 1)
+            while (($menu->query['option'] != 'com_tz_portfolio' || $menu->query['view'] == 'article' || $id != $category->id) && $category->level > 0)
             {
                 $path[] = array('title' => $category->title, 'link' => RouteHelper::getCategoryRoute($category->id));
                 $category = $category->getParent();
