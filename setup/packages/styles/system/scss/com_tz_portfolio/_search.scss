@@ -347,9 +347,19 @@
     @media (min-width: 640px) {
       grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
 
-      .tp-search-item__media img {
+      // The media add-on wraps the <img> in its own elements, so pin the
+      // image to the media column to make it cover the full card height.
+      .tp-search-item__media {
+        position: relative;
         min-height: 12rem;
-        aspect-ratio: auto;
+
+        img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          aspect-ratio: auto;
+        }
       }
     }
   }
