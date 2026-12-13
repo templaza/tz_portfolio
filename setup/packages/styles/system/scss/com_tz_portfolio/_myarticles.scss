@@ -5,33 +5,30 @@
 .tp-myarticles-page {
   color: var(--tp-text);
 
-  .page-heading {
-    margin: 0 0 1.5rem;
-    color: var(--tp-heading);
-    font-weight: 800;
-    letter-spacing: -.02em;
-  }
-
-  /* ---------- Toolbar: search tools + "Submit new article" on one row ---------- */
+  /* ---------- Header row: title (if shown) + "Submit new article" ---------- */
   $tp-control-h: 2.75rem;
 
-  .tp-myarticles__toolbar {
+  .tp-myarticles__header {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: .75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     margin-bottom: 1.25rem;
-  }
-  .tp-myarticles__search {
-    flex: 1 1 32rem;
-    min-width: 0;
+
+    .page-heading {
+      margin: 0;
+      color: var(--tp-heading);
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
   }
   .tp-myarticles__new {
-    flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     gap: .5rem;
     height: $tp-control-h;
+    margin-left: auto;
     padding: 0 1.1rem;
     border-radius: var(--tp-radius-sm);
     background: var(--tp-accent);
@@ -50,20 +47,33 @@
     }
   }
 
+  /* ---------- Toolbar row: full width, left aligned ---------- */
+  .tp-myarticles__toolbar {
+    margin-bottom: 1.25rem;
+  }
   .js-stools {
     margin: 0;
   }
-  .js-stools-container-bar,
-  .js-stools-container-bar .btn-toolbar {
-    width: 100%;
+  .js-stools .js-stools-container-bar {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .js-stools .js-stools-container-bar .btn-toolbar {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start !important;
+    gap: .5rem;
+    width: 100% !important;
     margin: 0 !important;
     padding: 0;
   }
-  .js-stools-container-bar .btn-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .5rem;
+  @media (min-width: 960px) {
+    .js-stools .js-stools-container-bar .btn-toolbar {
+      flex-wrap: nowrap;
+    }
   }
   .js-stools .btn-group,
   .js-stools .ordering-select,
@@ -74,9 +84,10 @@
 
   /* Search field with its button attached */
   .js-stools .filter-search-bar {
-    flex: 1 1 14rem;
+    flex: 1 1 16rem !important;
     min-width: 12rem;
-    max-width: 24rem;
+    max-width: none !important;
+    width: auto !important;
   }
   .js-stools .filter-search-bar .input-group {
     flex-wrap: nowrap;
@@ -138,21 +149,26 @@
     gap: .25rem;
   }
   .js-stools .js-stools-btn-clear {
-    border-color: transparent;
-    background: transparent;
+    border-color: transparent !important;
+    background: transparent !important;
     color: var(--tp-muted);
 
     &:hover,
     &:focus {
-      border-color: transparent;
-      background: var(--tp-surface);
+      border-color: transparent !important;
+      background: var(--tp-surface) !important;
       color: var(--tp-heading);
     }
   }
+  .js-stools .filter-search-actions,
   .js-stools .ordering-select {
-    display: flex;
+    flex: 0 0 auto !important;
+    width: auto !important;
+  }
+  .js-stools .ordering-select {
+    display: flex !important;
+    flex-wrap: nowrap;
     gap: .5rem;
-    margin-left: auto !important;
   }
   .js-stools .form-select,
   .js-stools select {
@@ -187,8 +203,25 @@
       max-width: none;
       flex-basis: 100%;
     }
+    .js-stools .filter-search-bar {
+      min-width: 0;
+    }
     .js-stools .ordering-select {
-      margin-left: 0 !important;
+      flex: 1 1 100% !important;
+      flex-direction: row !important;
+      width: 100% !important;
+    }
+    .js-stools .ordering-select .js-stools-field-list {
+      flex: 1 1 0;
+      min-width: 0;
+      width: auto !important;
+    }
+    .js-stools .ordering-select select {
+      width: 100% !important;
+    }
+    .tp-myarticles__new {
+      flex: 1 1 100%;
+      justify-content: center;
     }
   }
 
@@ -290,6 +323,23 @@
       padding: .1rem .4rem;
       font-size: .75rem;
     }
+  }
+  /* Checked-out (lock) button before the title */
+  .tp-myarticles__title .btn,
+  .tp-myarticles__title button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: #fef3c7 !important;
+    color: #b45309 !important;
+    font-size: .6875rem !important;
+    line-height: 1;
+    box-shadow: none !important;
   }
   .tp-myarticles__featured {
     color: #f59e0b;

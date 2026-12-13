@@ -88,10 +88,20 @@ $statuses   = [
 ?>
 
 <div class="tp-myarticles-page<?php echo $this->pageclass_sfx;?>">
-    <?php if ($params->get('show_page_heading', 1)) : ?>
-        <h1 class="page-heading">
-            <?php echo $this->escape($params->get('page_heading')); ?>
-        </h1>
+    <?php if ($params->get('show_page_heading', 1) || $canCreate) : ?>
+        <div class="tp-myarticles__header">
+            <?php if ($params->get('show_page_heading', 1)) : ?>
+                <h1 class="page-heading">
+                    <?php echo $this->escape($params->get('page_heading')); ?>
+                </h1>
+            <?php endif; ?>
+            <?php if ($canCreate) : ?>
+                <a class="tp-myarticles__new" href="<?php echo $createUrl; ?>">
+                    <span class="fas fa-plus" aria-hidden="true"></span>
+                    <?php echo Text::_('COM_TZ_PORTFOLIO_CREATE_ARTICLE'); ?>
+                </a>
+            <?php endif; ?>
+        </div>
     <?php endif; ?>
 
     <form action="<?php echo Route::_($url);
@@ -108,18 +118,10 @@ $statuses   = [
 
             <div class="tpContainer">
                 <div class="tp-myarticles__toolbar">
-                    <div class="tp-myarticles__search">
-                        <?php
-                        // Search tools bar
-                        echo LayoutHelper::render('joomla.searchtools.default', array('view' => $this));
-                        ?>
-                    </div>
-                    <?php if ($canCreate) : ?>
-                        <a class="tp-myarticles__new" href="<?php echo $createUrl; ?>">
-                            <span class="fas fa-plus" aria-hidden="true"></span>
-                            <?php echo Text::_('COM_TZ_PORTFOLIO_CREATE_ARTICLE'); ?>
-                        </a>
-                    <?php endif; ?>
+                    <?php
+                    // Search tools bar
+                    echo LayoutHelper::render('joomla.searchtools.default', array('view' => $this));
+                    ?>
                 </div>
 
                 <?php if (empty($this->items)){ ?>
