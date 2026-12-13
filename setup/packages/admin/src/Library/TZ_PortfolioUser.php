@@ -100,7 +100,7 @@ class TZ_PortfolioUser extends User{
 
         $subQuery = $db->getQuery(true)
             ->select('id,asset_id')
-            ->from('#__tz_portfolio_plus_categories')
+            ->from('#__tz_portfolio_categories')
             ->where('extension = ' . $db->quote($component))
             ->where('published = 1');
 
@@ -132,7 +132,7 @@ class TZ_PortfolioUser extends User{
 
         $subQuery = $db->getQuery(true)
             ->select('id,asset_id')
-            ->from('#__tz_portfolio_plus_fieldgroups')
+            ->from('#__tz_portfolio_fieldgroups')
             ->where('published = 1');
 
         if($ids){

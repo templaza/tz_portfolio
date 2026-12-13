@@ -77,6 +77,15 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
             return $this->output();
         }
 
+        // Move the data of TZ Portfolio+ / TZ Portfolio 4 to the new table names first,
+        // so the queries below do not create empty tables with these names
+        try {
+            $this -> migrateLegacyTables();
+        } catch (\Exception $e) {
+            $this->setInfo(Text::sprintf('COM_TZ_PORTFOLIO_SETUP_ERROR_RENAME_TABLES', $e -> getMessage()), false);
+            return $this->output();
+        }
+
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $isMySQL = $this->isMySQL();
         $total = 0;
@@ -123,23 +132,112 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
     }
 
     /**
-     * Set extension of categories to com_tz_portfolio.
-     * Old sample sql created the default "Uncategorised" category with extension com_tz_portfolio_plus,
-     * so it was not listed in TZ Portfolio.
-     * Skip when TZ Portfolio Plus is still installed because it shares this table.
+     * TZ Portfolio 5 keeps its data in #__tz_portfolio_* tables. TZ Portfolio+ and TZ Portfolio 4
+     * used #__tz_portfolio_plus_*: rename those tables to the new names.
+     *
+     * - Nothing to do when no old table exists (new install, or already renamed).
+     * - When a new table with the same columns already holds data, the site was migrated before
+     *   (TZ Portfolio+ may have created its tables again): keep everything as it is.
+     * - A table that already has a new name but is empty (left by a stopped install) or comes from
+     *   another extension (e.g. TZ Portfolio 3) is kept under the name "<name>_old".
+     * - All the tables are renamed by one RENAME TABLE statement, which MySQL runs all or nothing.
+     *
+     * Nothing is ever dropped.
+     *
+     * @since   5.0.0
      */
-    public function fixCategoriesExtension()
+    public function migrateLegacyTables()
     {
-        if(file_exists(JPATH_ADMINISTRATOR.'/components/com_tz_portfolio_plus/tz_portfolio_plus.xml')){
+        $db     = Factory::getContainer()->get(DatabaseInterface::class);
+        $names  = array('addon_data', 'addon_meta', 'categories', 'content', 'content_category_map',
+            'content_featured_map', 'content_rating', 'content_rejected', 'extensions', 'field_content_map',
+            'field_fieldgroup_map', 'fieldgroups', 'fields', 'tag_content_map', 'tags', 'templates');
+
+        $prefix = strtolower($db -> getPrefix());
+        $tables = array_map('strtolower', $db -> getTableList());
+        $exists = function ($table) use ($prefix, $tables) {
+            return in_array($prefix . substr($table, 3), $tables, true);
+        };
+
+        $pairs  = array();
+        foreach ($names as $name) {
+            if ($exists('#__tz_portfolio_plus_' . $name)) {
+                $pairs['#__tz_portfolio_plus_' . $name] = '#__tz_portfolio_' . $name;
+            }
+        }
+
+        if (!count($pairs)) {
             return;
         }
 
+        $clashes    = array();
+        foreach ($pairs as $old => $new) {
+            if (!$exists($new)) {
+                continue;
+            }
+
+            $oldColumns = array_keys($db -> getTableColumns($old));
+            $newColumns = array_keys($db -> getTableColumns($new));
+
+            if (!array_diff($oldColumns, $newColumns) && $this -> countRows($new)) {
+                return;
+            }
+
+            $clashes[]  = $new;
+        }
+
+        foreach ($clashes as $new) {
+            $backup = $new . '_old';
+
+            if ($exists($backup)) {
+                $backup .= '_' . date('YmdHis');
+            }
+
+            $db -> setQuery('RENAME TABLE ' . $db -> quoteName($new) . ' TO ' . $db -> quoteName($backup));
+            $db -> execute();
+        }
+
+        $renames    = array();
+        foreach ($pairs as $old => $new) {
+            $renames[]  = $db -> quoteName($old) . ' TO ' . $db -> quoteName($new);
+        }
+
+        $db -> setQuery('RENAME TABLE ' . implode(', ', $renames));
+        $db -> execute();
+    }
+
+    /**
+     * @param   string  $table  Table name (with #__).
+     *
+     * @return  integer  Number of rows of the table.
+     *
+     * @since   5.0.0
+     */
+    protected function countRows($table)
+    {
+        $db     = Factory::getContainer()->get(DatabaseInterface::class);
+        $query  = $db -> getQuery(true)
+            -> select('COUNT(*)')
+            -> from($db -> quoteName($table));
+
+        $db -> setQuery($query);
+
+        return (int) $db -> loadResult();
+    }
+
+    /**
+     * Set extension of categories to com_tz_portfolio.
+     * Old sample sql created the default "Uncategorised" category with extension com_tz_portfolio_plus,
+     * so it was not listed in TZ Portfolio. TZ Portfolio+ does not share this table any more.
+     */
+    public function fixCategoriesExtension()
+    {
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
         $newExt = 'com_tz_portfolio';
         $oldExt = 'com_tz_portfolio_plus';
 
         $query  = $db -> getQuery(true);
-        $query -> update($db -> quoteName('#__tz_portfolio_plus_categories'));
+        $query -> update($db -> quoteName('#__tz_portfolio_categories'));
         $query -> set($db -> quoteName('extension').' = :newExt');
         $query -> where($db -> quoteName('extension').' = :oldExt');
         $query -> bind(':newExt', $newExt);
@@ -157,7 +255,7 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
         $db =  Factory::getContainer()->get(DatabaseInterface::class);
 
         /* Fix author id of articles */
-        $query = "update `#__tz_portfolio_plus_content` set `created_by` = " . $my->id;
+        $query = "update `#__tz_portfolio_content` set `created_by` = " . $my->id;
         $query .= " where `created_by` = 0";
 
         $db->setQuery($query);
@@ -167,7 +265,7 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
         $this -> fixAssetCategory();
 
         /* Fix author id of categories */
-        $query = "update `#__tz_portfolio_plus_categories` set `created_user_id` = " . $my->id;
+        $query = "update `#__tz_portfolio_categories` set `created_user_id` = " . $my->id;
         $query .= " where `created_user_id` = 0";
 
         $db->setQuery($query);
@@ -201,7 +299,7 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
         /* Get all categories with created_user_id is 0 */
         $query -> clear();
         $query -> select('id, title');
-        $query -> from('#__tz_portfolio_plus_categories');
+        $query -> from('#__tz_portfolio_categories');
         $query -> where('created_user_id = 0 AND id <> 1');
         $db -> setQuery($query);
         if($categories = $db -> loadObjectList()){
@@ -227,7 +325,7 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
 
                 if(isset($new_asset_id) && !empty($new_asset_id)) {
                     $query->clear();
-                    $query->update('#__tz_portfolio_plus_categories');
+                    $query->update('#__tz_portfolio_categories');
                     $query->set('asset_id = ' . $new_asset_id);
                     $query->where('id = '.$item -> id);
                     $db->setQuery($query);
@@ -243,7 +341,7 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
         $db = Factory::getContainer()->get(DatabaseInterface::class);
 
         // Insert default template
-        $template_sql   = 'SELECT COUNT(*) FROM #__tz_portfolio_plus_templates';
+        $template_sql   = 'SELECT COUNT(*) FROM #__tz_portfolio_templates';
         $db -> setQuery($template_sql);
 
         if(!$db -> loadResult()){
@@ -256,7 +354,7 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
                 $params     = '{"layout":"default","use_single_layout_builder":"1","date_format":"l, d F Y H:i","load_style":"0"}';
 
                 $query  = $db -> getQuery(true)
-                    -> insert($db -> quoteName('#__tz_portfolio_plus_templates'))
+                    -> insert($db -> quoteName('#__tz_portfolio_templates'))
                     -> columns($db -> quoteName(array('id', 'template', 'title', 'home', 'protected', 'layout', 'params')))
                     -> values('1, :template, :title, 1, 1, :layout, :params')
                     -> bind(':template', $template)
@@ -273,8 +371,8 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
     {
         $db = Factory::getDbo();
 
-        // Add fields for table tz_portfolio_plus_content;
-        $fields = $db -> getTableColumns('#__tz_portfolio_plus_content');
+        // Add fields for table tz_portfolio_content;
+        $fields = $db -> getTableColumns('#__tz_portfolio_content');
         $arr    = array();
         if(!array_key_exists('priority',$fields)){
             $arr[]  = 'ADD `priority` INT NOT NULL DEFAULT \'0\'';
@@ -286,14 +384,14 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
         if($arr && count($arr)>0){
             $arr    = implode(',',$arr);
             if($arr){
-                $query  = 'ALTER TABLE `#__tz_portfolio_plus_content` '.$arr;
+                $query  = 'ALTER TABLE `#__tz_portfolio_content` '.$arr;
                 $db -> setQuery($query);
                 $db -> execute();
             }
         }
 
-        // Add fields for table tz_portfolio_plus_extensions;
-        $fields = $db -> getTableColumns('#__tz_portfolio_plus_extensions');
+        // Add fields for table tz_portfolio_extensions;
+        $fields = $db -> getTableColumns('#__tz_portfolio_extensions');
         $arr    = array();
         if(!array_key_exists('asset_id',$fields)){
             $arr[]  = 'ADD `asset_id` int(10) unsigned NOT NULL DEFAULT \'0\'';
@@ -302,14 +400,14 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
         if($arr && count($arr)>0){
             $arr    = implode(',',$arr);
             if($arr){
-                $query  = 'ALTER TABLE `#__tz_portfolio_plus_extensions` '.$arr;
+                $query  = 'ALTER TABLE `#__tz_portfolio_extensions` '.$arr;
                 $db -> setQuery($query);
                 $db -> execute();
             }
         }
 
-        // Add fields for table tz_portfolio_plus_templates;
-        $fields = $db -> getTableColumns('#__tz_portfolio_plus_templates');
+        // Add fields for table tz_portfolio_templates;
+        $fields = $db -> getTableColumns('#__tz_portfolio_templates');
         $arr    = array();
         if(!array_key_exists('preset',$fields)){
             $arr[]  = 'ADD `preset` VARCHAR( 255 ) NOT NULL';
@@ -318,14 +416,14 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
         if($arr && count($arr)>0){
             $arr    = implode(',',$arr);
             if($arr){
-                $query  = 'ALTER TABLE `#__tz_portfolio_plus_templates` '.$arr;
+                $query  = 'ALTER TABLE `#__tz_portfolio_templates` '.$arr;
                 $db -> setQuery($query);
                 $db -> execute();
             }
         }
 
-        // Add fields for table tz_portfolio_plus_fields;
-        $fields = $db -> getTableColumns('#__tz_portfolio_plus_fields');
+        // Add fields for table tz_portfolio_fields;
+        $fields = $db -> getTableColumns('#__tz_portfolio_fields');
         $arr    = array();
         if(!array_key_exists('advanced_search',$fields)){
             $arr[]  = 'ADD `advanced_search` tinyint(4) NOT NULL DEFAULT \'0\'';
@@ -364,14 +462,14 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
         if($arr && count($arr)>0){
             $arr    = implode(',',$arr);
             if($arr){
-                $query  = 'ALTER TABLE `#__tz_portfolio_plus_fields` '.$arr;
+                $query  = 'ALTER TABLE `#__tz_portfolio_fields` '.$arr;
                 $db -> setQuery($query);
                 $db -> execute();
             }
         }
 
-        // Add fields for table tz_portfolio_plus_field_content_map
-        $fields = $db -> getTableColumns('#__tz_portfolio_plus_field_fieldgroup_map');
+        // Add fields for table tz_portfolio_field_content_map
+        $fields = $db -> getTableColumns('#__tz_portfolio_field_fieldgroup_map');
         $arr    = array();
         if(!array_key_exists('ordering',$fields)){
             $arr[]  = 'ADD `ordering` int(11) NOT NULL';
@@ -380,14 +478,14 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
         if($arr && count($arr)>0){
             $arr    = implode(',',$arr);
             if($arr){
-                $query  = 'ALTER TABLE `#__tz_portfolio_plus_field_fieldgroup_map` '.$arr;
+                $query  = 'ALTER TABLE `#__tz_portfolio_field_fieldgroup_map` '.$arr;
                 $db -> setQuery($query);
                 $db -> execute();
             }
         }
 
-        // Add fields for table tz_portfolio_plus_fieldgroups
-        $fields = $db -> getTableColumns('#__tz_portfolio_plus_fieldgroups');
+        // Add fields for table tz_portfolio_fieldgroups
+        $fields = $db -> getTableColumns('#__tz_portfolio_fieldgroups');
         $arr    = array();
         if(!array_key_exists('field_ordering_type',$fields)){
             $arr[]  = 'ADD `field_ordering_type` tinyint(4) NOT NULL DEFAULT \'0\'';
@@ -423,14 +521,14 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
         if($arr && count($arr)>0){
             $arr    = implode(',',$arr);
             if($arr){
-                $query  = 'ALTER TABLE `#__tz_portfolio_plus_fieldgroups` '.$arr;
+                $query  = 'ALTER TABLE `#__tz_portfolio_fieldgroups` '.$arr;
                 $db -> setQuery($query);
                 $db -> execute();
             }
         }
 
-        // Add fields for table tz_portfolio_plus_addon_data
-        $fields = $db -> getTableColumns('#__tz_portfolio_plus_addon_data');
+        // Add fields for table tz_portfolio_addon_data
+        $fields = $db -> getTableColumns('#__tz_portfolio_addon_data');
         $arr    = array();
         if(!array_key_exists('asset_id',$fields)){
             $arr[]  = 'ADD `asset_id` INT UNSIGNED NOT NULL DEFAULT \'0\'';
@@ -466,15 +564,15 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
         if($arr && count($arr)>0){
             $arr    = implode(',',$arr);
             if($arr){
-                $query  = 'ALTER TABLE `#__tz_portfolio_plus_addon_data` '.$arr;
+                $query  = 'ALTER TABLE `#__tz_portfolio_addon_data` '.$arr;
                 $db -> setQuery($query);
                 $db -> execute();
             }
         }
 
-        // Add fields for table tz_portfolio_plus_addon_data
+        // Add fields for table tz_portfolio_addon_data
         $arr        = array();
-        $tblName    = '#__tz_portfolio_plus_addon_meta';
+        $tblName    = '#__tz_portfolio_addon_meta';
         $fields     = $db -> getTableColumns($tblName, false);
 
         if(!array_key_exists('addon_id',$fields)){

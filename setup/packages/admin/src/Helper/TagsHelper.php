@@ -59,9 +59,9 @@ class TagsHelper{
         $query  = $db -> getQuery(true);
         
         $query -> select('t.*');
-        $query -> from('#__tz_portfolio_plus_tags AS t');
-        $query -> join('LEFT', '#__tz_portfolio_plus_tag_content_map AS m ON m.tagsid = t.id');
-        $query -> join('INNER', '#__tz_portfolio_plus_content AS c ON c.id = m.contentid');
+        $query -> from('#__tz_portfolio_tags AS t');
+        $query -> join('LEFT', '#__tz_portfolio_tag_content_map AS m ON m.tagsid = t.id');
+        $query -> join('INNER', '#__tz_portfolio_content AS c ON c.id = m.contentid');
 
         if(is_array($articleId)) {
             $query->where('m.contentid IN('. implode(',', $articleId) .')');
@@ -97,7 +97,7 @@ class TagsHelper{
         $query  = $db -> getQuery(true);
 
         $query -> select('*');
-        $query -> from('#__tz_portfolio_plus_tags');
+        $query -> from('#__tz_portfolio_tags');
 
         if(is_array($title) && count($title)) {
             foreach($title as $a){
@@ -134,7 +134,7 @@ class TagsHelper{
 
         $query  = $db -> getQuery(true);
         $query -> select('*');
-        $query -> from('#__tz_portfolio_plus_tags');
+        $query -> from('#__tz_portfolio_tags');
         if(is_array($alias) && count($alias)) {
             $where  = array();
             foreach($alias as $a){
@@ -163,7 +163,7 @@ class TagsHelper{
             $query  = $db -> getQuery(true);
 
             if(!$tagTitles || ($tagTitles && !count($tagTitles))) {
-                $query->delete('#__tz_portfolio_plus_tag_content_map');
+                $query->delete('#__tz_portfolio_tag_content_map');
                 if (is_array($articleId)) {
                     $query->where('contentid IN(' . implode(',', $articleId) . ')');
                 } else {
@@ -211,7 +211,7 @@ class TagsHelper{
                     }
 
                     $query -> clear();
-                    $query->delete('#__tz_portfolio_plus_tag_content_map');
+                    $query->delete('#__tz_portfolio_tag_content_map');
                     if (is_array($articleId)) {
                         $query->where('contentid IN(' . implode(',', $articleId) . ')');
                     } else {
@@ -266,7 +266,7 @@ class TagsHelper{
                 }
             }
 
-            $query -> from('#__tz_portfolio_plus_tags');
+            $query -> from('#__tz_portfolio_tags');
             $db -> setQuery($query);
             if($tags = $db -> loadAssoc()){
                 return self::$cache[$storeId] = $tags;
@@ -291,7 +291,7 @@ class TagsHelper{
             ->select('id AS value')
             ->select('title AS text')
             ->select('alias AS path')
-            ->from('#__tz_portfolio_plus_tags');
+            ->from('#__tz_portfolio_tags');
 
         // Search in title or path
         if (!empty($filters['like']))
@@ -332,7 +332,7 @@ class TagsHelper{
                 $db = Factory::getContainer()->get(DatabaseInterface::class);
                 $query = $db->getQuery(true);
 
-                $query->insert('#__tz_portfolio_plus_tags');
+                $query->insert('#__tz_portfolio_tags');
                 $query->columns('title, alias, published, params, description');
 
                 foreach ($titles as $title) {

@@ -88,12 +88,12 @@ class PortfolioHelper
         $query->select('CASE WHEN CHAR_LENGTH(cc.alias) AND m.main=1 THEN CONCAT_WS(":", cc.id, cc.alias) ELSE cc.id END as catslug');
         $query->select('CASE WHEN CHAR_LENGTH(c.fulltext) THEN c.fulltext ELSE null END as readmore');
 
-        $query->from('#__tz_portfolio_plus_content AS c');
+        $query->from('#__tz_portfolio_content AS c');
 
-        $query->join('INNER', $db->quoteName('#__tz_portfolio_plus_content_category_map') . ' AS m ON m.contentid=c.id');
-        $query->join('LEFT', $db->quoteName('#__tz_portfolio_plus_categories') . ' AS cc ON cc.id=m.catid AND m.main = 1');
-        $query->join('LEFT', $db->quoteName('#__tz_portfolio_plus_tag_content_map') . ' AS x ON x.contentid=c.id');
-        $query->join('LEFT', $db->quoteName('#__tz_portfolio_plus_tags') . ' AS t ON t.id=x.tagsid');
+        $query->join('INNER', $db->quoteName('#__tz_portfolio_content_category_map') . ' AS m ON m.contentid=c.id');
+        $query->join('LEFT', $db->quoteName('#__tz_portfolio_categories') . ' AS cc ON cc.id=m.catid AND m.main = 1');
+        $query->join('LEFT', $db->quoteName('#__tz_portfolio_tag_content_map') . ' AS x ON x.contentid=c.id');
+        $query->join('LEFT', $db->quoteName('#__tz_portfolio_tags') . ' AS t ON t.id=x.tagsid');
         $query->join('LEFT', $db->quoteName('#__users') . ' AS u ON u.id=c.created_by');
 
         $query->where('c.state= 1');

@@ -32,7 +32,7 @@ class ContentCategoryMapTable extends Table
 {
     public function __construct($db)
     {
-        parent::__construct('#__tz_portfolio_plus_content_category_map', 'id', $db);
+        parent::__construct('#__tz_portfolio_content_category_map', 'id', $db);
     }
 
     public function resetAll()

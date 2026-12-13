@@ -188,7 +188,7 @@ class ExtraFieldsFrontHelper{
             $query = $db->getQuery(true);
 
             $query -> select('*');
-            $query -> from('#__tz_portfolio_plus_fieldgroups');
+            $query -> from('#__tz_portfolio_fieldgroups');
             if(is_array($fieldGroupId)){
                 $query -> where('id IN('.implode(',', $fieldGroupId).')');
             }else {
@@ -220,9 +220,9 @@ class ExtraFieldsFrontHelper{
                 $subquery = $db->getQuery(true);
 
                 $subquery->select('CASE WHEN c.groupid = 0 OR c.groupid IS NULL THEN cc.groupid ELSE c.groupid END AS groupid');
-                $subquery->from('#__tz_portfolio_plus_content AS c');
-                $subquery->join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = c.id');
-                $subquery->join('LEFT', '#__tz_portfolio_plus_categories AS cc ON cc.id = m.catid');
+                $subquery->from('#__tz_portfolio_content AS c');
+                $subquery->join('INNER', '#__tz_portfolio_content_category_map AS m ON m.contentid = c.id');
+                $subquery->join('LEFT', '#__tz_portfolio_categories AS cc ON cc.id = m.catid');
 
                 if (is_array($articleId)) {
                     $subquery->where('c.id IN(' . implode(',', $articleId) . ')');
@@ -232,7 +232,7 @@ class ExtraFieldsFrontHelper{
                 $subquery->group('groupid');
 
                 $query->select('*');
-                $query->from('#__tz_portfolio_plus_fieldgroups');
+                $query->from('#__tz_portfolio_fieldgroups');
                 $query->where('id IN(' . $subquery . ')');
 
                 // Implement View Level Access
@@ -261,8 +261,8 @@ class ExtraFieldsFrontHelper{
                 $query  = $db->getQuery(true);
 
                 $query -> select('g.*, c.id AS catid, c.title AS category_title');
-                $query -> from('#__tz_portfolio_plus_fieldgroups AS g');
-                $query -> join('LEFT', '#__tz_portfolio_plus_categories AS c ON c.groupid = g.id');
+                $query -> from('#__tz_portfolio_fieldgroups AS g');
+                $query -> join('LEFT', '#__tz_portfolio_categories AS c ON c.groupid = g.id');
                 if (is_array($catId)) {
                     $query -> where('c.id IN(' . implode(',', $catId) . ')');
                 } else {
@@ -337,11 +337,11 @@ class ExtraFieldsFrontHelper{
                 $db    = Factory::getContainer()->get(DatabaseInterface::class);
                 $query = $db->getQuery(true);
                 $query->select('field.*, fg.id AS groupid')
-                    ->from('#__tz_portfolio_plus_fields AS field');
-                $query -> join('INNER', '#__tz_portfolio_plus_field_fieldgroup_map AS fm ON fm.fieldsid = field.id');
-                $query -> join('INNER', '#__tz_portfolio_plus_fieldgroups AS fg ON fg.id = fm.groupid');
+                    ->from('#__tz_portfolio_fields AS field');
+                $query -> join('INNER', '#__tz_portfolio_field_fieldgroup_map AS fm ON fm.fieldsid = field.id');
+                $query -> join('INNER', '#__tz_portfolio_fieldgroups AS fg ON fg.id = fm.groupid');
 
-                $query -> join('INNER', '#__tz_portfolio_plus_extensions AS e ON e.element = field.type')
+                $query -> join('INNER', '#__tz_portfolio_extensions AS e ON e.element = field.type')
                     -> where('(e.type = '.$db -> quote('tz_portfolio-addon').' OR e.type = '
                         .$db -> quote('tz_portfolio_plus-plugin').')')
                     -> where('e.folder = '.$db -> quote('extrafields'))
@@ -372,7 +372,7 @@ class ExtraFieldsFrontHelper{
                 $subquery   = $db -> getQuery(true);
 
                 $subquery -> select('subg.id');
-                $subquery -> from('#__tz_portfolio_plus_fieldgroups AS subg');
+                $subquery -> from('#__tz_portfolio_fieldgroups AS subg');
                 $subquery -> where('subg.access IN('.$viewlevels.')');
 
                 $query -> where('field.access IN('.$viewlevels.')');
@@ -407,11 +407,11 @@ class ExtraFieldsFrontHelper{
                     $query  = $db->getQuery(true);
 
                     $query -> select('f.*');
-                    $query -> from('#__tz_portfolio_plus_fields AS f');
-                    $query -> join('INNER', '#__tz_portfolio_plus_field_fieldgroup_map AS m ON m.fieldsid = f.id');
-                    $query -> join('INNER', '#__tz_portfolio_plus_fieldgroups AS g ON g.id = m.groupid');
+                    $query -> from('#__tz_portfolio_fields AS f');
+                    $query -> join('INNER', '#__tz_portfolio_field_fieldgroup_map AS m ON m.fieldsid = f.id');
+                    $query -> join('INNER', '#__tz_portfolio_fieldgroups AS g ON g.id = m.groupid');
 
-                    $query -> join('INNER', '#__tz_portfolio_plus_extensions AS e ON e.element = f.type')
+                    $query -> join('INNER', '#__tz_portfolio_extensions AS e ON e.element = f.type')
                         -> where('(e.type = ' . $db->quote('tz_portfolio-addon').' OR e.type = '.
                             $db -> quote('tz_portfolio_plus-plugin').')')
                         -> where('e.folder = ' . $db->quote('extrafields'))
@@ -444,7 +444,7 @@ class ExtraFieldsFrontHelper{
                     $subquery   = $db -> getQuery(true);
 
                     $subquery -> select('subg.id');
-                    $subquery -> from('#__tz_portfolio_plus_fieldgroups AS subg');
+                    $subquery -> from('#__tz_portfolio_fieldgroups AS subg');
                     $subquery -> where('subg.access IN('.$viewlevels.')');
 
                     $query -> where('f.access IN('.$viewlevels.')');
@@ -494,13 +494,13 @@ class ExtraFieldsFrontHelper{
             $query      = $db -> getQuery(true);
 
             $query -> select('f.*, fm.groupid');
-            $query -> from('#__tz_portfolio_plus_fields AS f');
-            $query -> join('INNER', '#__tz_portfolio_plus_field_content_map AS m ON m.fieldsid = f.id');
-            $query -> join('INNER', '#__tz_portfolio_plus_content AS c ON c.id = m.contentid');
-            $query -> join('INNER', '#__tz_portfolio_plus_field_fieldgroup_map AS fm ON fm.fieldsid = f.id');
-            $query -> join('INNER', '#__tz_portfolio_plus_fieldgroups AS fg ON fg.id = fm.groupid');
+            $query -> from('#__tz_portfolio_fields AS f');
+            $query -> join('INNER', '#__tz_portfolio_field_content_map AS m ON m.fieldsid = f.id');
+            $query -> join('INNER', '#__tz_portfolio_content AS c ON c.id = m.contentid');
+            $query -> join('INNER', '#__tz_portfolio_field_fieldgroup_map AS fm ON fm.fieldsid = f.id');
+            $query -> join('INNER', '#__tz_portfolio_fieldgroups AS fg ON fg.id = fm.groupid');
 
-            $query -> join('INNER', '#__tz_portfolio_plus_extensions AS e ON e.element = f.type')
+            $query -> join('INNER', '#__tz_portfolio_extensions AS e ON e.element = f.type')
                 -> where('(e.type = '.$db -> quote('tz_portfolio-addon').' OR e.type = '
                     .$db -> quote('tz_portfolio_plus-plugin').')')
                 -> where('e.folder = '.$db -> quote('extrafields'))
@@ -553,7 +553,7 @@ class ExtraFieldsFrontHelper{
             $subquery   = $db -> getQuery(true);
 
             $subquery -> select('subg.id');
-            $subquery -> from('#__tz_portfolio_plus_fieldgroups AS subg');
+            $subquery -> from('#__tz_portfolio_fieldgroups AS subg');
             $subquery -> where('subg.access IN('.$viewlevels.')');
 
             $query -> where('f.access IN('.$viewlevels.')');
@@ -618,11 +618,11 @@ class ExtraFieldsFrontHelper{
                 $db    = Factory::getContainer()->get(DatabaseInterface::class);;
                 $query = $db->getQuery(true);
                 $query->select('field.*, fg.id AS groupid')
-                    ->from('#__tz_portfolio_plus_fields AS field');
-                $query -> join('INNER', '#__tz_portfolio_plus_field_fieldgroup_map AS fm ON fm.fieldsid = field.id');
-                $query -> join('INNER', '#__tz_portfolio_plus_fieldgroups AS fg ON fg.id = fm.groupid');
+                    ->from('#__tz_portfolio_fields AS field');
+                $query -> join('INNER', '#__tz_portfolio_field_fieldgroup_map AS fm ON fm.fieldsid = field.id');
+                $query -> join('INNER', '#__tz_portfolio_fieldgroups AS fg ON fg.id = fm.groupid');
 
-                $query -> join('INNER', '#__tz_portfolio_plus_extensions AS e ON e.element = field.type')
+                $query -> join('INNER', '#__tz_portfolio_extensions AS e ON e.element = field.type')
                     -> where('(e.type = '.$db -> quote('tz_portfolio-addon').' OR e.type = '
                         .$db -> quote('tz_portfolio_plus-plugin').')')
                     -> where('e.folder = '.$db -> quote('extrafields'))
@@ -660,7 +660,7 @@ class ExtraFieldsFrontHelper{
                 $subquery   = $db -> getQuery(true);
 
                 $subquery -> select('subg.id');
-                $subquery -> from('#__tz_portfolio_plus_fieldgroups AS subg');
+                $subquery -> from('#__tz_portfolio_fieldgroups AS subg');
                 $subquery -> where('subg.access IN('.$viewlevels.')');
 
                 $query -> where('field.access IN('.$viewlevels.')');
@@ -727,10 +727,10 @@ class ExtraFieldsFrontHelper{
 
             $query    = $db->getQuery(true);
             $query->select('e.folder, f.*, fg.name AS field_group_name, fg.id AS groupid');
-            $query->from('#__tz_portfolio_plus_fields AS f');
+            $query->from('#__tz_portfolio_fields AS f');
             $query -> where('f.published = 1');
 
-            $query->join('', '#__tz_portfolio_plus_extensions AS e ON e.element = f.type')
+            $query->join('', '#__tz_portfolio_extensions AS e ON e.element = f.type')
                 -> where('(e.type = '.$db -> quote('tz_portfolio-addon').' OR e.type = '
                     .$db -> quote('tz_portfolio_plus-plugin').')')
                 -> where('e.folder = '.$db -> quote('extrafields'))
@@ -750,8 +750,8 @@ class ExtraFieldsFrontHelper{
                 $query -> where('CONCAT(e.folder, "/", e.element) IN('.implode(',', $filter_addons).')');
             }
 
-            $query -> join('INNER', '#__tz_portfolio_plus_field_fieldgroup_map AS fm ON fm.fieldsid = f.id');
-            $query->join('', '#__tz_portfolio_plus_fieldgroups AS fg ON fg.id = fm.groupid');
+            $query -> join('INNER', '#__tz_portfolio_field_fieldgroup_map AS fm ON fm.fieldsid = f.id');
+            $query->join('', '#__tz_portfolio_fieldgroups AS fg ON fg.id = fm.groupid');
 
             if(isset($options['filter.groupid']) && $options['filter.groupid']){
                 $groupIds   = $options['filter.groupid'];
@@ -784,7 +784,7 @@ class ExtraFieldsFrontHelper{
             $subquery   = $db -> getQuery(true);
 
             $subquery -> select('subg.id');
-            $subquery -> from('#__tz_portfolio_plus_fieldgroups AS subg');
+            $subquery -> from('#__tz_portfolio_fieldgroups AS subg');
             $subquery -> where('subg.access IN('.$viewlevels.')');
 
             $query -> where('f.access IN('.$viewlevels.')');

@@ -82,7 +82,7 @@ class CategoryeditField extends ListField
 			->select('DISTINCT a.id AS value, a.title AS text, a.level, a.published, a.lft');
 		$subQuery = $db->getQuery(true)
 			->select('id,title,level,published,parent_id,extension,lft,rgt')
-			->from('#__tz_portfolio_plus_categories');
+			->from('#__tz_portfolio_categories');
 
 		// Filter by the extension type
 		if ($this->element['parent'] == true || ($jinput->get('option') == 'com_tz_portfolio'
@@ -115,19 +115,19 @@ class CategoryeditField extends ListField
 		}
 
 		$query->from('(' . $subQuery->__toString() . ') AS a')
-			->join('LEFT', $db->quoteName('#__tz_portfolio_plus_categories') . ' AS b ON a.lft > b.lft AND a.rgt < b.rgt');
+			->join('LEFT', $db->quoteName('#__tz_portfolio_categories') . ' AS b ON a.lft > b.lft AND a.rgt < b.rgt');
 		$query->order('a.lft ASC');
 		// If parent isn't explicitly stated but we are in com_categories assume we want parents
 		if ($oldCat != 0 && ($this->element['parent'] == true || $jinput->get('option') == 'com_categories'))
 		{
 			// Prevent parenting to children of this item.
 			// To rearrange parents and children move the children up, not the parents down.
-			$query->join('LEFT', $db->quoteName('#__tz_portfolio_plus_categories') . ' AS p ON p.id = ' . (int) $oldCat)
+			$query->join('LEFT', $db->quoteName('#__tz_portfolio_categories') . ' AS p ON p.id = ' . (int) $oldCat)
 				->where('NOT(a.lft >= p.lft AND a.rgt <= p.rgt)');
 
 			$rowQuery = $db->getQuery(true);
 			$rowQuery->select('a.id AS value, a.title AS text, a.level, a.parent_id')
-				->from('#__tz_portfolio_plus_categories AS a')
+				->from('#__tz_portfolio_categories AS a')
 				->where('a.id = ' . (int) $oldCat);
 			$db->setQuery($rowQuery);
 			$row = $db->loadObject();

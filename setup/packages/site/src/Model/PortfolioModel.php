@@ -147,18 +147,18 @@ class PortfolioModel extends ListModel
             )
         );
 
-        $query -> from($db -> quoteName('#__tz_portfolio_plus_content').' AS c');
+        $query -> from($db -> quoteName('#__tz_portfolio_content').' AS c');
 
-        $query -> join('INNER',$db -> quoteName('#__tz_portfolio_plus_content_category_map').' AS m ON m.contentid=c.id AND m.main=1');
-        $query -> join('LEFT',$db -> quoteName('#__tz_portfolio_plus_categories').' AS cc ON cc.id=m.catid');
+        $query -> join('INNER',$db -> quoteName('#__tz_portfolio_content_category_map').' AS m ON m.contentid=c.id AND m.main=1');
+        $query -> join('LEFT',$db -> quoteName('#__tz_portfolio_categories').' AS cc ON cc.id=m.catid');
 
         $tagId      = $this -> getState('filter.tagId');
         $tagAlias   = $this -> getState('filter.tagAlias');
 
         if($tagId || $tagAlias) {
             $query -> select('t.title AS tagName');
-            $query -> join('LEFT',$db -> quoteName('#__tz_portfolio_plus_tag_content_map').' AS x ON x.contentid=c.id');
-            $query -> join('LEFT',$db -> quoteName('#__tz_portfolio_plus_tags').' AS t ON t.id=x.tagsid');
+            $query -> join('LEFT',$db -> quoteName('#__tz_portfolio_tag_content_map').' AS x ON x.contentid=c.id');
+            $query -> join('LEFT',$db -> quoteName('#__tz_portfolio_tags').' AS t ON t.id=x.tagsid');
 
             // Filter by tag id
             if($tagId) {
@@ -168,7 +168,7 @@ class PortfolioModel extends ListModel
             // Filter by tag alias
             if($tagAlias) {
                 //            $query -> select('t2.title AS tagName');
-                //            $query -> join('INNER',$db -> quoteName('#__tz_portfolio_plus_plus_tags').' AS t2 ON t2.id=x.tagsid');
+                //            $query -> join('INNER',$db -> quoteName('#__tz_portfolio_tags').' AS t2 ON t2.id=x.tagsid');
                 $query->where('t.alias =' .$db -> quote($tagAlias));
             }
         }
@@ -184,7 +184,7 @@ class PortfolioModel extends ListModel
 
         // Join over the categories to get parent category titles
         $query -> select('parent.title as parent_title, parent.id as parent_id, parent.path as parent_route, parent.alias as parent_alias');
-        $query->join('LEFT', '#__tz_portfolio_plus_categories as parent ON parent.id = cc.parent_id');
+        $query->join('LEFT', '#__tz_portfolio_categories as parent ON parent.id = cc.parent_id');
 
         // Filter by published state
         $published = $this->getState('filter.published');

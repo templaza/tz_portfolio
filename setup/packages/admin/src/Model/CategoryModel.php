@@ -843,7 +843,7 @@ class CategoryModel extends AdminModel
         // Calculate the emergency stop count as a precaution against a runaway loop bug
         $query = $db->getQuery(true)
             ->select('COUNT(' . $db->quoteName('id') . ')')
-            ->from($db->quoteName('#__tz_portfolio_plus_categories'));
+            ->from($db->quoteName('#__tz_portfolio_categories'));
         $db->setQuery($query);
 
         try {
@@ -880,7 +880,7 @@ class CategoryModel extends AdminModel
             $rgt = (int) $this->table->rgt;
             $query->clear()
                 ->select($db->quoteName('id'))
-                ->from($db->quoteName('#__tz_portfolio_plus_categories'))
+                ->from($db->quoteName('#__tz_portfolio_categories'))
                 ->where($db->quoteName('lft') . ' > :lft')
                 ->where($db->quoteName('rgt') . ' < :rgt')
                 ->bind(':lft', $lft, ParameterType::INTEGER)
@@ -1068,7 +1068,7 @@ class CategoryModel extends AdminModel
                 // Add the child node ids to the children array.
                 $query->clear();
                 $query->select('id');
-                $query->from($db->quoteName('#__tz_portfolio_plus_categories'));
+                $query->from($db->quoteName('#__tz_portfolio_categories'));
                 $query->where($db->quoteName('lft' ) .' BETWEEN ' . (int) $table->lft . ' AND ' . (int) $table->rgt);
                 $db->setQuery($query);
                 $children = array_merge($children, (array) $db->loadColumn());

@@ -79,15 +79,15 @@ class LayoutsModel extends ListModel
             )
         );
 
-        $query -> select('(SELECT COUNT(xc2.template_id) FROM #__tz_portfolio_plus_templates AS t2'
-            .' INNER JOIN #__tz_portfolio_plus_content AS xc2 ON t2.id = xc2.template_id WHERE t.id = t2.id)'
+        $query -> select('(SELECT COUNT(xc2.template_id) FROM #__tz_portfolio_templates AS t2'
+            .' INNER JOIN #__tz_portfolio_content AS xc2 ON t2.id = xc2.template_id WHERE t.id = t2.id)'
             .' AS content_assigned');
-        $query -> select('(SELECT COUNT(c2.template_id) FROM #__tz_portfolio_plus_templates AS t3'
-            .' INNER JOIN #__tz_portfolio_plus_categories AS c2 ON t3.id = c2.template_id WHERE t.id = t3.id)'
+        $query -> select('(SELECT COUNT(c2.template_id) FROM #__tz_portfolio_templates AS t3'
+            .' INNER JOIN #__tz_portfolio_categories AS c2 ON t3.id = c2.template_id WHERE t.id = t3.id)'
             .' AS category_assigned');
-        $query -> from($db -> quoteName('#__tz_portfolio_plus_templates').' AS t');
+        $query -> from($db -> quoteName('#__tz_portfolio_templates').' AS t');
 
-        $query -> join('INNER',$db -> quoteName('#__tz_portfolio_plus_extensions').' AS e ON t.template = e.element')
+        $query -> join('INNER',$db -> quoteName('#__tz_portfolio_extensions').' AS e ON t.template = e.element')
             -> where('e.published = 1')
             ->where('(e.type=' . $db->quote('tz_portfolio-style').')');
 
@@ -171,12 +171,12 @@ class LayoutsModel extends ListModel
     public function setDefault($cid) {
         $db = $this->getDatabase();
         $query = $db->getQuery(true);
-        $query->update('#__tz_portfolio_plus_templates')
+        $query->update('#__tz_portfolio_templates')
             ->set('home = 0');
         $db->setQuery($query);
         $db->execute();
         $query->clear();
-        $query->update('#__tz_portfolio_plus_templates')
+        $query->update('#__tz_portfolio_templates')
             ->set('home = 1')
             ->where('id IN('.implode(',', $cid).')');
         $db->setQuery($query);

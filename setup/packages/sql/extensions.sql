@@ -1,8 +1,8 @@
 --
--- Table structure for table `#__tz_portfolio_plus_addon_data`
+-- Table structure for table `#__tz_portfolio_addon_data`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_addon_data` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_addon_data` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `extension_id` int(11) NOT NULL,
   `element` varchar(255) NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_addon_data` (
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_addon_meta` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_addon_meta` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `addon_id` INT UNSIGNED NOT NULL DEFAULT '0',
   `data_id` int(11) NOT NULL DEFAULT '0',
@@ -36,10 +36,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_addon_meta` (
 
 
 --
--- Table structure for table `#__tz_portfolio_plus_extensions`
+-- Table structure for table `#__tz_portfolio_extensions`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_extensions` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_extensions` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(100) NOT NULL DEFAULT '',
   `type` varchar(100) NOT NULL DEFAULT '',
@@ -60,9 +60,9 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_extensions` (
 -- --------------------------------------------------------
 
 --
--- Dumping data for table `#__tz_portfolio_plus_extensions`
+-- Dumping data for table `#__tz_portfolio_extensions`
 --
-INSERT IGNORE INTO `#__tz_portfolio_plus_extensions` (`id`, `name`, `type`, `element`, `folder`, `protected`, `manifest_cache`, `params`, `checked_out`, `checked_out_time`, `published`, `access`, `ordering`) VALUES
+INSERT IGNORE INTO `#__tz_portfolio_extensions` (`id`, `name`, `type`, `element`, `folder`, `protected`, `manifest_cache`, `params`, `checked_out`, `checked_out_time`, `published`, `access`, `ordering`) VALUES
 (1, 'system', 'tz_portfolio-style', 'system', '', 1, '{"name":"system","type":"tz_portfolio-style","creationDate":"July 17th 2015","author":"DuongTVTemplaza","copyright":"Copyright (C) 2015 TemPlaza. All rights reserved.","authorEmail":"info@templaza.com","authorUrl":"","version":"1.0","description":"TZ_PORTFOLIO_PLUS_TPL_XML_DESCRIPTION","group":"","filename":"template"}', '', 0, '0000-00-00 00:00:00', 1, 1, 0),
 (2, 'plg_content_vote', 'tz_portfolio-addon', 'vote', 'content', 1, '{"name":"plg_content_vote","type":"tz_portfolio-addon","creationDate":"Aug, 09th 2012","author":"DuongTVTemPlaza","copyright":"Copyright (C) 2015 Open Source Matters. All rights reserved.","authorEmail":"support@templaza.com","authorUrl":"templaza.com","version":"1.0.3","description":"PLG_CONTENT_VOTE_XML_DESCRIPTION","group":"","filename":"vote","special":0}', '{"show_cat_vote":"0","show_cat_counter":"1","cat_unrated":"1","show_counter":"1","unrated":"1"}', 0, '2016-01-07 10:03:01', 1, 1, 0),
 (3, 'plg_mediatype_image', 'tz_portfolio-addon', 'image', 'mediatype', 1, '{"name":"plg_mediatype_image","type":"tz_portfolio-addon","creationDate":"September 17th 2015","author":"DuongTVTemPlaza","copyright":"Copyright (C) 2015 TemPlaza. All rights reserved.","authorEmail":"support@templaza.com","authorUrl":"templaza.com\\/","version":"1.0.3","description":"PLG_MEDIATYPE_IMAGE_XML_DESCRIPTION","group":"","filename":"image","special":0}', '{"image_file_size":"10","image_file_type":"bmp,gif,jpg,jpeg,png,BMP,GIF,JPG,JPEG,PNG","image_mime_type":"image\\/jpeg,image\\/gif,image\\/png,image\\/bmp","image_size":["{\\"title\\":\\"XSmall\\",\\"width\\":\\"100\\",\\"image_name_prefix\\":\\"xs\\"}","{\\"title\\":\\"Small\\",\\"width\\":\\"200\\",\\"image_name_prefix\\":\\"s\\"}","{\\"title\\":\\"Medium\\",\\"width\\":\\"400\\",\\"image_name_prefix\\":\\"m\\"}","{\\"title\\":\\"Large\\",\\"width\\":\\"600\\",\\"image_name_prefix\\":\\"l\\"}","{\\"title\\":\\"XLarge\\",\\"width\\":\\"900\\",\\"image_name_prefix\\":\\"xl\\"}"],"mt_image_show_feed_image":"1","mt_image_feed_size":"o","mt_show_cat_image_hover":"1","mt_cat_image_size":"o","mt_image_size":"o","mt_show_image_hover":"1","mt_image_use_cloud":"0","mt_image_related_show_image":"1","mt_image_related_size":"o","mt_image_cloud_size":"o","mt_image_cloud_position":"inside","mt_image_cloud_softfocus":"0","mt_image_cloud_show_title":"1","mt_image_cloud_width":"","mt_image_cloud_height":"","mt_image_cloud_adjustX":"0","mt_image_cloud_adjustY":"0","mt_image_cloud_tint":"","mt_image_cloud_tint_opacity":"0.5","mt_image_cloud_len_opacity":"0.5","mt_image_cloud_smoothmove":"3","mt_image_cloud_title_opacity":"0.5"}', 0, '0000-00-00 00:00:00', 1, 1, 0),
@@ -75,10 +75,10 @@ INSERT IGNORE INTO `#__tz_portfolio_plus_extensions` (`id`, `name`, `type`, `ele
 (10, 'plg_user_profile', 'tz_portfolio-addon', 'profile', 'user', 1, '{"name":"plg_user_profile","type":"tz_portfolio-addon","creationDate":"September 16th 2015","author":"DuongTVTemPlaza","copyright":"Copyright (C) 2015 TemPlaza. All rights reserved.","authorEmail":"support@templaza.com","authorUrl":"templaza.com\\/","version":"1.0.3","description":"PLG_USER_PROFILE_XML_DESCRIPTION","group":"","filename":"profile","special":0}', '{}', 0, '0000-00-00 00:00:00', 1, 1, 0);
 
 --
--- Table structure for table `#__tz_portfolio_plus_templates`
+-- Table structure for table `#__tz_portfolio_templates`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_templates` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_templates` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `template` varchar(100) NOT NULL,
   `title` varchar(255) NOT NULL,

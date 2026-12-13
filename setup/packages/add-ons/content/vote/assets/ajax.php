@@ -56,14 +56,14 @@ if ( $params->get('access') == 1 && !$user->get('id') ) {
 		$currip = $_SERVER['REMOTE_ADDR'];
 		$query	= $db -> getQuery(true);
 		$query -> select('*');
-		$query -> from('#__tz_portfolio_plus_plus_content_rating');
+		$query -> from('#__tz_portfolio_content_rating');
 		$query -> where('content_id = '.$cid);
 		$db -> setQuery( $query );
 		$votesdb = $db->loadObject();
 		try{
             if ( !$votesdb ) {
                 $query -> clear();
-                $query -> insert('#__tz_portfolio_plus_plus_content_rating');
+                $query -> insert('#__tz_portfolio_content_rating');
                 $query -> columns('content_id, lastip, rating_sum, rating_count');
                 $query -> values($cid.','. $db -> quote($currip).','.$user_rating.',1');
                 $db->setQuery( $query );
@@ -71,7 +71,7 @@ if ( $params->get('access') == 1 && !$user->get('id') ) {
             } else {
                 if ($currip != ($votesdb->lastip)) {
                     $query -> clear();
-                    $query -> update('#__tz_portfolio_plus_plus_content_rating');
+                    $query -> update('#__tz_portfolio_content_rating');
                     $query -> set('rating_count = rating_count + 1')
                         -> set('rating_sum = rating_sum + ' .   $user_rating);
                     $query -> where('content_id = '. $cid);

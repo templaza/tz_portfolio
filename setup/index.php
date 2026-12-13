@@ -142,7 +142,7 @@ if ($active === 'complete') {
 
         // Update database
         $query  = $db -> getQuery(true);
-        $query -> update('#__tz_portfolio_plus_categories');
+        $query -> update('#__tz_portfolio_categories');
         $query -> set('extension = '.$db -> quote('com_tz_portfolio'));
         $query -> where('extension = '.$db -> quote('com_tz_portfolio_plus'));
 
@@ -161,7 +161,7 @@ if ($active === 'complete') {
         // Move Elegant style to TZ Portfolio style
         $query  = $db -> getQuery(true);
         $query->select($db->quoteName('layout'));
-        $query->from($db->quoteName('#__tz_portfolio_plus_templates'));
+        $query->from($db->quoteName('#__tz_portfolio_templates'));
         $query->where($db->quoteName('template') . ' = ' . $db->quote('elegant'));
 
         $db->setQuery($query);
@@ -169,14 +169,14 @@ if ($active === 'complete') {
 
         if (!empty($layout)) {
             $query  = $db -> getQuery(true);
-            $query->update($db->quoteName('#__tz_portfolio_plus_templates'));
+            $query->update($db->quoteName('#__tz_portfolio_templates'));
             $query->set($db->quoteName('home') . ' = 0');
             $query->where($db->quoteName('template') . ' = ' . $db->quote('elegant'));
             $db->setQuery($query);
             $db->execute();
 
             $query  = $db -> getQuery(true);
-            $query->update($db->quoteName('#__tz_portfolio_plus_templates'));
+            $query->update($db->quoteName('#__tz_portfolio_templates'));
             $query->set($db->quoteName('layout') . ' = ' . $db->quote($layout));
             $query->set($db->quoteName('home') . ' = 1');
             $query->where($db->quoteName('template') . ' = ' . $db->quote('system'));

@@ -35,6 +35,6 @@ class FeaturedTable extends Table
 	 */
 	function __construct(&$db)
 	{
-		parent::__construct('#__tz_portfolio_plus_content_featured_map', 'content_id', $db);
+		parent::__construct('#__tz_portfolio_content_featured_map', 'content_id', $db);
 	}
 }

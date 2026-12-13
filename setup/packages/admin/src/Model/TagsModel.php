@@ -84,14 +84,14 @@ class TagsModel extends ListModel
             't.*'
         )
         );
-        $query -> from($db->quoteName('#__tz_portfolio_plus_tags', 't'));
+        $query -> from($db->quoteName('#__tz_portfolio_tags', 't'));
 
 
         // Count Items
         $subQueryCountTaggedItems = $db->getQuery(true);
         $subQueryCountTaggedItems
             ->select('COUNT(' . $db->quoteName('tag_map.contentid') . ')')
-            ->from($db->quoteName('#__tz_portfolio_plus_tag_content_map', 'tag_map'))
+            ->from($db->quoteName('#__tz_portfolio_tag_content_map', 'tag_map'))
             ->where($db->quoteName('tag_map.tagsid') . ' = ' . $db->quoteName('t.id'));
         $query->select('(' . (string) $subQueryCountTaggedItems . ') AS ' . $db->quoteName('countTaggedItems'));
 

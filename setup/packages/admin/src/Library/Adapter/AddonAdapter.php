@@ -236,7 +236,7 @@ class AddonAdapter extends PluginAdapter
 
             $query = $db->getQuery(true)
                 ->select($db->quoteName('id'))
-                ->from($db->quoteName('#__tz_portfolio_plus_plus_extensions'))
+                ->from($db->quoteName('#__tz_portfolio_extensions'))
                 ->where($db->quoteName('name') . ' = ' . $db->quote($this->extension->name))
                 ->where($db->quoteName('type') . ' = ' . $db->quote($this->extension->type))
                 ->where($db->quoteName('element') . ' = ' . $db->quote($this->extension->element))

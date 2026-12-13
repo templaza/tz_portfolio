@@ -80,7 +80,7 @@ class GroupModel extends AdminModel
             $db     = $this -> getDatabase();
             $query  = $db -> getQuery(true);
             $query -> select('id');
-            $query -> from('#__tz_portfolio_plus_categories');
+            $query -> from('#__tz_portfolio_categories');
             $query -> where('groupid = '.$pk);
             $db -> setQuery($query);
             if($rows = $db -> loadColumn()){
@@ -109,7 +109,7 @@ class GroupModel extends AdminModel
 
                 // Update the mapping for category items that this field's group IS assigned to.
                 $query = $db->getQuery(true)
-                    ->update('#__tz_portfolio_plus_categories')
+                    ->update('#__tz_portfolio_categories')
                     ->set('groupid = ' . $id)
                     ->where('id IN (' . implode(',', $categoriesAssignment) . ')')
                     ->where('groupid != ' . $id);
@@ -118,7 +118,7 @@ class GroupModel extends AdminModel
 
                 $query  = $db -> getQuery(true);
                 $query -> select('id');
-                $query -> from($db -> quoteName('#__tz_portfolio_plus_categories'));
+                $query -> from($db -> quoteName('#__tz_portfolio_categories'));
                 $query -> where($db -> quoteName('id').' IN('
                     .implode(',',$categoriesAssignment).')');
                 $db -> setQuery($query);
@@ -130,7 +130,7 @@ class GroupModel extends AdminModel
                 // Insert category items with this template if they were created in com_content
                 if($insertIds  = array_diff($categoriesAssignment,$updateIds)){
                     $query  = $db -> getQuery(true);
-                    $query -> insert($db -> quoteName('#__tz_portfolio_plus_categories'));
+                    $query -> insert($db -> quoteName('#__tz_portfolio_categories'));
                     $query ->columns('id,groupid');
                     foreach($insertIds as $cid){
                         $query -> values($cid.',0,'.$id);
@@ -143,7 +143,7 @@ class GroupModel extends AdminModel
             // Remove field's groups mappings for category items this style is NOT assigned to.
             // If unassigned then all existing maps will be removed.
             $query = $db->getQuery(true)
-                ->update('#__tz_portfolio_plus_categories')
+                ->update('#__tz_portfolio_categories')
                 ->set('groupid = 0');
 
             if (!empty($categoriesAssignment) && count($categoriesAssignment))

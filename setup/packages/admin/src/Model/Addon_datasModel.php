@@ -113,7 +113,7 @@ class Addon_datasModel extends ListModel
         $addonId = $this -> getState($this -> getName().'.addon_id');
         $query  = $db -> getQuery(true)
             -> select('d.*')
-            -> from($db -> quoteName('#__tz_portfolio_plus_addon_data').' AS d')
+            -> from($db -> quoteName('#__tz_portfolio_addon_data').' AS d')
             -> where('d.extension_id ='.$addonId);
         if($element = $this -> addon_element){
             $query -> where('d.element ='.$db -> quote($element));

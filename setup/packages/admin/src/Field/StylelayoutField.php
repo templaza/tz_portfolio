@@ -71,7 +71,7 @@ class StyleLayoutField extends ListField
         $query  = $db -> getQuery(true);
 
         $query -> select('t.*');
-        $query -> from('#__tz_portfolio_plus_templates AS t');
+        $query -> from('#__tz_portfolio_templates AS t');
         $query -> where('NOT t.template =""');
 
         /**
@@ -84,7 +84,7 @@ class StyleLayoutField extends ListField
                 $filter_styles  = array_map(function($value) use($db){
                     return $db -> quote($value);
                 }, $filter_styles);
-                $query -> join('INNER', '#__tz_portfolio_plus_extensions AS e ON e.element = t.template')
+                $query -> join('INNER', '#__tz_portfolio_extensions AS e ON e.element = t.template')
                     -> where('e.published = 1')
                     ->where('(e.type=' . $db->quote('tz_portfolio-style').' OR e.type = '
                         .$db -> quote('tz_portfolio_plus-template').')');

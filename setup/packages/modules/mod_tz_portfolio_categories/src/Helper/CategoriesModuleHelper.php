@@ -59,13 +59,13 @@ class CategoriesModuleHelper
         if ($params->get('show_total', 1)) {
             $subQuery   = $db -> getQuery(true);
             $subQuery -> select('COUNT(DISTINCT mc.contentid)');
-            $subQuery -> from('#__tz_portfolio_plus_content_category_map AS mc');
-            $subQuery -> join('INNER', '#__tz_portfolio_plus_content AS c ON c.id = mc.contentid AND c.state = 1');
+            $subQuery -> from('#__tz_portfolio_content_category_map AS mc');
+            $subQuery -> join('INNER', '#__tz_portfolio_content AS c ON c.id = mc.contentid AND c.state = 1');
             $subQuery -> where('mc.catid = a.id');
             $query -> select('('.(string) $subQuery.') AS total');
         }
 
-        $query->from($db->quoteName('#__tz_portfolio_plus_categories') . ' AS a');
+        $query->from($db->quoteName('#__tz_portfolio_categories') . ' AS a');
         $query->join('LEFT', $db->quoteName('#__languages') . ' AS l ON l.lang_code = a.language');
         $query->join('LEFT', $db->quoteName('#__users') . ' AS uc ON uc.id=a.checked_out');
         $query->join('LEFT', $db->quoteName('#__viewlevels') . ' AS ag ON ag.id = a.access');

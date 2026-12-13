@@ -56,9 +56,9 @@ class CategoriesHelper{
                 $query  -> select('c.created_user_id, c.created_time, c.modified_user_id');
                 $query  -> select('c.modified_time, c.hits, c.language, c.version');
                 $query  -> select('m.contentid AS contentid');
-                $query  -> from('#__tz_portfolio_plus_categories AS c');
-                $query  -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.catid = c.id AND m.main = 1');
-                $query  -> join('INNER', '#__tz_portfolio_plus_content AS cc ON cc.id = m.contentid');
+                $query  -> from('#__tz_portfolio_categories AS c');
+                $query  -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.catid = c.id AND m.main = 1');
+                $query  -> join('INNER', '#__tz_portfolio_content AS cc ON cc.id = m.contentid');
                 $query -> group('c.id');
 
 
@@ -144,11 +144,11 @@ class CategoriesHelper{
                 $query  =  $db -> getQuery(true);
 
                 $query  -> select('c.*, m.contentid AS contentid');
-                $query  -> from('#__tz_portfolio_plus_categories AS c');
+                $query  -> from('#__tz_portfolio_categories AS c');
 
                 $query -> select('m.main');
-                $query  -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.catid = c.id');
-                $query  -> join('INNER', '#__tz_portfolio_plus_content AS cc ON cc.id = m.contentid');
+                $query  -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.catid = c.id');
+                $query  -> join('INNER', '#__tz_portfolio_content AS cc ON cc.id = m.contentid');
                 $query  -> where('extension = '.$db -> quote('com_tz_portfolio'));
 
                 if(is_array($articleId)) {
@@ -240,20 +240,20 @@ class CategoriesHelper{
                 $subquery   = $db -> getQuery(true);
 
                 $query -> select('c.*');
-                $query -> from('#__tz_portfolio_plus_categories AS c');
+                $query -> from('#__tz_portfolio_categories AS c');
 
                 $query -> where('c.published = 1');
                 $query -> where('extension = '.$db -> quote('com_tz_portfolio'));
-                $query->join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.catid = c.id');
-                $query->join('INNER', '#__tz_portfolio_plus_content AS cc ON cc.id = m.contentid');
+                $query->join('INNER', '#__tz_portfolio_content_category_map AS m ON m.catid = c.id');
+                $query->join('INNER', '#__tz_portfolio_content AS cc ON cc.id = m.contentid');
 
                 if(count($options) && isset($options['second_by_article']) && $options['second_by_article']) {
                     $query -> where('m.main = 0 OR m.main = 1');
 
                     $subquery->select('DISTINCT c2.id');
-                    $subquery->from('#__tz_portfolio_plus_content AS c2');
-                    $subquery->join('INNER', '#__tz_portfolio_plus_content_category_map AS m2 ON m2.contentid = c2.id');
-                    $subquery->join('INNER', '#__tz_portfolio_plus_categories AS cc2 ON cc2.id = m2.catid');
+                    $subquery->from('#__tz_portfolio_content AS c2');
+                    $subquery->join('INNER', '#__tz_portfolio_content_category_map AS m2 ON m2.contentid = c2.id');
+                    $subquery->join('INNER', '#__tz_portfolio_categories AS cc2 ON cc2.id = m2.catid');
 
                     if (is_array($id)) {
                         $subquery->where('cc2.id IN(' . implode(',', $id) . ')');
@@ -320,7 +320,7 @@ class CategoriesHelper{
                 $query      = $db -> getQuery(true);
 
                 $query -> select('c.*');
-                $query -> from('#__tz_portfolio_plus_categories AS c, #__tz_portfolio_plus_categories AS parent');
+                $query -> from('#__tz_portfolio_categories AS c, #__tz_portfolio_categories AS parent');
                 $query -> where('c.lft BETWEEN parent.lft AND parent.rgt');
                 if (is_array($parentid)) {
                     $query->where('parent.id IN(' . implode(',', $parentid) . ')');
@@ -367,11 +367,11 @@ class CategoriesHelper{
         $db     =  Factory::getContainer()->get(DatabaseInterface::class);
         $query  =  $db -> getQuery(true);
         $query -> select('c.*');
-        $query -> from('#__tz_portfolio_plus_categories AS c');
+        $query -> from('#__tz_portfolio_categories AS c');
         $query -> where('c.published = 1');
         $query -> where('extension = '.$db -> quote('com_tz_portfolio'));
-        $query -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.catid = c.id');
-        $query -> join('INNER', '#__tz_portfolio_plus_content AS cc ON cc.id = m.contentid');
+        $query -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.catid = c.id');
+        $query -> join('INNER', '#__tz_portfolio_content AS cc ON cc.id = m.contentid');
 
         if(count($config)){
             if(isset($config['second_by_article']) && $config['second_by_article']){
@@ -380,7 +380,7 @@ class CategoriesHelper{
                 $query -> where('m.main = 1');
             }
             if(isset($config['filter.parent']) && $config['filter.parent']){
-                $query->join('LEFT', $db->quoteName('#__tz_portfolio_plus_categories') . ' AS p ON p.id = ' . (int) $config['filter.parent'])
+                $query->join('LEFT', $db->quoteName('#__tz_portfolio_categories') . ' AS p ON p.id = ' . (int) $config['filter.parent'])
                     ->where('NOT(a.lft >= p.lft AND a.rgt <= p.rgt)');
             }
             if(isset($config['orderby']) && $config['orderby']){

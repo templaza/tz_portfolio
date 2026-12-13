@@ -46,7 +46,7 @@ class VoteHelper{
         $query  = $db -> getQuery(true);
 
         $query -> select('*');
-        $query -> from('#__tz_portfolio_plus_content_rating');
+        $query -> from('#__tz_portfolio_content_rating');
         $query -> where('content_id = '. (int) $artId);
         $db -> setQuery($query);
 

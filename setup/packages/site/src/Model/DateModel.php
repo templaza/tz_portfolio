@@ -188,18 +188,18 @@ class DateModel extends ListModel
             $query->select($this->getState('list.select', 'CASE WHEN badcats.id is not null THEN 0 ELSE a.state END AS state'));
         }
 
-        $query->from('#__tz_portfolio_plus_content AS a');
+        $query->from('#__tz_portfolio_content AS a');
 
         // Join over the frontpage articles.
         if ($this->context != 'com_tz_portfolio.featured') {
-            $query->join('LEFT', '#__tz_portfolio_plus_content_featured_map AS fp ON fp.content_id = a.id');
+            $query->join('LEFT', '#__tz_portfolio_content_featured_map AS fp ON fp.content_id = a.id');
         }
 
-        $query -> join('LEFT', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = a.id');
+        $query -> join('LEFT', '#__tz_portfolio_content_category_map AS m ON m.contentid = a.id');
 
         // Join over the categories.
         $query->select('c.title AS category_title, c.path AS category_route, c.access AS category_access, c.alias AS category_alias');
-        $query->join('LEFT', '#__tz_portfolio_plus_categories AS c ON c.id = m.catid');
+        $query->join('LEFT', '#__tz_portfolio_categories AS c ON c.id = m.catid');
 
         // Join over the users for the author and modified_by names.
         $query->select("CASE WHEN a.created_by_alias > ' ' THEN a.created_by_alias ELSE ua.name END AS author");
@@ -219,11 +219,11 @@ class DateModel extends ListModel
 
         // Join over the categories to get parent category titles
         $query->select('parent.title as parent_title, parent.id as parent_id, parent.path as parent_route, parent.alias as parent_alias');
-        $query->join('LEFT', '#__tz_portfolio_plus_categories as parent ON parent.id = c.parent_id');
+        $query->join('LEFT', '#__tz_portfolio_categories as parent ON parent.id = c.parent_id');
 
         // Join to check for category published state in parent categories up the tree
         $query->select('c.published, CASE WHEN badcats.id is null THEN c.published ELSE 0 END AS parents_published');
-        $subquery = 'SELECT cat.id as id FROM #__tz_portfolio_plus_categories AS cat JOIN #__tz_portfolio_plus_categories AS parent ';
+        $subquery = 'SELECT cat.id as id FROM #__tz_portfolio_categories AS cat JOIN #__tz_portfolio_categories AS parent ';
         $subquery .= 'ON cat.lft BETWEEN parent.lft AND parent.rgt ';
         $subquery .= 'WHERE parent.extension = ' . $db->quote('com_tz_portfolio_plus');
 

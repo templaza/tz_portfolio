@@ -93,7 +93,7 @@ class TZTagField extends ListField {
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
         $query  = $db -> getQuery(true);
         $query -> select('DISTINCT id AS value, title AS text, published');
-        $query -> from('#__tz_portfolio_plus_tags');
+        $query -> from('#__tz_portfolio_tags');
 
         // Filter on the published state
         if (is_numeric($published))

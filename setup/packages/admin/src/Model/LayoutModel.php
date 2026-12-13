@@ -204,7 +204,7 @@ class LayoutModel extends AdminModel
             $db     = $this -> getDatabase();
             $query  = $db -> getQuery(true);
             $query -> select('id');
-            $query -> from('#__tz_portfolio_plus_categories');
+            $query -> from('#__tz_portfolio_categories');
             $query -> where('template_id = '.$pk);
             $db -> setQuery($query);
             if($rows = $db -> loadColumn()){
@@ -220,7 +220,7 @@ class LayoutModel extends AdminModel
             $db     = $this -> getDatabase();
             $query  = $db -> getQuery(true);
             $query -> select('id');
-            $query -> from('#__tz_portfolio_plus_content');
+            $query -> from('#__tz_portfolio_content');
             $query -> where('template_id = '.$pk);
             $db -> setQuery($query);
             if($rows = $db -> loadColumn()){
@@ -491,7 +491,7 @@ class LayoutModel extends AdminModel
 
                 // Update the mapping for article items that this style IS assigned to.
                 $query = $db->getQuery(true)
-                    ->update('#__tz_portfolio_plus_content')
+                    ->update('#__tz_portfolio_content')
                     ->set('template_id = ' . (int) $table->id)
                     ->where('id IN (' . implode(',', $articlesAssignment) . ')')
                     ->where('template_id != ' . (int) $table->id);
@@ -500,7 +500,7 @@ class LayoutModel extends AdminModel
 
                 $query  = $db -> getQuery(true);
                 $query -> select('id');
-                $query -> from($db -> quoteName('#__tz_portfolio_plus_content'));
+                $query -> from($db -> quoteName('#__tz_portfolio_content'));
                 $query -> where($db -> quoteName('id').' IN('
                     .implode(',',$articlesAssignment).')');
                 $db -> setQuery($query);
@@ -512,7 +512,7 @@ class LayoutModel extends AdminModel
                 // Insert article items with this template if they were created in com_content
                 if($insertIds  = array_diff($articlesAssignment,$updateIds)){
                     $query  = $db -> getQuery(true);
-                    $query -> insert($db -> quoteName('#__tz_portfolio_plus_content'));
+                    $query -> insert($db -> quoteName('#__tz_portfolio_content'));
                     $query ->columns('id,type,link_attribs,template_id');
                     foreach($insertIds as $cid){
                         $query -> values($cid.','.$db -> quote('none').','
@@ -527,7 +527,7 @@ class LayoutModel extends AdminModel
             // Remove style mappings for article items this style is NOT assigned to.
             // If unassigned then all existing maps will be removed.
             $query = $db->getQuery(true)
-                ->update('#__tz_portfolio_plus_content')
+                ->update('#__tz_portfolio_content')
                 ->set('template_id = 0');
 
             if (!empty($articlesAssignment) && count($articlesAssignment))
@@ -546,7 +546,7 @@ class LayoutModel extends AdminModel
 
                 // Update the mapping for category items that this style IS assigned to.
                 $query = $db->getQuery(true)
-                    ->update('#__tz_portfolio_plus_categories')
+                    ->update('#__tz_portfolio_categories')
                     ->set('template_id = ' . (int) $table->id)
                     ->where('id IN (' . implode(',', $categoriesAssignment) . ')')
                     ->where('template_id != ' . (int) $table->id);
@@ -555,7 +555,7 @@ class LayoutModel extends AdminModel
 
                 $query  = $db -> getQuery(true);
                 $query -> select('id');
-                $query -> from($db -> quoteName('#__tz_portfolio_plus_categories'));
+                $query -> from($db -> quoteName('#__tz_portfolio_categories'));
                 $query -> where($db -> quoteName('id').' IN('
                     .implode(',',$categoriesAssignment).')');
                 $db -> setQuery($query);
@@ -567,7 +567,7 @@ class LayoutModel extends AdminModel
                 // Insert category items with this template if they were created in com_content
                 if($insertIds  = array_diff($categoriesAssignment,$updateIds)){
                     $query  = $db -> getQuery(true);
-                    $query -> insert($db -> quoteName('#__tz_portfolio_plus_categories'));
+                    $query -> insert($db -> quoteName('#__tz_portfolio_categories'));
                     $query ->columns('id,groupid,template_id');
                     foreach($insertIds as $cid){
                         $query -> values($cid.',0,'.$table -> id);
@@ -580,7 +580,7 @@ class LayoutModel extends AdminModel
             // Remove style mappings for category items this style is NOT assigned to.
             // If unassigned then all existing maps will be removed.
             $query = $db->getQuery(true)
-                ->update('#__tz_portfolio_plus_categories')
+                ->update('#__tz_portfolio_categories')
                 ->set('template_id = 0');
 
             if (!empty($categoriesAssignment) && count($categoriesAssignment))
@@ -637,7 +637,7 @@ class LayoutModel extends AdminModel
                             $preset_value   = json_encode($preset_value);
                             if(File::write($path,$preset_value)){
                                 $query  = $db -> getQuery(true)
-                                    -> update('#__tz_portfolio_plus_templates')
+                                    -> update('#__tz_portfolio_templates')
                                     -> set('preset='.$db -> quote($preset_name))
                                     -> where('id='.$table -> id);
                                 $db -> setQuery($query);
@@ -729,7 +729,7 @@ class LayoutModel extends AdminModel
 
         // Reset the home fields for the client_id.
         $db->setQuery(
-            'UPDATE #__tz_portfolio_plus_templates' .
+            'UPDATE #__tz_portfolio_templates' .
             ' SET home = \'0\'' .
             ' WHERE home = \'1\''
         );
@@ -737,7 +737,7 @@ class LayoutModel extends AdminModel
 
         // Set the new home style.
         $db->setQuery(
-            'UPDATE #__tz_portfolio_plus_templates' .
+            'UPDATE #__tz_portfolio_templates' .
             ' SET home = \'1\'' .
             ' WHERE id = ' . (int) $id
         );
@@ -763,7 +763,7 @@ class LayoutModel extends AdminModel
         // Lookup the client_id.
         $db->setQuery(
             'SELECT home' .
-            ' FROM #__tz_portfolio_plus_templates' .
+            ' FROM #__tz_portfolio_templates' .
             ' WHERE id = ' . (int) $id
         );
         $style = $db->loadObject();
@@ -775,7 +775,7 @@ class LayoutModel extends AdminModel
 
         // Set the new home style.
         $db->setQuery(
-            'UPDATE #__tz_portfolio_plus_templates' .
+            'UPDATE #__tz_portfolio_templates' .
             ' SET home = \'0\'' .
             ' WHERE id = ' . (int) $id
         );
@@ -851,7 +851,7 @@ class LayoutModel extends AdminModel
         $db     = $this -> getDatabase();
         $query  = $db -> getQuery(true);
 
-        $query -> delete($db -> quoteName('#__tz_portfolio_plus_templates'));
+        $query -> delete($db -> quoteName('#__tz_portfolio_templates'));
         $query -> where($db -> quoteName('template').'='.$db -> quote($template));
         $db -> setQuery($query);
         if(!$db -> execute()){
@@ -918,7 +918,7 @@ class LayoutModel extends AdminModel
         if($_catId){
             $query  = $db -> getQuery(true);
             $query -> select($db -> quoteName('template_id'));
-            $query -> from($db -> quoteName('#__tz_portfolio_plus_categories'));
+            $query -> from($db -> quoteName('#__tz_portfolio_categories'));
             $query -> where($db -> quoteName('id').'='.$_catId);
             $db -> setQuery($query);
             if($crow = $db -> loadObject()){
@@ -930,7 +930,7 @@ class LayoutModel extends AdminModel
         if($_artId){
             $query  = $db -> getQuery(true);
             $query -> select($db -> quoteName('template_id'));
-            $query -> from($db -> quoteName('#__tz_portfolio_plus_content'));
+            $query -> from($db -> quoteName('#__tz_portfolio_content'));
             $query -> where($db -> quoteName('id').'='.$_artId);
             $db -> setQuery($query);
             if($row = $db -> loadObject()){

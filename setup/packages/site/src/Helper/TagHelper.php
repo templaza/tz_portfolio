@@ -50,7 +50,7 @@ class TagHelper{
         $query  = $db -> getQuery(true);
 
         $query -> select('*');
-        $query -> from('#__tz_portfolio_plus_tags');
+        $query -> from('#__tz_portfolio_tags');
         $query -> where('id = '.(int) $tagId);
         $db -> setQuery($query);
         if($data = $db -> loadObject()){
@@ -79,9 +79,9 @@ class TagHelper{
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
         $query  = $db -> getQuery(true);
         $query -> select('t.*, c.id AS contentid');
-        $query -> from('#__tz_portfolio_plus_tags AS t');
-        $query -> join('INNER', '#__tz_portfolio_plus_tag_content_map AS m ON m.tagsid = t.id');
-        $query -> join('INNER', '#__tz_portfolio_plus_content AS c ON c.id = m.contentid');
+        $query -> from('#__tz_portfolio_tags AS t');
+        $query -> join('INNER', '#__tz_portfolio_tag_content_map AS m ON m.tagsid = t.id');
+        $query -> join('INNER', '#__tz_portfolio_content AS c ON c.id = m.contentid');
         $query -> where('t.published = 1');
 
         if(is_array($contentId)) {
@@ -155,17 +155,17 @@ class TagHelper{
             $db     = Factory::getContainer()->get(DatabaseInterface::class);
             $query  = $db -> getQuery(true);
             $query -> select('t.*');
-            $query -> from('#__tz_portfolio_plus_tags AS t');
-            $query -> join('INNER', '#__tz_portfolio_plus_tag_content_map AS m ON m.tagsid = t.id');
-            $query -> join('INNER', '#__tz_portfolio_plus_content AS c ON c.id = m.contentid');
+            $query -> from('#__tz_portfolio_tags AS t');
+            $query -> join('INNER', '#__tz_portfolio_tag_content_map AS m ON m.tagsid = t.id');
+            $query -> join('INNER', '#__tz_portfolio_content AS c ON c.id = m.contentid');
             $query -> where('t.published = 1');
 
             if($catid){
                 $subquery   = $db -> getQuery(true);
                 $subquery -> select(' c.id');
-                $subquery -> from('#__tz_portfolio_plus_content AS c');
-                $subquery -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = c.id');
-                $subquery -> join('INNER', '#__tz_portfolio_plus_categories AS cc ON cc.id = m.catid');
+                $subquery -> from('#__tz_portfolio_content AS c');
+                $subquery -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.contentid = c.id');
+                $subquery -> join('INNER', '#__tz_portfolio_categories AS cc ON cc.id = m.catid');
                 if (is_array($catid)) {
                     $subquery -> where('cc.id IN('. implode(',', $catid).')');
                 } else {
@@ -203,9 +203,9 @@ class TagHelper{
                 $query  = $db -> getQuery(true);
                 $query -> select('t.*, c.id AS contentid');
                 $query -> select('CASE WHEN CHAR_LENGTH(t.alias) THEN CONCAT_WS(":", t.id, t.alias) ELSE t.id END as slug');
-                $query -> from('#__tz_portfolio_plus_tags AS t');
-                $query -> join('INNER', '#__tz_portfolio_plus_tag_content_map AS m ON m.tagsid = t.id');
-                $query -> join('INNER', '#__tz_portfolio_plus_content AS c ON c.id = m.contentid');
+                $query -> from('#__tz_portfolio_tags AS t');
+                $query -> join('INNER', '#__tz_portfolio_tag_content_map AS m ON m.tagsid = t.id');
+                $query -> join('INNER', '#__tz_portfolio_content AS c ON c.id = m.contentid');
                 $query -> where('t.published = 1');
 
                 if(is_array($contentId)) {

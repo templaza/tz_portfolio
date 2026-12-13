@@ -272,7 +272,7 @@ class StyleAdapter extends TemplateAdapter{
             // Insert record in #__template_styles
             $query = $db->getQuery(true);
             $query -> select('COUNT(*)');
-            $query -> from('#__tz_portfolio_plus_templates');
+            $query -> from('#__tz_portfolio_templates');
             $query -> where('template='.$db -> quote($this->extension->element));
             $db -> setQuery($query);
 
@@ -280,7 +280,7 @@ class StyleAdapter extends TemplateAdapter{
 
             if($is_new) {
                 $query -> clear();
-                $query->insert($db->quoteName('#__tz_portfolio_plus_templates'))
+                $query->insert($db->quoteName('#__tz_portfolio_templates'))
                     ->columns($columns)
                     ->values(implode(',', $values));
 

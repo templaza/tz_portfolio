@@ -127,9 +127,9 @@ class ArticleField extends ModalSelectField
             $query  = $db -> getQuery(true);
 
             $query -> select('a.id,a.title,c.title AS category_title');
-            $query -> from('#__tz_portfolio_plus_content AS a');
-            $query -> join('LEFT','#__tz_portfolio_plus_content_category_map AS m ON m.contentid = a.id');
-            $query -> join('LEFT','#__tz_portfolio_plus_categories AS c ON c.id = m.catid');
+            $query -> from('#__tz_portfolio_content AS a');
+            $query -> join('LEFT','#__tz_portfolio_content_category_map AS m ON m.contentid = a.id');
+            $query -> join('LEFT','#__tz_portfolio_categories AS c ON c.id = m.catid');
             if(is_array($ids)){
                 $query -> where('a.id IN('.implode(',',$ids).')');
             }else{

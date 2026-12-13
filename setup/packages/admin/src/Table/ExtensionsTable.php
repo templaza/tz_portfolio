@@ -36,7 +36,7 @@ class ExtensionsTable extends Table
 {
     function __construct(&$db)
     {
-        parent::__construct('#__tz_portfolio_plus_extensions', 'id', $db);
+        parent::__construct('#__tz_portfolio_extensions', 'id', $db);
     }
 
     public function find($options = array())

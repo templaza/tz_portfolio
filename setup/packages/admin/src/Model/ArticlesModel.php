@@ -214,11 +214,11 @@ class ArticlesModel extends ListModel
         $query -> select('a.type');
 
 
-        $query->from('#__tz_portfolio_plus_content AS a');
+        $query->from('#__tz_portfolio_content AS a');
 
         // Join over fieldgroups
         $query -> select('g.name AS groupname,g.id AS groupid');
-        $query -> join('LEFT','#__tz_portfolio_plus_fieldgroups AS g ON a.groupid=g.id');
+        $query -> join('LEFT','#__tz_portfolio_fieldgroups AS g ON a.groupid=g.id');
 
         // Join over the language
         $query->select('l.title AS language_title');
@@ -233,11 +233,11 @@ class ArticlesModel extends ListModel
         $query->join('LEFT', '#__viewlevels AS ag ON ag.id = a.access');
 
         $query -> select('m.catid');
-        $query -> join('LEFT', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = a.id');
+        $query -> join('LEFT', '#__tz_portfolio_content_category_map AS m ON m.contentid = a.id');
 
         // Join over the categories.
         $query->select('m.catid, c.title AS category_title');
-        $query->join('LEFT', '#__tz_portfolio_plus_categories AS c ON c.id = m.catid');
+        $query->join('LEFT', '#__tz_portfolio_categories AS c ON c.id = m.catid');
         $query->where('m.main = 1');
 
         // Join over the users for the author.
@@ -246,7 +246,7 @@ class ArticlesModel extends ListModel
 
         // Join over the content rejected.
         $query -> select('cj.id AS rejected_id, cj.message AS rejected_message');
-        $query -> join('LEFT', '#__tz_portfolio_plus_content_rejected AS cj ON a.id = cj.content_id');
+        $query -> join('LEFT', '#__tz_portfolio_content_rejected AS cj ON a.id = cj.content_id');
 
         // Join over the associations.
         if (Associations::isEnabled())
@@ -335,8 +335,8 @@ class ArticlesModel extends ListModel
             $categoryIdSec = implode(',', $categoryIdSec);
             $catWhere[]   = 'sm.catid IN('.$categoryIdSec.')';
 
-            $query -> join('LEFT', '#__tz_portfolio_plus_content_category_map AS sm ON sm.contentid = a.id AND sm.main = 0');
-            $query->join('LEFT', '#__tz_portfolio_plus_categories AS sc ON sc.id = sm.catid');
+            $query -> join('LEFT', '#__tz_portfolio_content_category_map AS sm ON sm.contentid = a.id AND sm.main = 0');
+            $query->join('LEFT', '#__tz_portfolio_categories AS sc ON sc.id = sm.catid');
         }
 
         if(count($catWhere)){
@@ -406,7 +406,7 @@ class ArticlesModel extends ListModel
         // Construct the query
         $query->select('u.id AS value, u.name AS text');
         $query->from('#__users AS u');
-        $query->join('INNER', '#__tz_portfolio_plus_content AS c ON c.created_by = u.id');
+        $query->join('INNER', '#__tz_portfolio_content AS c ON c.created_by = u.id');
         $query->group('u.id, u.name');
         $query->order('u.name');
 
@@ -423,8 +423,8 @@ class ArticlesModel extends ListModel
         $query	= $db->getQuery(true);
 
         $query -> select('g.*');
-        $query -> from('#__tz_portfolio_plus_fieldgroups AS g');
-        $query -> join('LEFT','#__tz_portfolio_plus_categories AS c ON c.groupid = g.id');
+        $query -> from('#__tz_portfolio_fieldgroups AS g');
+        $query -> join('LEFT','#__tz_portfolio_categories AS c ON c.groupid = g.id');
 
         $query -> where('c.catid ='.$catid);
         $query -> order($this -> state -> get('list.groupname','g.name'));
@@ -439,8 +439,8 @@ class ArticlesModel extends ListModel
         $query	= $db->getQuery(true);
 
         $query -> select('xc.*');
-        $query -> from('#__tz_portfolio_plus_content AS c');
-        $query -> join('LEFT','#__tz_portfolio_plus_field_content_map AS xc ON c.id = xc.contentid');
+        $query -> from('#__tz_portfolio_content AS c');
+        $query -> join('LEFT','#__tz_portfolio_field_content_map AS xc ON c.id = xc.contentid');
 
         $query -> where('c.id ='.$contentid);
 

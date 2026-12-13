@@ -54,7 +54,7 @@ class ArticleTable extends Table
      */
     public function __construct($db)
     {
-        parent::__construct('#__tz_portfolio_plus_content', 'id', $db);
+        parent::__construct('#__tz_portfolio_content', 'id', $db);
 
 //        JTableObserverTags::createObserver($this, array('typeAlias' => 'com_tz_portfolio.article'));
 //        JTableObserverContenthistory::createObserver($this, array('typeAlias' => 'com_tz_portfolio.article'));
@@ -111,7 +111,7 @@ class ArticleTable extends Table
             // Build the query to get the asset id for the parent category.
             $query = $this->_db->getQuery(true)
                 ->select($this->_db->quoteName('asset_id'))
-                ->from($this->_db->quoteName('#__tz_portfolio_plus_categories'))
+                ->from($this->_db->quoteName('#__tz_portfolio_categories'))
                 ->where($this->_db->quoteName('id') . ' = ' . (int) $this->m_catid);
 
             // Get the asset id from the database.
@@ -399,7 +399,7 @@ class ArticleTable extends Table
             ->select('c.*, m.catid AS catid')
             ->from($this->_tbl.' AS c');
 
-        $query -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = c.id AND m.main = 1');
+        $query -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.contentid = c.id AND m.main = 1');
 
         $fields = array_keys($this->getProperties());
         foreach ($keys as $field => $value)
@@ -468,7 +468,7 @@ class ArticleTable extends Table
         $query = $this->_db->getQuery(true)
             ->select(implode(',', $tbl_keys) . ', c.ordering, m.catid')
             ->from($this->_tbl.' AS c')
-            ->join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = c.id')
+            ->join('INNER', '#__tz_portfolio_content_category_map AS m ON m.contentid = c.id')
             ->where('c.ordering >= 0')
             ->where('m.main = 1')
             ->order('c.ordering');

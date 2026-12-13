@@ -710,7 +710,7 @@ class AddonModel extends AdminModel implements WorkflowModelInterface
             $db     = $this -> getDatabase();
             $query  = $db->getQuery(true)
                 ->select($db->quoteName('element'))
-                ->from($db->quoteName('#__tz_portfolio_plus_extensions'))
+                ->from($db->quoteName('#__tz_portfolio_extensions'))
                 ->where($db->quoteName('type') . ' = ' . $db->quote($this -> type))
                 ->where($db->quoteName('folder') . ' = ' . $db->quote($folder));
             $db->setQuery($query);

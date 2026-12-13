@@ -123,8 +123,8 @@ class GroupsModel extends ListModel
 
         $subQuery   = $db -> getQuery(true);
         $subQuery -> select('COUNT(DISTINCT f.id)');
-        $subQuery -> from('#__tz_portfolio_plus_fields AS f');
-        $subQuery -> join('INNER', '#__tz_portfolio_plus_field_fieldgroup_map AS m ON m.fieldsid = f.id');
+        $subQuery -> from('#__tz_portfolio_fields AS f');
+        $subQuery -> join('INNER', '#__tz_portfolio_field_fieldgroup_map AS m ON m.fieldsid = f.id');
         $subQuery -> where('g.id = m.groupid');
         $query->select(
             $this->getState(
@@ -135,7 +135,7 @@ class GroupsModel extends ListModel
 
         $query -> select('('.(string) $subQuery.') AS total');
 
-        $query -> from('#__tz_portfolio_plus_fieldgroups AS g');
+        $query -> from('#__tz_portfolio_fieldgroups AS g');
 
         // Join over the users for the checked out user.
         $query-> select('uc.name AS editor')
@@ -257,8 +257,8 @@ class GroupsModel extends ListModel
         $query  = $db -> getQuery(true);
 
         $query -> select('g.*,x.fieldsid');
-        $query -> from($db -> quoteName('#__tz_portfolio_plus_fieldgroups').' AS g');
-        $query -> join('INNER',$db -> quoteName('#__tz_portfolio_plus_field_fieldgroup_map').' AS x ON x.groupid=g.id');
+        $query -> from($db -> quoteName('#__tz_portfolio_fieldgroups').' AS g');
+        $query -> join('INNER',$db -> quoteName('#__tz_portfolio_field_fieldgroup_map').' AS x ON x.groupid=g.id');
         $query -> order('x.fieldsid ASC');
         $db -> setQuery($query);
 
@@ -298,8 +298,8 @@ class GroupsModel extends ListModel
         $query  = $db -> getQuery(true);
 
         $query -> select('g.*,x.fieldsid');
-        $query -> from($db -> quoteName('#__tz_portfolio_plus_fieldgroups').' AS g');
-        $query -> join('INNER',$db -> quoteName('#__tz_portfolio_plus_field_fieldgroup_map').' AS x ON x.groupid=g.id');
+        $query -> from($db -> quoteName('#__tz_portfolio_fieldgroups').' AS g');
+        $query -> join('INNER',$db -> quoteName('#__tz_portfolio_field_fieldgroup_map').' AS x ON x.groupid=g.id');
         $query -> order('x.fieldsid ASC');
         $db -> setQuery($query);
 

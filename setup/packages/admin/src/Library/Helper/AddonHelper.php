@@ -388,7 +388,7 @@ class AddonHelper extends PluginHelper
             $db     = Factory::getContainer()->get(DatabaseInterface::class);
             $query  = $db->getQuery(true)
                 ->select('id, folder AS type, element AS name, params, manifest_cache, asset_id')
-                ->from('#__tz_portfolio_plus_extensions')
+                ->from('#__tz_portfolio_extensions')
                 ->where('(type =' . $db->quote('tz_portfolio-addon').' OR type =  '.
                     $db -> quote('tz_portfolio_plus-plugin').')')
                 ->where('access IN(' . $levels.')')

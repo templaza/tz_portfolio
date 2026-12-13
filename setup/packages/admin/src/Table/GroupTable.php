@@ -32,7 +32,7 @@ use Joomla\CMS\Table\Table;
 class GroupTable extends Table
 {
     function __construct(&$db) {
-        parent::__construct('#__tz_portfolio_plus_fieldgroups','id',$db);
+        parent::__construct('#__tz_portfolio_fieldgroups','id',$db);
     }
     protected function _getAssetName()
     {

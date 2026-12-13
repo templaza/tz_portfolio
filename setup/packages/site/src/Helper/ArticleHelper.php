@@ -46,9 +46,9 @@ class ArticleHelper{
                 $db     = Factory::getContainer()->get(DatabaseInterface::class);
                 $query  = $db->getQuery(true);
                 $query  -> select('article.*, m.catid');
-                $query  -> from('#__tz_portfolio_plus_content AS article');
-                $query  -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = article.id');
-                $query  -> join('LEFT', '#__tz_portfolio_plus_categories AS c ON c.id = m.catid');
+                $query  -> from('#__tz_portfolio_content AS article');
+                $query  -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.contentid = article.id');
+                $query  -> join('LEFT', '#__tz_portfolio_categories AS c ON c.id = m.catid');
                 $query  -> where('article.id = ' . $article_id);
                 $query  -> where('m.main = 1');
                 $db     -> setQuery($query);
@@ -79,11 +79,11 @@ class ArticleHelper{
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
         $query  = $db -> getQuery(true);
         $query -> select('DISTINCT ASCII(SUBSTR(LOWER(c.title),1,1)) AS letterKey');
-        $query -> from('#__tz_portfolio_plus_content AS c');
-        $query -> join('LEFT', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = c.id');
-        $query -> join('LEFT', '#__tz_portfolio_plus_categories AS cc ON cc.id=m.catid');
-        $query -> join('LEFT', '#__tz_portfolio_plus_tag_content_map AS x ON x.contentid=c.id');
-        $query -> join('LEFT', '#__tz_portfolio_plus_tags AS t ON t.id=x.tagsid');
+        $query -> from('#__tz_portfolio_content AS c');
+        $query -> join('LEFT', '#__tz_portfolio_content_category_map AS m ON m.contentid = c.id');
+        $query -> join('LEFT', '#__tz_portfolio_categories AS cc ON cc.id=m.catid');
+        $query -> join('LEFT', '#__tz_portfolio_tag_content_map AS x ON x.contentid=c.id');
+        $query -> join('LEFT', '#__tz_portfolio_tags AS t ON t.id=x.tagsid');
         $query -> join('LEFT', '#__users AS u ON c.created_by=u.id');
 
         $query -> where('c.state=1');
@@ -157,9 +157,9 @@ class ArticleHelper{
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
         $query  = $db->getQuery(true);
         $query  -> select('COUNT(article.id)');
-        $query  -> from('#__tz_portfolio_plus_content AS article');
-        $query  -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = article.id');
-        $query  -> join('LEFT', '#__tz_portfolio_plus_categories AS c ON c.id = m.catid');
+        $query  -> from('#__tz_portfolio_content AS article');
+        $query  -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.contentid = article.id');
+        $query  -> join('LEFT', '#__tz_portfolio_categories AS c ON c.id = m.catid');
         $query  -> join('INNER', '#__users AS ua ON ua.id = article.created_by');
 
         $query -> where('article.created_by ='.$authorId);

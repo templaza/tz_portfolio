@@ -652,7 +652,7 @@ abstract class RouteHelper
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true)
             ->select('id')
-            ->from('#__tz_portfolio_plus_categories')
+            ->from('#__tz_portfolio_categories')
             -> where('extension = '.$db -> quote("com_tz_portfolio_plus"))
             -> where('published = 1');
 

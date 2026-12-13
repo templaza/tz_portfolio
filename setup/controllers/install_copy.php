@@ -111,13 +111,6 @@ class TZ_PortfolioSetupControllerInstall_Copy extends TZ_PortfolioSetupControlle
             $totalFolders++;
         }
 
-        // Replace uninstall sql of TZ Portfolio Plus
-        $tzplusPath = JPATH_ADMINISTRATOR.'/components/com_tz_portfolio_plus';
-        if(file_exists($tzplusPath.'/tz_portfolio_plus.xml')
-            && $type == 'admin'){
-            File::write($tzplusPath.'/install/uninstall.sql', '');
-        }
-
         $result = $this->getResultObj(Text::sprintf('COM_TZ_PORTFOLIO_SETUP_COPY_FILES_SUCCESS', $totalFiles, $totalFolders), true);
 
         return $this->output($result);

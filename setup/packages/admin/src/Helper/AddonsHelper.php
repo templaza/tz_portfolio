@@ -45,7 +45,7 @@ class AddonsHelper{
 
         $query = $db->getQuery(true)
             ->select('DISTINCT(folder) AS value, folder AS text')
-            ->from('#__tz_portfolio_plus_extensions')
+            ->from('#__tz_portfolio_extensions')
             ->where('(type =' . $db->quote('tz_portfolio-addon').' OR type =  '.
                 $db -> quote('tz_portfolio_plus-plugin').')')
             ->order('folder');
@@ -77,7 +77,7 @@ class AddonsHelper{
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
         $query  = $db -> getQuery(true);
         $query -> select('e.*');
-        $query -> from($db -> quoteName('#__tz_portfolio_plus_extensions').' AS e');
+        $query -> from($db -> quoteName('#__tz_portfolio_extensions').' AS e');
 
         $query -> where('(type =' . $db->quote('tz_portfolio-addon').' OR type =  '.
             $db -> quote('tz_portfolio_plus-plugin').')');
@@ -123,7 +123,7 @@ class AddonsHelper{
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
         $query  = $db -> getQuery(true);
         $query -> select('COUNT(e.id)');
-        $query -> from($db -> quoteName('#__tz_portfolio_plus_extensions').' AS e');
+        $query -> from($db -> quoteName('#__tz_portfolio_extensions').' AS e');
 
         $query -> where('(type =' . $db->quote('tz_portfolio-addon').' OR type =  '.
             $db -> quote('tz_portfolio_plus-plugin').')');

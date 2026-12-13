@@ -125,7 +125,7 @@ class StylesModel extends ListModel
         $db     = $this -> getDatabase();
         $query  = $db -> getQuery(true);
         $query -> select('t.*');
-        $query -> from($db -> quoteName('#__tz_portfolio_plus_extensions').' AS t');
+        $query -> from($db -> quoteName('#__tz_portfolio_extensions').' AS t');
 
         $query -> where('type = '.$db -> quote('tz_portfolio-style'));
 

@@ -31,7 +31,7 @@ defined('_JEXEC') or die;
 class FieldGroupMapTable extends Table
 {
     public function __construct(&$db) {
-        parent::__construct('#__tz_portfolio_plus_field_fieldgroup_map','id',$db);
+        parent::__construct('#__tz_portfolio_field_fieldgroup_map','id',$db);
     }
     
 }
