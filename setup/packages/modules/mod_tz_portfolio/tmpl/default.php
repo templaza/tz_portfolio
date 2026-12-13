@@ -107,8 +107,22 @@ echo $moduleclass_sfx;?>">
             </div>
         <?php endif?>
 
-        <div id="js-mod-tp-portfolio<?php echo $module->id?>" class="uk-child-width-1-2 uk-child-width-1-3@m uk-margin-medium-top" data-uk-grid="<?php
-        echo $params -> get('enable_masonry', 1)?' masonry: '.$params -> get('masonry_layout', 'pack'):'';?>">
+        <?php
+        // Responsive columns (UIkit child width): base size, then @s, @m, @l, @xl; "inherit" keeps the smaller size.
+        $gridClass  = array('uk-margin-medium-top');
+        foreach(array('xs' => 1, 's' => 2, 'm' => 3, 'l' => 'inherit', 'xl' => 'inherit') as $size => $default){
+            $columns    = (int) $params -> get('column_'.$size, $default);
+            if($columns >= 1 && $columns <= 6){
+                $gridClass[]    = 'uk-child-width-1-'.$columns.($size != 'xs'?'@'.$size:'');
+            }
+        }
+        $gap    = $params -> get('column_gap', 'default');
+        if(in_array($gap, array('small', 'medium', 'large', 'collapse'))){
+            $gridClass[]    = 'uk-grid-'.$gap;
+        }
+        ?>
+        <div id="js-mod-tp-portfolio<?php echo $module->id?>" class="<?php echo implode(' ', $gridClass); ?>" data-uk-grid="<?php
+        echo $params -> get('enable_masonry', 1)?' masonry: '.htmlspecialchars($params -> get('masonry_layout', 'pack'), ENT_QUOTES):'';?>">
             <?php foreach ($list as $i => $item) : ?>
                 <?php
                 $cat_filter    = array();
