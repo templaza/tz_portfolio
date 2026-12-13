@@ -43,6 +43,8 @@ use Joomla\Registry\Registry;
 use Joomla\Utilities\ArrayHelper;
 use Joomla\CMS\MVC\Model\ListModel;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\ACLHelper;
+use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\CategoriesHelper as AdminCategoriesHelper;
+use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\TagsHelper as AdminTagsHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\CategoriesHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\ExtraFieldsFrontHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\QueryHelper;
@@ -209,11 +211,10 @@ class FormModel extends \TemPlaza\Component\TZ_Portfolio\Administrator\Model\Art
         if (!empty($itemId))
         {
             $value -> tags   = null;
-            $tags   = TagHelper::getTagsByArticleId($itemId);
+            // The tag field expects an array of tag ids.
+            $tags   = AdminTagsHelper::getTagsByArticleId($itemId);
             if($tags && count($tags)) {
-                $tags = ArrayHelper::getColumn($tags, 'id');
-                $tags = implode(',', $tags);
-                $value->tags = $tags;
+                $value->tags = ArrayHelper::getColumn($tags, 'id');
             }
         }
 
@@ -230,7 +231,8 @@ class FormModel extends \TemPlaza\Component\TZ_Portfolio\Administrator\Model\Art
         if (empty($data))
         {
             $data               = $this->getItem();
-            if($second_categories  = CategoriesHelper::getCategoriesByArticleId($data -> id, 0)) {
+            // Use the admin helper: its second argument selects the main (true) or the secondary (false) categories.
+            if($second_categories  = AdminCategoriesHelper::getCategoriesByArticleId($data -> id, false)) {
                 if (is_array($second_categories)) {
                     $catids = ArrayHelper::getColumn($second_categories, 'id');
                 } else {
@@ -240,9 +242,10 @@ class FormModel extends \TemPlaza\Component\TZ_Portfolio\Administrator\Model\Art
                 $data->set('second_catid', $catids);
             }
 
-            if($main_category      = CategoriesHelper::getCategoriesByArticleId($data -> id, 1)) {
+            if($main_category      = AdminCategoriesHelper::getCategoriesByArticleId($data -> id, true)) {
                 if (is_array($main_category)) {
                     $catid = ArrayHelper::getColumn($main_category, 'id');
+                    $catid = $catid ? (int) reset($catid) : 0;
                 } else {
                     $catid = $main_category->id;
                 }

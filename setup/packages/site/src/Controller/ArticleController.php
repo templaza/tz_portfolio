@@ -34,6 +34,7 @@ use Joomla\CMS\Response\JsonResponse;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use TemPlaza\Component\TZ_Portfolio\Site\Model\PortfolioModel;
+use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\ACLHelper;
 
 // no direct access
 defined('_JEXEC') or die;
@@ -42,6 +43,33 @@ class ArticleController extends FormController
 {
     protected $view_item = 'form';
     protected $view_list = 'portfolio';
+
+    public function __construct($config = array(), $factory = null, $app = null, $input = null, $formFactory = null)
+    {
+        parent::__construct($config, $factory, $app, $input, $formFactory);
+
+        // The form's "Save Draft" and "Reject" buttons post these tasks: save them like "save",
+        // the model sets the state from the task.
+        $this->registerTask('draft', 'save');
+        $this->registerTask('reject', 'save');
+    }
+
+    /**
+     * Only users who can approve may reject an article.
+     */
+    protected function allowSave($data, $key = 'id')
+    {
+        if ($this->getTask() == 'reject') {
+            $recordId = isset($data[$key]) ? (int) $data[$key] : 0;
+            $record   = $this->getModel()->getItem($recordId);
+
+            if (!ACLHelper::allowApprove($record)) {
+                return false;
+            }
+        }
+
+        return parent::allowSave($data, $key);
+    }
 
     /**
      * Method to add a new record.
