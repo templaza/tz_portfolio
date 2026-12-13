@@ -32,7 +32,7 @@ if ($options)
         <label class="group-label"><?php echo $this->getTitle(); ?></label>
     <?php
         }
-        echo JHtml::_('select.genericlist', $options, $this->getSearchName(), $this->getAttribute(null, null, "searchinput"), 'value', 'text', $value, $this->getSearchId());
+        echo \Joomla\CMS\HTML\HTMLHelper::_('select.genericlist', $options, $this->getSearchName(), $this->getAttribute(null, null, "searchinput"), 'value', 'text', $value, $this->getSearchId());
     }else{
 ?>
     <fieldset id="<?php echo $this -> getSearchId();?>" class="<?php echo ($params -> get('search_type', 'dropdownlist') == 'checkbox')?'checkboxes':'radio';?> <?php echo $this -> getInputClass();?>">
@@ -43,7 +43,7 @@ if ($options)
             <?php foreach ($options AS $key => $option){
                 if ($option->text == strtoupper($option->text))
                 {
-                    $text = JText::_($option->text);
+                    $text = \Joomla\CMS\Language\Text::_($option->text);
                 }
                 else
                 {

@@ -29,7 +29,7 @@ if($tag = $this -> tagAbout){
 ?>
 <div class="tpp-tag-about">
     <?php if($params -> get('show_tag_title_heading', 1)){?>
-        <span class="h2"><?php echo JText::sprintf('COM_TZ_PORTFOLIO_TAG_HEADING', ''); ?></span>
+        <span class="h2"><?php echo \Joomla\CMS\Language\Text::sprintf('COM_TZ_PORTFOLIO_TAG_HEADING', ''); ?></span>
         <h2 class="title"><?php echo '#'.$tag -> title; ?></h2>
     <?php } ?>
 </div>

@@ -132,7 +132,7 @@ class TPAdminController extends AdminController {
     public function publish()
     {
         // Check for request forgeries
-        JSession::checkToken() or jexit(Text::_('JINVALID_TOKEN'));
+        \Joomla\CMS\Session\Session::checkToken() or jexit(Text::_('JINVALID_TOKEN'));
 
         // Get items to publish from the request.
         $cid = Factory::getApplication()->input->get('cid', array(), 'array');

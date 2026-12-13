@@ -45,14 +45,14 @@ class PlgTZ_Portfolio_PlusMediaTypeImage extends TZ_Portfolio_PlusPlugin
                                 if (file_exists(JPATH_BASE.'/'.$image_url)) {
                                     $image_properties =   getimagesize(JPATH_BASE.'/'.$image_url);
                                 }
-                                $image->url = JURI::base(true) .'/'. $image_url;
+                                $image->url = \Joomla\CMS\Uri\Uri::base(true) .'/'. $image_url;
                             }
 
                             if (isset($image->url_detail) && !empty($image->url_detail)) {
                                 $image_url_ext = File::getExt($image->url_detail);
                                 $image_url = str_replace('.' . $image_url_ext, '_' . $size . '.'
                                     . $image_url_ext, $image->url_detail);
-                                $image->url_detail = JURI::base(true) . '/' . $image_url;
+                                $image->url_detail = \Joomla\CMS\Uri\Uri::base(true) . '/' . $image_url;
                             }
                         }
                     }

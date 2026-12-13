@@ -65,7 +65,7 @@ if ($options)
             <?php
             if ($optText == strtoupper($optText))
             {
-                $text = JText::_($optText);
+                $text = \Joomla\CMS\Language\Text::_($optText);
             }
             else
             {

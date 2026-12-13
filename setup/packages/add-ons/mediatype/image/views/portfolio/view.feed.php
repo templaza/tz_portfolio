@@ -52,14 +52,14 @@ class PlgTZ_Portfolio_PlusMediaTypeImageViewPortfolio extends JViewLegacy
                         $title = $this->escape($item->title);
                         $title = html_entity_decode($title, ENT_COMPAT, 'UTF-8');
 
-                        $link = JRoute::_(TZ_Portfolio_PlusHelperRoute::getArticleRoute($item -> slug, $item -> catid, true, -1));
+                        $link = \Joomla\CMS\Router\Route::_(TZ_Portfolio_PlusHelperRoute::getArticleRoute($item -> slug, $item -> catid, true, -1));
 
                         if($size = $params -> get('mt_image_feed_size','o')){
                             if(isset($image -> url) && !empty($image -> url)) {
                                 $image_url_ext          = File::getExt($image->url);
                                 $image_url              = str_replace('.' . $image_url_ext, '_' . $size . '.'
                                     . $image_url_ext, $image->url);
-                                $image -> url = JURI::root().$image_url;
+                                $image -> url = \Joomla\CMS\Uri\Uri::root().$image_url;
                                 echo '<a href="'.$link.'"><img src="'.$image -> url.'" alt="'.$title.'"/></a>';
                             }
                         }

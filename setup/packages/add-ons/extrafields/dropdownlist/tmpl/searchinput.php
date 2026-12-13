@@ -46,7 +46,7 @@ if ($options):
             <?php foreach ($options AS $key => $option){
                 if ($option->text == strtoupper($option->text))
                 {
-                    $text = JText::_($option->text);
+                    $text = \Joomla\CMS\Language\Text::_($option->text);
                 }
                 else
                 {

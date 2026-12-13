@@ -77,7 +77,7 @@ $params		= $this->item->params;
 							break;
 						case 3:
 							// open in a modal window
-							JHtml::_('behavior.modal', 'a.modal'); ?>
+							\Joomla\CMS\HTML\HTMLHelper::_('behavior.modal', 'a.modal'); ?>
 							<a class="modal" href="<?php echo htmlspecialchars($link); ?>"  rel="{handler: 'iframe', size: {x:600, y:600}}">
 								<?php echo htmlspecialchars($label) . ' </a>';
 							break;

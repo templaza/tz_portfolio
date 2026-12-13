@@ -158,6 +158,7 @@ class ExtraFieldCommon implements BootableExtensionInterface,
             $app    = Factory::getApplication();
             if(isset($field -> id)) {
                 $this -> id = $field->id;
+                $this->fieldvalue_column = 'field_values_' . (int) $this->id . '.value';
                 $this -> name = $this -> formcontrol.'['.$this -> group.'][' . $this->id . ']';
                 if($this -> multiple){
                     $this -> name   .= '[]';
@@ -470,7 +471,7 @@ class ExtraFieldCommon implements BootableExtensionInterface,
                             $src    = $match[2];
                             if(!preg_match('/^^(http|https):\/\//',$src) && !preg_match('/^\//',$src)) {
                                 $desc = preg_replace('/(<img\s[^>]*?src\s*=\s*[\'\"])([^\'\"]*?)([\'\"][^>]*?>)/'
-                                    , '$1' . JUri::root() . '$2$3', $desc);
+                                    , '$1' . \Joomla\CMS\Uri\Uri::root() . '$2$3', $desc);
                             }
                         }
                     }
@@ -1243,7 +1244,7 @@ class ExtraFieldCommon implements BootableExtensionInterface,
 
         if (is_string($search))
         {
-            $where[] = $this->fieldvalue_column . ' LIKE "%' . $db->escape($search, true) . '%"';
+            $where[] = $this->fieldvalue_column . ' LIKE ' . $db->quote('%' . $db->escape($search, true) . '%', false);
         }elseif(is_array($search) && count($search)){
             $_where = array();
             foreach ($search AS $value)

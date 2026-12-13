@@ -43,7 +43,7 @@ if($item = $this -> item):
 
         <!--        <div class="uk-card-header">-->
         <?php if ($params -> get('access-edit')){ ?>
-            <div class="uk-float-right"><?php echo HTMLHelper::_('icon.edit', $item, $params); ?></div>
+            <div class="uk-float-right"><?php echo HTMLHelper::_('tpicon.edit', $item, $params); ?></div>
         <?php } ?>
 
         <?php if($params -> get('show_date_title',1)){ ?>

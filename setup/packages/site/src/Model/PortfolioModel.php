@@ -843,7 +843,7 @@ class PortfolioModel extends ListModel
             require_once(JPATH_COMPONENT_ADMINISTRATOR.DIRECTORY_SEPARATOR.'libraries'
                 .DIRECTORY_SEPARATOR.'phpclass'.DIRECTORY_SEPARATOR.'readfile.php');
 
-            $params     = JComponentHelper::getParams('com_tz_portfolio');
+            $params     = \Joomla\CMS\Component\ComponentHelper::getParams('com_tz_portfolio');
 
             $Itemid     = $input -> getInt('Itemid');
 
@@ -859,7 +859,7 @@ class PortfolioModel extends ListModel
             if(is_array($data) && count($data)){
                 foreach($data as $i => &$contentUrl){
                     if(!preg_match('/http\:\/\//i',$contentUrl)){
-                        $uri    = JUri::getInstance();
+                        $uri    = \Joomla\CMS\Uri\Uri::getInstance();
                         $contentUrl    = $uri -> getScheme().'://'.$uri -> getHost().$contentUrl;
                     }
 
