@@ -18,7 +18,6 @@ $tp-meta-selectors: '.tpp-item-created-by, .tpp-item-category, .tpp-item-parent-
   --tp-surface: #f8fafc;
   --tp-radius: 16px;
   --tp-radius-sm: 10px;
-  --tp-measure: 72ch;
 
   color: var(--tp-text);
   font-size: 1.0625rem;
@@ -240,7 +239,6 @@ $tp-meta-selectors: '.tpp-item-created-by, .tpp-item-category, .tpp-item-parent-
   /* ---------- Intro text (lead) ---------- */
   .tpp-item-introtext,
   #tp-portfolio-template-introtext {
-    max-width: var(--tp-measure);
     margin-top: 1.5rem;
 
     p {
@@ -257,7 +255,6 @@ $tp-meta-selectors: '.tpp-item-created-by, .tpp-item-category, .tpp-item-parent-
   /* ---------- Full text: comfortable reading typography ---------- */
   .tpp-item-fulltext,
   #tp-portfolio-template-fulltext {
-    max-width: var(--tp-measure);
     margin-top: 1.5rem;
 
     > * + *,
