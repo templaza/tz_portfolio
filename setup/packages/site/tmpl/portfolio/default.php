@@ -28,7 +28,7 @@ use Joomla\CMS\Language\Text;
 
 $params = &$this -> params;
 ?>
-<div id="portfolio" class="tp-portfolio<?php echo $this->pageclass_sfx;?>">
+<div id="portfolio" class="tp-portfolio <?php echo $this->pageclass_sfx;?>">
     <?php if ($params->get('show_page_heading', 1)){ ?>
         <h1 class="page-heading">
             <?php echo $this->escape($params->get('page_heading')); ?>

@@ -694,12 +694,9 @@
    Without JavaScript the grid stays a regular grid. */
 .tp-grid[data-tp-masonry].tp-masonry--ready {
   grid-auto-rows: 1px;
+  grid-auto-flow: row dense; /* "next": an item set to a column goes to the first free space in it */
   row-gap: 0;
   align-items: start;
-}
-
-.tp-grid[data-tp-masonry=pack].tp-masonry--ready {
-  grid-auto-flow: row dense;
 }
 
 /* Items shown by the filter or added by "load more" */

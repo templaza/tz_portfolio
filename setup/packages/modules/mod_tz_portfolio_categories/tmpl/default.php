@@ -25,6 +25,8 @@ use Joomla\CMS\Uri\Uri;
 if ($list):
 
     $moduleclass_sfx    = htmlspecialchars($params->get('moduleclass_sfx', ''), ENT_COMPAT, 'UTF-8');
+    // Ids carry the module id so two Categories modules on one page do not toggle each other
+    $idPrefix           = 'category-' . (int) $module->id . '-';
     ?>
     <div class="category-menu<?php echo $moduleclass_sfx;?>">
         <?php $i = 0; ?>
@@ -63,8 +65,8 @@ if ($list):
             <?php elseif ($subLevel > 0): ?>
                 <div class="item level<?php echo $item->level - 1; ?> haschild">
                     <div class="tp-tree__node">
-                        <button type="button" id="category-btn-<?php echo $item->id; ?>" class="tp-toggle"
-                                data-tp-toggle="#category-<?php echo $item->id; ?>" aria-controls="category-<?php echo $item->id; ?>"
+                        <button type="button" id="<?php echo $idPrefix . 'btn-' . $item->id; ?>" class="tp-toggle"
+                                data-tp-toggle="#<?php echo $idPrefix . $item->id; ?>" aria-controls="<?php echo $idPrefix . $item->id; ?>"
                                 aria-expanded="false" aria-label="<?php echo htmlspecialchars($item->title, ENT_QUOTES, 'UTF-8'); ?>"></button>
 
                         <?php if ($params->get('show_image', 1) && $item->images) {
@@ -82,7 +84,7 @@ if ($list):
                             echo '<div class="tz_desc">' . $item->description . '</div>';
                         } ?>
 
-                        <div class="sub-menu-category sub-menu-category-<?php echo $subLevel; ?> tp-tree__children" id="category-<?php echo $item->id; ?>" hidden>
+                        <div class="sub-menu-category sub-menu-category-<?php echo $subLevel; ?> tp-tree__children" id="<?php echo $idPrefix . $item->id; ?>" hidden>
             <?php elseif ($subLevel < 0): ?>
                 <div class="item level<?php echo $item->level - 1; ?>">
                     <?php if ($params->get('show_image', 1) && $item->images) {

@@ -32,7 +32,7 @@ if($advfilter):
         if(isset($group -> fields) && $group -> fields){
             if($params -> get('show_group_title', 0)){
                 echo \Joomla\CMS\HTML\HTMLHelper::_('bootstrap.addTab', 'tz-filter-'.$module -> id, 'tz-filter-group-'.$group -> id, $group -> name);
-                echo '<div class="row py-3">';
+                echo '<div class="tp-row tp-gap-' . $gutter . ' py-3">';
             }
             foreach($group -> fields as $field){
                 if($searchinput = $field -> getSearchInput()){ ?>

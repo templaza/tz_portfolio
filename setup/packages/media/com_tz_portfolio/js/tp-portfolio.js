@@ -28,15 +28,24 @@
         if (!grid || !grid.classList.contains('tp-masonry--ready')) {
             return;
         }
-        var gap = parseFloat(window.getComputedStyle(grid).columnGap) || 0;
-        Array.prototype.forEach.call(grid.children, function (item) {
-            if (item.hidden) {
-                return;
-            }
-            // offsetHeight ignores transforms, so an item that is still
-            // running the tp-anim-in scale is measured at its real height
-            var height = item.offsetHeight;
-            item.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil(height + gap));
+        var style = window.getComputedStyle(grid);
+        var gap = parseFloat(style.columnGap) || 0;
+        // "next" puts item n in column n mod columns, like UIkit's masonry: next.
+        // "pack" leaves the column to the grid, which picks the shortest one.
+        var next = grid.getAttribute('data-tp-masonry') === 'next';
+        var columns = next ? Math.max(1, style.gridTemplateColumns.split(' ').length) : 0;
+        var items = Array.prototype.filter.call(grid.children, function (item) {
+            return !item.hidden;
+        });
+        // Read every height before writing any span, so the grid is laid
+        // out once and not once per item. offsetHeight ignores transforms,
+        // so an item still running the tp-anim-in scale gets its real height.
+        var heights = items.map(function (item) {
+            return item.offsetHeight;
+        });
+        items.forEach(function (item, i) {
+            item.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil(heights[i] + gap));
+            item.style.gridColumnStart = next ? String(i % columns + 1) : '';
         });
         // The last row has no gap below it
         grid.style.marginBottom = (-gap) + 'px';
