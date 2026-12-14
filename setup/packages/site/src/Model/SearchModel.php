@@ -133,6 +133,11 @@ class SearchModel extends ListModel
 
             $query->from($db->quoteName('#__tz_portfolio_content') . ' AS c');
 
+            // The order "front" sorts by the ordering of the featured articles, which needs their table
+            if($params -> get('orderby_sec') == 'front'){
+                $query -> join('LEFT', '#__tz_portfolio_content_featured_map AS fp ON fp.content_id = c.id');
+            }
+
             $query->join('INNER', $db->quoteName('#__tz_portfolio_content_category_map') . ' AS m ON m.contentid=c.id');
             $query->join('LEFT', $db->quoteName('#__tz_portfolio_categories') . ' AS cc ON cc.id=m.catid');
             $query->join('LEFT', $db->quoteName('#__tz_portfolio_tag_content_map') . ' AS x ON x.contentid=c.id');
