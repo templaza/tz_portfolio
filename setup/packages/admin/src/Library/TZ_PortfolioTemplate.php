@@ -146,7 +146,7 @@ class TZ_PortfolioTemplate {
                     . $tplparams->get('layout', 'default'));
             }else{
                 $template->home_path = Path::clean(COM_TZ_PORTFOLIO_STYLE_PATH . '/'
-                    . $home->template . '/html/com_tz_portfolio'
+                    . $home->template . '/html/'.COM_TZ_PORTFOLIO.'/'
                     . $home -> params->get('layout', 'default'));
 
                 // Create Joomla Template Path for TZ Portfolio Style

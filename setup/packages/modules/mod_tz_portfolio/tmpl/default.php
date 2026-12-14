@@ -137,7 +137,7 @@ echo $moduleclass_sfx;?>">
                 ?>
 
             <div data-filter-category="<?php echo implode(' ',$cat_filter); ?>" data-name="<?php
-            echo $item -> title;?>" data-date="<?php echo strtotime($item -> created);
+            echo htmlspecialchars($item -> title, ENT_QUOTES, 'UTF-8');?>" data-date="<?php echo strtotime($item -> created);
             ?>" data-hits="<?php echo (int) $item -> hits; ?>"<?php
             echo !empty($tag_filter)?' data-filter-tag="'.implode(' ',$tag_filter).'"':''?> data-tp-id="<?php echo $item -> id; ?>">
                 <div class="tp-card">
