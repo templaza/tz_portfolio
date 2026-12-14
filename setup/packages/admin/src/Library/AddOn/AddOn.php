@@ -367,6 +367,17 @@ class AddOn extends CMSPlugin implements
                         $formFile = $path;
                     }
 
+                    // Options the add-on adds to the menu item of a view: admin/forms/menus/<view>.xml,
+                    // or <view>_<layout>.xml for another layout. The views/<view>/tmpl folders above are
+                    // the old location.
+                    $menuForm   = Path::clean($base . '/admin/forms/menus/'
+                        . preg_replace('/[^a-z0-9_]/i', '', $view . ($layout != 'default' ? '_' . $layout : '')) . '.xml');
+
+                    if (is_file($menuForm))
+                    {
+                        $formFile = $menuForm;
+                    }
+
                     // Get addon view xml with don't views of core
                     if($args['view'] == 'addon' && isset($args['addon_view'])) {
                         $addonView   = $args['addon_view'];
@@ -463,29 +474,12 @@ class AddOn extends CMSPlugin implements
 //                }
             }
 
-            // Load addon config for module from addon
-            // Get the modules if this addon support.
-            if (is_dir($base)) {
-                $folders = Folder::folders($base, '^module[s]?$', false, true);
-            }
-
-            $path = '';
-
-            if (!empty($folders[0]))
-            {
-                $path = $folders[0];
-            }
-
-            if (is_dir($path))
-            {
-                $modules    = Folder::folders($path);
-            }
-            else
-            {
+            // Load addon config for module from addon: admin/forms/modules/<module>.xml. The modules/<module>
+            // folders are the old location; an add-on does not need them any more.
+            if (empty($module_name)) {
                 return false;
             }
 
-            // Load config.xml file from modules in this addon
             $tplFolders = array(
                 $base . '/admin/forms/modules',
                 $base . '/admin/forms/module',

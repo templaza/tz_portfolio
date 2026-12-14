@@ -1199,7 +1199,9 @@ class ExtraFieldCommon implements BootableExtensionInterface,
         }
 
         $this->setVariable('defaultValue', $defaultValue);
-        $this -> setAttribute('value', $defaultValue, 'search');
+        // The value comes from the request: escape it before it becomes an HTML attribute
+        $this -> setAttribute('value', is_string($defaultValue)
+            ? htmlspecialchars($defaultValue, ENT_COMPAT, 'UTF-8') : $defaultValue, 'search');
 
         $value      = !is_null($defaultValue) ? $defaultValue : $this->value;
         if($this -> multiple){
@@ -1217,7 +1219,7 @@ class ExtraFieldCommon implements BootableExtensionInterface,
             return $html;
         }
 
-        $html   = '<label class="form-label">'.$this -> getTitle().'</label>';
+        $html   = '<label class="form-label">'.htmlspecialchars((string) $this -> getTitle(), ENT_COMPAT, 'UTF-8').'</label>';
 
         $this -> setAttribute('class', 'form-control', 'search');
 
@@ -1276,15 +1278,19 @@ class ExtraFieldCommon implements BootableExtensionInterface,
         $path       = Path::clean(COM_TZ_PORTFOLIO_ADDON_PATH.'/'.$this -> group.'/'.$this -> type );
         $viewName   = str_replace('com_tz_portfolio.', '', $name);
 
+        Form::addFormPath($path . '/admin/forms');
         Form::addFormPath($path . '/admin/models/forms');
         Form::addFormPath($path . '/admin/model/form');
 
         if($name == 'com_tz_portfolio.article' || $name == 'com_tz_portfolio.category') {
-            $file   = Path::clean($path.'/admin/models/forms/'.$viewName.'.xml');
-            if(!file_exists($file)){
-                $file   = Path::clean($path.'/admin/models/form/'.$viewName.'.xml');
+            // admin/forms/views/<view>.xml, like the other add-ons; the two older folders still work
+            foreach(array('/admin/forms/views/', '/admin/models/forms/', '/admin/models/form/') as $folder){
+                $file   = Path::clean($path.$folder.$viewName.'.xml');
+                if(is_file($file)){
+                    $form -> loadFile($file, false);
+                    break;
+                }
             }
-            $form -> loadFile($file, false);
         }
     }
 

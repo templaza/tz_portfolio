@@ -27,6 +27,7 @@ namespace TemPlaza\Component\TZ_Portfolio\AddOn\Content\Vote\Site\Model;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use TemPlaza\Component\TZ_Portfolio\AddOn\Content\Vote\Helper\VoteHelper;
@@ -62,8 +63,13 @@ class VoteModel extends AddOnItemModel {
 
     public function save($data){
 
-        $cid            = $data['cid'];
-        $user_rating    = $data['user_rating'];
+        $cid            = (int) $data['cid'];
+        $user_rating    = (int) $data['user_rating'];
+
+        if($cid <= 0 || $user_rating < 1 || $user_rating > 5){
+            $this -> setError(Text::_('PLG_CONTENT_VOTE_INVALID_RATING'));
+            return false;
+        }
 
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
         $query	= $db -> getQuery(true);
@@ -107,7 +113,7 @@ class VoteModel extends AddOnItemModel {
         $db     = $this -> getDatabase();
         $query  = $db -> getQuery(true);
         $query -> delete('#__tz_portfolio_content_rating');
-        $query -> where('content_id='.$table -> id);
+        $query -> where('content_id = '. (int) $table -> id);
         $db -> setQuery($query);
         return $db -> execute();
     }

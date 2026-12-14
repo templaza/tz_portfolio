@@ -26,7 +26,6 @@ namespace TemPlaza\Component\TZ_Portfolio\AddOn\Mediatype\Image\Administrator\Mo
 // No direct access
 defined('_JEXEC') or die;
 
-use Akeeba\WebPush\WebPush\VAPID;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\FormFactoryInterface;
 use Joomla\CMS\Image\Image;

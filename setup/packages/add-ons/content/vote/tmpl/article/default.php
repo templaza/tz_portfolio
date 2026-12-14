@@ -51,7 +51,7 @@ if(isset($this -> item) && $this -> item){
                         itemSelector: ".rating > a",
                         votedTemplate: "<span class=\"fas fa-star\"></span>",
                         notification:{
-                            ttl: "' . $params->get('ct_vote_notice_ttl', 3000) . '"
+                            ttl: ' . (int) $params->get('ct_vote_notice_ttl', 3000) . '
                         },
                         ajaxComplete: function(result, el, ratingCount, ratingPoint){                    
                             if (result.success == true && !$.isEmptyObject(result.data)) {
@@ -80,10 +80,10 @@ if(isset($this -> item) && $this -> item){
     <span><?php echo Text::_('PLG_CONTENT_VOTE_RATING');?></span>
     <span class="content_rating js-tpp-addon-vote__article"  itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating">
         <span class="rating"><a href="javascript:void(0);"
-               data-rating-article-id="<?php echo $this -> item -> id; ?>"
+               data-rating-article-id="<?php echo (int) $this -> item -> id; ?>"
                data-rating-point="5"
-               data-rating-total="<?php echo $rating_sum; ?>"
-               data-rating-count="<?php echo $rating_count; ?>"
+               data-rating-total="<?php echo (int) $rating_sum; ?>"
+               data-rating-count="<?php echo (int) $rating_count; ?>"
                title="<?php echo Text::_('PLG_CONTENT_VOTE_VERY_GOOD');?>"
                class="rating-item far fa-star<?php echo (($count > 4)?' voted':'')?>">
                 <?php
@@ -96,10 +96,10 @@ if(isset($this -> item) && $this -> item){
                 ?>
                 <span class="fas fa-star" style="width: <?php echo round($percent);?>%"></span>
             </a><a href="javascript:void(0);"
-                   data-rating-article-id="<?php echo $this -> item -> id; ?>"
+                   data-rating-article-id="<?php echo (int) $this -> item -> id; ?>"
                    data-rating-point="4"
-                   data-rating-total="<?php echo $rating_sum; ?>"
-                   data-rating-count="<?php echo $rating_count; ?>"
+                   data-rating-total="<?php echo (int) $rating_sum; ?>"
+                   data-rating-count="<?php echo (int) $rating_count; ?>"
                    title="<?php echo Text::_('PLG_CONTENT_VOTE_GOOD');?>"
                    class="rating-item far fa-star<?php echo (($count > 3)?' voted':'')?>">
                 <?php
@@ -112,10 +112,10 @@ if(isset($this -> item) && $this -> item){
                 ?>
                 <span class="fas fa-star" style="width: <?php echo round($percent);?>%"></span>
             </a><a href="javascript:void(0);"
-                   data-rating-article-id="<?php echo $this -> item -> id; ?>"
+                   data-rating-article-id="<?php echo (int) $this -> item -> id; ?>"
                    data-rating-point="3"
-                   data-rating-total="<?php echo $rating_sum; ?>"
-                   data-rating-count="<?php echo $rating_count; ?>"
+                   data-rating-total="<?php echo (int) $rating_sum; ?>"
+                   data-rating-count="<?php echo (int) $rating_count; ?>"
                 title="<?php echo Text::_('PLG_CONTENT_VOTE_REGULAR');?>"
                 class="rating-item far fa-star<?php echo (($count > 2)?' voted':'')?>">
                 <?php
@@ -128,10 +128,10 @@ if(isset($this -> item) && $this -> item){
                 ?>
                 <span class="fas fa-star" style="width: <?php echo round($percent);?>%"></span>
             </a><a href="javascript:void(0);"
-                   data-rating-article-id="<?php echo $this -> item -> id; ?>"
+                   data-rating-article-id="<?php echo (int) $this -> item -> id; ?>"
                    data-rating-point="2"
-                   data-rating-total="<?php echo $rating_sum; ?>"
-                   data-rating-count="<?php echo $rating_count; ?>"
+                   data-rating-total="<?php echo (int) $rating_sum; ?>"
+                   data-rating-count="<?php echo (int) $rating_count; ?>"
                    title="<?php echo Text::_('PLG_CONTENT_VOTE_POOR');?>"
                    class="rating-item far fa-star<?php echo (($count > 1)?' voted':'')?>">
                 <?php
@@ -144,10 +144,10 @@ if(isset($this -> item) && $this -> item){
                 ?>
                 <span class="fas fa-star" style="width: <?php echo round($percent);?>%"></span>
             </a><a href="javascript:void(0);"
-                   data-rating-article-id="<?php echo $this -> item -> id; ?>"
+                   data-rating-article-id="<?php echo (int) $this -> item -> id; ?>"
                    data-rating-point="1"
-                   data-rating-total="<?php echo $rating_sum; ?>"
-                   data-rating-count="<?php echo $rating_count; ?>"
+                   data-rating-total="<?php echo (int) $rating_sum; ?>"
+                   data-rating-count="<?php echo (int) $rating_count; ?>"
                    title="<?php echo Text::_('PLG_CONTENT_VOTE_VERY_POOR');?>"
                    class="rating-item far fa-star<?php echo (($count > 0)?' voted':'')?>">
                 <?php
@@ -172,7 +172,7 @@ if(isset($this -> item) && $this -> item){
         <?php }?>
         <meta itemprop="worstRating" content="0" />
         <meta itemprop="bestRating" content="5" />
-        <meta itemprop="ratingValue" content="<?php echo $rating_sum;?>"/>
+        <meta itemprop="ratingValue" content="<?php echo (int) $rating_sum;?>"/>
     </span>
 </div>
 <?php }

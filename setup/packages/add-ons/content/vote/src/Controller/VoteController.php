@@ -27,6 +27,8 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Response\JsonResponse;
+use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
 use Joomla\Registry\Registry;
 use TemPlaza\Component\TZ_Portfolio\AddOn\Content\Vote\Helper\VoteHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\AddOn\AddOnController;
@@ -79,16 +81,6 @@ class VoteController extends AddOnController {
         }
         $config['base_path']    = $this->basePath;
 
-//        var_dump($name);
-//        var_dump($prefix);
-//        var_dump($this->model_prefix);
-
-//        if (empty($name)) {
-//            $name = $this->context;
-//        }
-//        var_dump($this->name);
-//        var_dump('$this->task');
-//        var_dump($this->task);
         return parent::getModel($name, $prefix, $config);
     }
     
@@ -106,6 +98,17 @@ class VoteController extends AddOnController {
 
         $cid            = $input -> getInt('cid');
         $user_rating    = $input -> getInt('user_rating');
+
+        // A vote changes data: only accept it by POST, with a rating from 1 to 5,
+        // for a published article the visitor is allowed to see
+        if($input -> getMethod() != 'POST' || !$this -> canVote($cid)){
+            echo new JsonResponse($dataReturn, Text::_('PLG_CONTENT_VOTE_ARTICLE_NOT_FOUND'), true);
+            $app -> close();
+        }
+        if($user_rating < 1 || $user_rating > 5){
+            echo new JsonResponse($dataReturn, Text::_('PLG_CONTENT_VOTE_INVALID_RATING'), true);
+            $app -> close();
+        }
 
         if(($votesdb = VoteHelper::getVoteByArticleId($cid)) && $votesdb -> lastip == $currip){
 
@@ -133,5 +136,40 @@ class VoteController extends AddOnController {
         echo new JsonResponse($dataReturn, $message, !$result);
 
         $app -> close();
+    }
+
+    /**
+     * The article must be published now, in a published main category, and both must be
+     * in the visitor's view levels.
+     */
+    protected function canVote($cid){
+        if($cid <= 0){
+            return false;
+        }
+
+        $db     = Factory::getContainer() -> get(DatabaseInterface::class);
+        $levels = Factory::getApplication() -> getIdentity() -> getAuthorisedViewLevels();
+        $now    = Factory::getDate() -> toSql();
+        $query  = $db -> getQuery(true)
+            -> select('a.id')
+            -> from($db -> quoteName('#__tz_portfolio_content', 'a'))
+            -> join('INNER', $db -> quoteName('#__tz_portfolio_content_category_map', 'm')
+                . ' ON m.contentid = a.id AND m.main = 1')
+            -> join('INNER', $db -> quoteName('#__tz_portfolio_categories', 'c') . ' ON c.id = m.catid')
+            -> where('a.id = :id')
+            -> where('a.state = 1')
+            -> where('c.published = 1')
+            -> whereIn('a.access', $levels)
+            -> whereIn('c.access', $levels)
+            -> where('(a.publish_up IS NULL OR a.publish_up = ' . $db -> quote($db -> getNullDate())
+                . ' OR a.publish_up <= :up)')
+            -> where('(a.publish_down IS NULL OR a.publish_down = ' . $db -> quote($db -> getNullDate())
+                . ' OR a.publish_down >= :down)')
+            -> bind(':id', $cid, ParameterType::INTEGER)
+            -> bind(':up', $now)
+            -> bind(':down', $now);
+        $db -> setQuery($query);
+
+        return (bool) $db -> loadResult();
     }
 }

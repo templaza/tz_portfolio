@@ -55,16 +55,34 @@ class ProfileHelper{
         $author -> id           = $_author -> id;
         $author -> name         = $_author -> name;
         $author -> email        = $_author -> email;
-        $author -> url          = $_author -> getParam('tz_portfolio_plus_user_url');
+        $author -> url          = self::cleanLink($_author -> getParam('tz_portfolio_plus_user_url'));
         $author -> gender       = $_author -> getParam('tz_portfolio_plus_user_gender');
         $author -> avatar       = $_author -> getParam('tz_portfolio_plus_user_avatar');
-        $author -> twitter      = $_author -> getParam('tz_portfolio_plus_user_twitter');
-        $author -> facebook     = $_author -> getParam('tz_portfolio_plus_user_facebook');
-        $author -> instagram    = $_author -> getParam('tz_portfolio_plus_user_instagram');
-        $author -> googleplus   = $_author -> getParam('tz_portfolio_plus_user_googleplus');
+        $author -> twitter      = self::cleanLink($_author -> getParam('tz_portfolio_plus_user_twitter'));
+        $author -> facebook     = self::cleanLink($_author -> getParam('tz_portfolio_plus_user_facebook'));
+        $author -> instagram    = self::cleanLink($_author -> getParam('tz_portfolio_plus_user_instagram'));
+        $author -> googleplus   = self::cleanLink($_author -> getParam('tz_portfolio_plus_user_googleplus'));
         $author -> description  = $_author -> getParam('tz_portfolio_plus_user_description');
 
         self::$cache[$storeId]  = $author;
         return $author;
+    }
+
+    /**
+     * Users type these links themselves: only keep http(s) links, so nothing like "javascript:" reaches a href.
+     * A link without a scheme ("example.com/me") gets https://.
+     */
+    protected static function cleanLink($link){
+        $link   = trim((string) $link);
+        if($link === ''){
+            return '';
+        }
+        if(preg_match('#^(https?:)?//#i', $link)){
+            return $link;
+        }
+        if(preg_match('#^[a-z][a-z0-9+.\-]*:#i', $link) || $link[0] == '/' || $link[0] == '#'){
+            return '';
+        }
+        return 'https://' . $link;
     }
 }

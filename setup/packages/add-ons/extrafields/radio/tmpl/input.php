@@ -20,50 +20,46 @@
 // No direct access to this file
 defined('_JEXEC') or die('Restricted access');
 
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+use Joomla\Utilities\ArrayHelper;
+
+/* @var \TemPlaza\Component\TZ_Portfolio\AddOn\Extrafields\Radio\Extension\Radio $this */
 $html = "";
 if ($options)
 {
     $switcherLabel      = null;
-    $switcher           = $this -> params -> get('switcher', 0);
-    $number_columns     = $this->params->get("number_columns", 0);
+    $isAdmin            = Factory::getApplication() -> isClient('administrator');
+    $switcher           = $this -> params -> get('switcher', 0) && count($options) <= 2;
+    $number_columns     = $this -> params -> get("number_columns", 0);
     $bootstrap_style    = $this -> params -> get('bootstrap_style',1);
-    $versionCompare     = COM_TZ_PORTFOLIO_JVERSION_4_COMPARE;
+    $versionCompare     = version_compare(JVERSION, '4.0', 'ge');
 
     $class  = null;
-    $attrib = null;
-    if($bootstrap_style){
-        $class  = 'btn-group radio';
-        $attrib = ' data-toggle="buttons"';
-    }
+    $attrib = '';
 
-    if(!$versionCompare){
-        $switcher   = false;
-    }
-
-    if($switcher){
-        $class  = '';
-        $attrib = null;
-        \Joomla\CMS\HTML\HTMLHelper::_('script', 'system/fields/switcher.js', array('version' => 'auto', 'relative' => true));
+    if($switcher && $isAdmin){
+        $class  = 'switcher';
     }
 ?>
 
-<fieldset id="<?php echo $this -> getId(); ?>" class="<?php echo (!$versionCompare)?$class:'';
-?>"<?php echo (!$versionCompare)?$attrib:'';?>>
-    <?php if($number_columns && !$bootstrap_style){ ?>
-    <ul class="radio-box" style="">
-    <?php } ?>
+<div id="<?php echo $this -> getId(); ?>" class="<?php echo $class; ?>"<?php echo $attrib;?>>
+    <?php
+    $labelAttribs = array();
 
-    <?php if($switcher){?>
-    <span class="js-switcher switcher">
-    <?php }else{ ?>
-    <div class="<?php echo $class; ?>"<?php echo $attrib;?>>
-    <?php } ?>
+    if($switcher){
+        $labelAttribs['class']   = 'tp-switch';
+    }
+
+    $labelAttrib    = !empty($labelAttribs)?' '.ArrayHelper::toString($labelAttribs):'';
+
+    ?>
 
     <?php foreach($options as $key => $option){ ?>
         <?php
         if ($option->text == strtoupper($option->text))
         {
-            $text = \Joomla\CMS\Language\Text::_($option->text);
+            $text = Text::_($option->text);
         }
         else
         {
@@ -72,12 +68,6 @@ if ($options)
         $text = htmlspecialchars($text, ENT_COMPAT, 'UTF-8');
 
         $this->setAttribute("value", htmlspecialchars($option->value, ENT_COMPAT, 'UTF-8'), "input");
-
-        if($switcher && $key == 0){
-            $this -> setAttribute("class", "active", "input");
-        }else{
-            $this -> setAttribute("class", "", "input");
-        }
 
         if (($value && $option->value === $value) || ($switcher && !$value && $key == 0))
         {
@@ -96,53 +86,40 @@ if ($options)
         {
             $this->setAttribute("disabled", null, "input");
         }
+        if($isAdmin){
         ?>
-        <?php if(!$switcher){ ?>
-            <?php if($number_columns && !$bootstrap_style){ ?>
-                <?php
-                $width = 100 / (int) $number_columns;
+            <?php if(!$switcher){ ?>
+            <div class="form-check">
+            <?php }?>
+                <input id="<?php echo $this->getId() . $key; ?>" name="<?php echo $this->getName(); ?>" <?php
+                    echo $this->getAttribute(null, null, "input"); ?> />
+                <label<?php echo $labelAttrib; ?>><?php echo $text;?></label>
+            <?php if(!$switcher){ ?>
+            </div>
+            <?php }?>
+        <?php }else{ ?>
+            <label<?php echo $labelAttrib; ?>>
+                <input id="<?php echo $this->getId() . $key; ?>" name="<?php echo $this->getName(); ?>" <?php
+                echo $this->getAttribute(null, null, "input"); ?> /><?php
+                if(!$switcher) {
+                    echo ' '.$text;
+                }
                 ?>
-            <li style="width: <?php echo $width; ?>%; float: left; clear: none;" >
-            <?php } ?>
-
-            <label class="<?php echo ($bootstrap_style?'btn btn-default':'inline'); ?> radio" for="<?php
-            echo $this->getId() . $key; ?>">
-        <?php } ?>
-            <input id="<?php echo $this->getId() . $key; ?> " name="<?php echo $this->getName(); ?>" <?php
-            echo $this->getAttribute(null, null, "input"); ?> /><?php
-        if(!$switcher) {
-            echo $text;
-        }
-        ?>
-
-        <?php if($switcher){
-            $switcherLabel  .= '<span class="switcher-label-'.$option->value.'">'.$option->text.'</span>';
-            ?>
-
-        <?php
-        }else{ ?>
+                <?php if($switcher && !$isAdmin){?>
+                    <span class="tp-switch-slider"></span>
+                <?php }?>
             </label>
-            <?php if($number_columns && !$bootstrap_style){ ?>
-            </li>
-            <?php } ?>
-        <?php } ?>
+            <?php
+            if(!$switcher && $key < count($options)){
+                ?>
+                <br/>
+            <?php }?>
+        <?php }?>
     <?php } ?>
+    <?php if($isAdmin && $switcher){ ?>
+    <div class="toggle-outside"><span class="toggle-inside"></span></div>
+    <?php } ?>
+</div>
 
-    <?php if($switcher){?>
-        <span class="switch"></span>
-    </span>
-
-        <?php if($switcherLabel){ ?>
-        <span class="switcher-labels">
-            <?php echo $switcherLabel; ?>
-        </span>
-        <?php } ?>
-    <?php }else{ ?>
-    </div>
-    <?php } ?>
-    <?php if($number_columns){ ?>
-    </ul>
-    <?php } ?>
-</fieldset>
 <?php
 }

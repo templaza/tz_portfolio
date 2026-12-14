@@ -29,7 +29,7 @@ if ($options)
         || $params -> get('search_type', 'dropdownlist') == 'multiselect') {
         if($params -> get('show_label', 1)) {
         ?>
-        <label class="group-label"><?php echo $this->getTitle(); ?></label>
+        <label class="group-label"><?php echo htmlspecialchars((string) $this -> getTitle(), ENT_COMPAT, 'UTF-8'); ?></label>
     <?php
         }
         echo \Joomla\CMS\HTML\HTMLHelper::_('select.genericlist', $options, $this->getSearchName(), $this->getAttribute(null, null, "searchinput"), 'value', 'text', $value, $this->getSearchId());
@@ -37,7 +37,7 @@ if ($options)
 ?>
     <fieldset id="<?php echo $this -> getSearchId();?>" class="<?php echo ($params -> get('search_type', 'dropdownlist') == 'checkbox')?'checkboxes':'radio';?> <?php echo $this -> getInputClass();?>">
         <?php if($params -> get('show_label', 1)){ ?>
-        <label class="group-label"><?php echo $this -> getTitle();?></label>
+        <label class="group-label"><?php echo htmlspecialchars((string) $this -> getTitle(), ENT_COMPAT, 'UTF-8');?></label>
         <?php } ?>
         <ul class="list-unstyled list-extrafield mb-0">
             <?php foreach ($options AS $key => $option){
@@ -76,7 +76,7 @@ if ($options)
                     <label class="<?php echo ($params -> get('search_type', 'dropdownlist') == 'checkbox')?'checkbox':'radio';?>" for="<?php echo $this -> getSearchId().$key;?>">
                         <input id="<?php echo $this -> getSearchId().$key;?>" name="<?php echo $this -> getSearchName();?>"<?php
                         echo $this->getAttribute(null, null, "search");
-                        ?>/> <?php echo $text;?></label>
+                        ?>/> <?php echo htmlspecialchars((string) $text, ENT_COMPAT, 'UTF-8');?></label>
                 </li>
             <?php }?>
         </ul>

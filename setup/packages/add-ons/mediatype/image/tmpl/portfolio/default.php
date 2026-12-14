@@ -29,22 +29,18 @@ $image  = $this -> image;
 $params = $this -> params;
 
 if($params -> get('mt_image_show_image_category', 1) && $item && $image && isset($image -> url) && !empty($image -> url)):
-    $image_uikit  =   $params->get('mt_image_uikit',0);
+    $caption    = (isset($image -> caption) && $image -> caption) ? $image -> caption : $item -> title;
+    $size       = '';
+
+    // "Lazy Load Images" (mt_image_uikit) also prints the image's width and height
+    if($params -> get('mt_image_uikit', 0) && $this -> image_properties && is_array($this -> image_properties)){
+        $size   = ' width="'.(int) $this -> image_properties[0].'" height="'.(int) $this -> image_properties[1].'"';
+    }
 ?>
 <div class="tz_portfolio_image">
-    <a href="<?php echo $item -> link;?>">
-        <?php if ($image_uikit) :
-            $image_properties   =   $this->image_properties;
-            ?>
-            <img src="<?php echo $image -> url; ?>" alt="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>" title="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>"<?php
-                if ($image_properties && is_array($image_properties)) echo ' width="'.(int) $image_properties[0].'" height="'.(int) $image_properties[1].'" ';
-                ?>itemprop="thumbnailUrl" loading="lazy"/>
-        <?php else: ?>
-            <img src="<?php echo $image -> url; ?>" alt="<?php
-            echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>" title="<?php
-            echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title;
-            ?>" itemprop="thumbnailUrl" loading="lazy"/>
-        <?php endif; ?>
+    <a href="<?php echo htmlspecialchars((string) $item -> link, ENT_QUOTES, 'UTF-8', false);?>">
+        <img src="<?php echo $this -> escape($image -> url); ?>" alt="<?php echo $this -> escape($caption); ?>" title="<?php
+        echo $this -> escape($caption); ?>"<?php echo $size; ?> itemprop="thumbnailUrl" loading="lazy"/>
     </a>
 </div>
 <?php endif;?>

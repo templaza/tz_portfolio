@@ -17,12 +17,10 @@
 	<files>
 		<folder addon="vote">services</folder>
 		<folder>admin</folder>
-		<folder>assets</folder>
 		<folder>css</folder>
 		<folder>images</folder>
 		<folder>js</folder>
 		<folder>language</folder>
-		<folder>services</folder>
 		<folder>src</folder>
 		<folder>tmpl</folder>
 	</files>

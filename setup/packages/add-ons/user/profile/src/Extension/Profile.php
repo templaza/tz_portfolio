@@ -24,21 +24,14 @@
 namespace TemPlaza\Component\TZ_Portfolio\AddOn\User\Profile\Extension;
 
 use Joomla\CMS\Factory;
-use Joomla\CMS\Form\Form;
-use Joomla\CMS\Language\Text;
-use Joomla\CMS\WebAsset\WebAssetManager;
 use Joomla\Filesystem\Path;
-use Joomla\Registry\Registry;
-use Psr\Container\ContainerInterface;
-use TemPlaza\Component\TZ_Portfolio\AddOn\Content\Vote\Helper\VoteHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\AddOn\AddOn;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
-use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioUri;
 
 defined('_JEXEC') or die;
 
 /**
- * Field Vote Add-On
+ * User Profile Add-On
  */
 class Profile extends AddOn
 {
@@ -95,7 +88,6 @@ class Profile extends AddOn
                 return $html;
             }
         }else {
-//            tzportfolioplusimport('plugin.modelitem');
 
             $addon      = AddonHelper::getAddOn($this -> _type, $this -> _name);
 

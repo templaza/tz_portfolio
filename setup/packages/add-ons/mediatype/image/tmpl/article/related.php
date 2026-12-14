@@ -24,15 +24,18 @@ $item   = $this -> item;
 $image  = $this -> image;
 $params = $this -> params;
 
-if($item && $image && isset($image -> url) && !empty($image -> url)
-    && $item -> params -> get('mt_image_show_image_date', 1)):
+if($item && $image && isset($image -> url) && !empty($image -> url)):
+    if($params -> get('mt_image_related_show_image', 1)):
+        $caption    = (isset($image -> caption) && $image -> caption) ? $image -> caption : $item -> title;
 ?>
-<div class="tz_portfolio_plus_image">
-    <a href="<?php echo $item -> link;?>">
-        <img src="<?php echo $image -> url;?>"
-             alt="<?php echo isset($image -> caption)?$image -> caption:$item -> title;?>"
-             title="<?php echo isset($image -> caption)?$image -> caption:$item -> title;?>"
-             itemprop="image"/>
+<div class="TzImage mb-1">
+    <a href="<?php echo htmlspecialchars((string) $item -> link, ENT_QUOTES, 'UTF-8', false);?>">
+        <img src="<?php echo $this -> escape($image -> related_url);?>"
+             alt="<?php echo $this -> escape($caption);?>"
+             title="<?php echo $this -> escape($caption);?>"
+             itemprop="image" loading="lazy"/>
     </a>
 </div>
-<?php endif;?>
+<?php
+    endif;
+endif;

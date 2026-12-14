@@ -22,12 +22,7 @@
         <folder>language</folder>
         <folder>src</folder>
         <folder>tmpl</folder>
-        <folder>views</folder>
-        <folder>models</folder>
-        <folder>modules</folder>
-        <filename>image.php</filename>
         <filename>index.html</filename>
-        <filename>controller.php</filename>
     </files>
 
     <config>
