@@ -210,5 +210,8 @@ if($item = $this -> item):
         ?>
         <?php
         // End Description and some info
+    }else{
+        // A special media type (quote, link...) is the whole item: without this the item is empty
+        echo $this -> loadTemplate('media');
     }?>
 <?php endif;?>
