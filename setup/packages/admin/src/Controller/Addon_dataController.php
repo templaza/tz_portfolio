@@ -100,19 +100,45 @@ class Addon_dataController extends FormController
         $model   = $this->getModel();
         $data = $input   = $this->input->post->get('jform', [], 'array');
         $addon = AddonHelper::getPluginById($this->addon_id);
+
+        if (!$addon) {
+            throw new \Exception(Text::_('JLIB_APPLICATION_ERROR_RECORD'), 404);
+        }
+
         $item = array();
-        $item['id'] = $data['id'];
+        $item['id'] = (int) ($data['id'] ?? 0);
         unset($data['id']);
         $item['extension_id'] = $this->addon_id;
-        if (empty($data['element'])) {
+        if (empty($data['element']) || !is_string($data['element'])) {
             $data['element'] = $addon->name;
         }
-        $item['element'] = $data['element'];
+        $item['element'] = preg_replace('/[^a-z0-9_]/i', '', $data['element']);
         unset($data['element']);
+
+        // A record can only be changed through the add-on it belongs to
+        if ($item['id'] && !$this->ownsRecord($item['id'])) {
+            throw new \Exception(Text::_('JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED'), 403);
+        }
+
         $item['value'] = json_encode($data);
-        $table = $model->save($item);
 
         $addOnModel = $this->getAddOnModel($item['element'], $addon->type, $addon->name);
+
+        // The add-on can check and shape the record before it is stored (the stored record is still
+        // the old one here): prepareSaveData() returns the row to store, or false with an error.
+        if ($addOnModel && method_exists($addOnModel, 'prepareSaveData')) {
+            $item = $addOnModel->prepareSaveData($item, $data);
+
+            if ($item === false) {
+                return $this->saveFailed($addOnModel->getError(), (int) ($input['id'] ?? 0));
+            }
+        }
+
+        $table = $model->save($item);
+
+        if ($table === false) {
+            return $this->saveFailed($model->getError(), $item['id']);
+        }
 
         if ($addOnModel) {
             $input['id'] = $table->id;
@@ -133,6 +159,46 @@ class Addon_dataController extends FormController
 
         // Redirect to the list screen.
         $this->setRedirect(Route::_($url, false));
+
+        return true;
+    }
+
+    /**
+     * Whether a record belongs to the add-on of the request.
+     *
+     * @param   integer  $id  The id of the record
+     *
+     * @return  boolean
+     */
+    protected function ownsRecord($id)
+    {
+        $table = $this->getModel()->getTable();
+
+        return $table->load((int) $id) && (int) $table->extension_id === (int) $this->addon_id;
+    }
+
+    /**
+     * Goes back to the edit form with the error of a failed save.
+     *
+     * @param   mixed    $error  The error message
+     * @param   integer  $id     The id of the record
+     *
+     * @return  boolean  Always false
+     */
+    protected function saveFailed($error, $id)
+    {
+        $this->setMessage($error ? (string) $error : Text::_('JLIB_APPLICATION_ERROR_SAVE_FAILED'), 'error');
+
+        $url = 'index.php?option=' . $this->option . '&view=' . $this->view_list
+            . '&addon_id=' . (int) $this->addon_id . '&addon_view=' . $this->input->getCmd('addon_view')
+            . '&layout=edit&id=' . (int) $id;
+        if (!empty($this->addon_view)) {
+            $url .= '&return=' . $this->addon_view;
+        }
+
+        $this->setRedirect(Route::_($url, false));
+
+        return false;
     }
 
     protected function getAddOnModel($element, $type, $name)
@@ -181,9 +247,32 @@ class Addon_dataController extends FormController
 
     public function delete()
     {
+        $this->checkToken();
+
         $cid = $this->input->get('cid', array(), 'array');
         $model = $this->getModel();
-        $model->remove($cid);
+        $addon = AddonHelper::getPluginById($this->addon_id);
+        $remove = array();
+
+        foreach ($cid as $id) {
+            $table = $model->getTable();
+
+            // Only the records of the add-on of the request
+            if (!$addon || !$table->load((int) $id) || (int) $table->extension_id !== (int) $this->addon_id) {
+                continue;
+            }
+
+            // The add-on can clean up what belongs to the record (files for example) before it is removed
+            $addOnModel = $this->getAddOnModel(preg_replace('/[^a-z0-9_]/i', '', (string) $table->element), $addon->type, $addon->name);
+
+            if ($addOnModel && method_exists($addOnModel, 'beforeDeleteData')) {
+                $addOnModel->beforeDeleteData($table);
+            }
+
+            $remove[] = (int) $id;
+        }
+
+        $model->remove($remove);
         $url = 'index.php?option=' . $this->option . '&view=' . $this->view_list
             . '&addon_id=' . $this->addon_id ;
         if (!empty($this->addon_view)) {
