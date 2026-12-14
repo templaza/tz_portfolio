@@ -106,12 +106,12 @@ $wa -> addInlineScript('(function($){
                     <li>
                         <span class="name"><?php echo Text::sprintf('COM_TZ_PORTFOLIO_STATISTIC_TOTAL_INSTALLED',
                                 Text::_('COM_TZ_PORTFOLIO_TEMPLATES'))?>:</span>
-                        <a href="index.php?option=com_tz_portfolio&view=templates" class="value badge badge-success bg-success rounded" data-style-installed>0</a>
+                        <a href="index.php?option=com_tz_portfolio&view=styles" class="value badge badge-success bg-success rounded" data-style-installed>0</a>
                     </li>
                     <li>
                         <span class="name"><?php echo Text::sprintf('COM_TZ_PORTFOLIO_STATISTIC_TOTAL_NEED_UPDATE',
                                 Text::_('COM_TZ_PORTFOLIO_TEMPLATES'))?>:</span>
-                        <a href="index.php?option=com_tz_portfolio&view=template&layout=upload" class="value badge badge-important badge-danger bg-danger rounded" data-style-update>0</a>
+                        <a href="index.php?option=com_tz_portfolio&view=style&layout=upload" class="value badge badge-important badge-danger bg-danger rounded" data-style-update>0</a>
                     </li>
                 </ul>
             </div>
