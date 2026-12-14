@@ -37,8 +37,16 @@ class ResponsiveBox{
         $document = Factory::getApplication() -> getDocument() -> getWebAssetManager();
         $document->useStyle('com_tz_portfolio.addon-admin.style');
         $document->useScript('com_tz_portfolio.addon-admin.script');
-        $val      = (isset($value) && is_string($value) && $value) ? json_decode($value, true): json_decode('{"md": {"top": "", "right": "", "bottom": "", "left": ""}, "sm": {"top":"", "right":"", "bottom":"", "left":""}, "xs": {"top":"", "right":"", "bottom":"", "left":""}}', true);
-        if (empty($val)) {
+        // Add-on data is decoded into objects before it is bound to the form, so
+        // normalize arrays/objects back to a JSON string; anything else is empty.
+        if (is_array($value) || is_object($value)) {
+            $value  = json_encode($value);
+        }
+        if (!is_string($value)) {
+            $value  = '';
+        }
+        $val      = $value ? json_decode($value, true): null;
+        if (empty($val) || !is_array($val)) {
             $val = json_decode('{"md": {"top": "", "right": "", "bottom": "", "left": ""}, "sm": {"top":"", "right":"", "bottom":"", "left":""}, "xs": {"top":"", "right":"", "bottom":"", "left":""}}', true);
         }
         $html   =   '<div class="tz'.preg_replace('/\s/','-',$type).'-container tzportfolio-box-responsive">';
