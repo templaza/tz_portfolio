@@ -44,7 +44,7 @@ if($item && $image && isset($image -> url) && !empty($image -> url)):
         <?php if($lightbox){ ?>
         <a class="image-title" data-thumb="<?php echo $this -> escape($imagesrc); ?>" data-id="image<?php
         echo time();?>"<?php echo $params -> get('image_lightbox_caption_enable', 1)
-            ? ' data-caption="'.$this -> escape($caption).'"' : '';?> href="<?php echo $this -> escape($imagesrc); ?>">
+            ? ' data-caption="'.$this -> escape($this -> escape($caption)).'"' : '';?> href="<?php echo $this -> escape($imagesrc); ?>">
         <?php } ?>
             <img src="<?php echo $this -> escape($imagesrc); ?>" alt="<?php echo $this -> escape($caption); ?>" title="<?php
             echo $this -> escape($caption); ?>"<?php echo $size; ?> itemprop="image"<?php echo $lazy ? ' loading="lazy"' : ''; ?> />
