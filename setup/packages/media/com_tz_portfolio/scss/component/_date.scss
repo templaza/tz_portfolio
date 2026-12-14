@@ -14,7 +14,7 @@
   }
 
   /* ---------- First letter filter ---------- */
-  .tp-letters .uk-subnav {
+  .tp-letters .tp-pills {
     gap: .375rem;
     margin: 0 0 1.5rem;
     padding: 0;
@@ -33,12 +33,12 @@
       font-weight: 600;
       text-decoration: none;
     }
-    > li > a.uk-disabled {
+    > li > a.tp-disabled {
       color: var(--tp-muted);
       opacity: .45;
     }
-    > li.uk-active > a,
-    > li > a:not(.uk-disabled):hover {
+    > li.tp-active > a,
+    > li > a:not(.tp-disabled):hover {
       border-color: var(--tp-accent);
       background: var(--tp-accent);
       color: #fff;
@@ -139,6 +139,13 @@
     transform: scale(1.04);
   }
 
+  /* ---------- Edit button (users who can edit) ---------- */
+  .tp-item__edit {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: .5rem;
+  }
+
   /* ---------- Title, meta, intro ---------- */
   .tp-article-title {
     margin: 0 0 .5rem;
@@ -236,7 +243,7 @@
   /* ---------- Several columns: vertical cards ---------- */
   .tp-date-items--grid {
     > .tp-date-group {
-      width: 100%;
+      grid-column: 1 / -1;
     }
     .tp-item {
       margin-bottom: 0 !important;

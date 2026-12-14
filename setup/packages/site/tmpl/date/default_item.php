@@ -41,15 +41,14 @@ if($item = $this -> item):
         echo $this -> loadTemplate('media');
         ?>
 
-        <!--        <div class="uk-card-header">-->
         <?php if ($params -> get('access-edit')){ ?>
-            <div class="uk-float-right"><?php echo HTMLHelper::_('tpicon.edit', $item, $params); ?></div>
+            <div class="tp-item__edit"><?php echo HTMLHelper::_('tpicon.edit', $item, $params); ?></div>
         <?php } ?>
 
         <?php if($params -> get('show_date_title',1)){ ?>
-            <h3 class="tp-article-title uk-article-title" itemprop="name">
+            <h3 class="tp-article-title" itemprop="name">
                 <?php if($params->get('cat_link_titles',1)) { ?>
-                    <a href="<?php echo $item ->link; ?>"  itemprop="url" class="uk-link-reset">
+                    <a href="<?php echo $item ->link; ?>"  itemprop="url">
                         <?php echo $this->escape($item -> title); ?>
                     </a>
                 <?php }else { ?>
@@ -67,7 +66,7 @@ if($item = $this -> item):
             or !empty($item -> event -> beforeDisplayAdditionInfo)
             or !empty($item -> event -> afterDisplayAdditionInfo)) :
             ?>
-            <div class="tp-article-info uk-article-meta uk-margin-top uk-margin-bottom uk-grid-small" data-uk-grid>
+            <div class="tp-article-info">
 
                 <?php echo $item -> event -> beforeDisplayAdditionInfo;?>
 
@@ -199,7 +198,7 @@ if($item = $this -> item):
         <?php echo $this -> loadTemplate('extrafields');?>
 
         <?php if($params -> get('show_date_readmore',1)){?>
-            <a class="uk-button uk-button-text tp-article-readmore uk-margin-small-top" href="<?php
+            <a class="tp-article-readmore" href="<?php
             echo $item ->link; ?>">
                 <?php echo Text::sprintf('COM_TZ_PORTFOLIO_READ_MORE'); ?>
             </a>

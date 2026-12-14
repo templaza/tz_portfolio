@@ -27,7 +27,7 @@ defined('_JEXEC') or die;
 if($categories = $this -> itemCategories){
 ?>
     <?php foreach($this -> itemCategories as $item):?>
-        <li data-uk-filter-control="[data-filter-category*='<?php echo $item -> id;
+        <li data-tp-filter-control="[data-filter-category~='<?php echo $item -> id;
         ?>']"><a href="#<?php echo str_replace(' ','-',$item -> title);
         ?>" data-tp-filter-category-id="<?php echo $item -> id; ?>">
             <?php echo $item -> title;?>

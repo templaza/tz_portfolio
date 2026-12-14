@@ -27,7 +27,7 @@ defined('_JEXEC') or die;
 if($item = $this -> item) {
     if($item->event->onContentDisplayMediaType && !empty($item->event->onContentDisplayMediaType)){
 ?>
-<div class="tpp-portfolio__media uk-card-media-top">
+<div class="tpp-portfolio__media tp-card__media">
     <?php echo $item->event->onContentDisplayMediaType; ?>
 </div>
 <?php }

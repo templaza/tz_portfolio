@@ -36,9 +36,9 @@ if($params -> get('mt_image_show_image_category', 1) && $item && $image && isset
         <?php if ($image_uikit) :
             $image_properties   =   $this->image_properties;
             ?>
-            <img data-src="<?php echo $image -> url; ?>" alt="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>" title="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>"<?php
-                if ($image_properties && is_array($image_properties)) echo ' data-width="'.$image_properties[0].'" data-height="'.$image_properties[1].'" ';
-                ?>itemprop="thumbnailUrl" data-uk-img/>
+            <img src="<?php echo $image -> url; ?>" alt="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>" title="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>"<?php
+                if ($image_properties && is_array($image_properties)) echo ' width="'.(int) $image_properties[0].'" height="'.(int) $image_properties[1].'" ';
+                ?>itemprop="thumbnailUrl" loading="lazy"/>
         <?php else: ?>
             <img src="<?php echo $image -> url; ?>" alt="<?php
             echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>" title="<?php

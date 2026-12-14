@@ -49,9 +49,9 @@ if($item && $image && isset($image -> url) && !empty($image -> url)):
             <?php if ($image_uikit) :
                 $image_properties   =   $this->image_properties;
                 ?>
-                <img data-src="<?php echo $imagesrc; ?>" alt="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>" title="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>"<?php
-                    if ($image_properties && is_array($image_properties)) echo ' data-width="'.$image_properties[0].'" data-height="'.$image_properties[1].'" ';
-                    ?>itemprop="image" uk-img />
+                <img src="<?php echo $imagesrc; ?>" alt="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>" title="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>"<?php
+                    if ($image_properties && is_array($image_properties)) echo ' width="'.(int) $image_properties[0].'" height="'.(int) $image_properties[1].'" ';
+                    ?>itemprop="image" loading="lazy" />
             <?php else: ?>
                 <img src="<?php echo $imagesrc; ?>" alt="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>" title="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>" itemprop="image" />
             <?php endif; ?>

@@ -46,10 +46,6 @@ $tp-view-wrappers: '.tp-item-page, .tp-date-article, .tp-categories, .tp-myartic
     line-height: 1.5;
     letter-spacing: .06em;
     text-transform: uppercase;
-
-    .uk-leader-fill::after {
-      display: none;
-    }
   }
   .tp-extrafield__image img {
     max-height: 1.25em;
@@ -125,10 +121,6 @@ $tp-view-wrappers: '.tp-item-page, .tp-date-article, .tp-categories, .tp-myartic
     letter-spacing: .08em;
     text-transform: uppercase;
     white-space: nowrap;
-
-    .uk-leader-fill::after {
-      display: none;
-    }
   }
   .tp-extrafield__image img {
     max-height: 1.25em;

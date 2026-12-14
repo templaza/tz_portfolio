@@ -112,13 +112,8 @@ class DisplayController extends BaseController
             $wa->useScript('core')
                 ->useScript('jquery');
 
-            $params = ComponentHelper::getParams('com_tz_portfolio');
-
-            if($params -> get('enable_uikit', 1)) {
-                $wa->useScript('com_tz_portfolio.uikit');
-                $wa->useScript('com_tz_portfolio.uikiticon');
-                $wa->useStyle('com_tz_portfolio.uikit');
-            }
+            // Layout layer: grid, masonry, filter (css/grid.css, js/tp-portfolio.js) and Font Awesome icons
+            $wa->usePreset('com_tz_portfolio.layout');
         }
 
 //        $cachable = true;

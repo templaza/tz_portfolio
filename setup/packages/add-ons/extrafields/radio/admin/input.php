@@ -65,7 +65,7 @@ if ($options)
 
     $labelAttribs['test']   = 'test';
     if($switcher){
-        $labelAttribs['class']   = 'uk-switch';
+        $labelAttribs['class']   = 'tp-switch';
     }
 
     $labelAttrib    = !empty($labelAttribs)?' '.ArrayHelper::toString($labelAttribs):'';
@@ -135,7 +135,7 @@ if ($options)
                 }
                 ?>
                 <?php if($switcher && !$isAdmin){?>
-                    <span class="uk-switch-slider"></span>
+                    <span class="tp-switch-slider"></span>
                 <?php }?>
             </label>
             <?php

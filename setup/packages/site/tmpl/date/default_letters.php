@@ -25,7 +25,7 @@ use TemPlaza\Component\TZ_Portfolio\Site\Helper\RouteHelper;
 
 $params = &$this -> params;
 ?>
-<ul class="uk-subnav uk-subnav-pill">
+<ul class="tp-pills">
     <?php if($letters = $params -> get('tz_letters','a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z')):
         $letters        = explode(',',$letters);
         $availLetter    = $this -> availLetter;
@@ -36,12 +36,12 @@ $params = &$this -> params;
         $linkClass      = null;
         $activeClass    = null;
         if($availLetter[$i] != true){
-            $linkClass  = ' uk-disabled';
+            $linkClass  = ' tp-disabled';
         }else{
-            $linkClass  = ' uk-link-toggle';
+            $linkClass  = '';
         }
         if($this -> char == $letter){
-            $activeClass    = ' class="uk-active"';
+            $activeClass    = ' class="tp-active"';
         }
 
         $url    = '#';

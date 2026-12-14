@@ -75,8 +75,8 @@ $wa -> addInlineScript('
                 }
                 
                 // Get current tag activated
-                if($("#portfolio .js-tp-filter-list .uk-active [data-tp-filter-tag-id]").length){
-                    __params["tid"] = $("#portfolio .js-tp-filter-list .uk-active [data-tp-filter-tag-id]")
+                if($("#portfolio .js-tp-filter-list .tp-active [data-tp-filter-tag-id]").length){
+                    __params["tid"] = $("#portfolio .js-tp-filter-list .tp-active [data-tp-filter-tag-id]")
                     .data("tp-filter-tag-id");
                     __is_filter_activated   = true;
                 }
@@ -108,13 +108,13 @@ $wa -> addInlineScript('
                 // append item elements
                 var $newElems = $($(body.data.articles).children() );
                 
-                $newElems.addClass("uk-animation-scale-up");
+                $newElems.addClass("tp-anim-in");
                 // ensure that images load before adding to masonry layout
                 $newElems.imagesLoaded(function(){
                     $container.infiniteScroll("appendItems", $newElems);
                     setTimeout(function(){
-                        $newElems.removeClass("uk-animation-scale-up");
-                    }, 200);
+                        $newElems.removeClass("tp-anim-in");
+                    }, 400);
                 });
                 
                 // Append new filter
@@ -130,7 +130,7 @@ $wa -> addInlineScript('
                 }
             });
             
-            $("#portfolio [data-uk-filter]").on("afterFilter", function(){
+            $("#portfolio [data-tp-filter]").on("tp:filter", function(){
             
                 var __scroll = $("#portfolio .js-tp-portfolio").data("infiniteScroll");
                 
@@ -155,7 +155,7 @@ $wa -> addInlineScript('
                     __scroll.updateGetAbsolutePath();
                 }
                 
-                if(!$(this).find(".js-tp-filter-list .uk-active").data("uk-filter-control")){
+                if(!$(this).find(".js-tp-filter-list .tp-active").attr("data-tp-filter-control")){
                     __scroll.hideAllStatus();
                     __scroll.button.canLoad = true;
                     $(__scroll.button.element).show();
@@ -180,16 +180,16 @@ $wa -> addInlineScript('
 //});');
 ?>
 <!--<div id="tz_append" class="text-center">-->
-<div class="page-load uk-margin-medium-top">
-    <div class="page-load-status uk-text-center uk-margin-bottom">
+<div class="page-load">
+    <div class="page-load-status">
         <div class="infinite-scroll-request">
-            <div data-uk-spinner="ratio: 1"></div>
+            <div class="tp-spinner" role="status"><span class="visually-hidden"><?php echo Text::_('COM_TZ_PORTFOLIO_LOADING_TEXT');?></span></div>
         </div>
         <p class="infinite-scroll-last">End of content</p>
         <p class="infinite-scroll-error"><?php echo Text::_('COM_TZ_PORTFOLIO_NO_MORE_PAGES');?></p>
     </div>
     <?php if($params -> get('tz_portfolio_layout', 'ajaxButton') == 'ajaxButton'):?>
-        <button class="uk-button uk-button-default uk-width-1-1 js-view-more"><?php
+        <button type="button" class="tp-load-more js-view-more"><?php
             echo Text::_('COM_TZ_PORTFOLIO_ADD_ITEM_MORE');?></button>
     <?php endif;?>
 </div>

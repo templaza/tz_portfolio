@@ -30,9 +30,9 @@ if($item = $this -> item):
         ?>
         <div class="tp-extrafield__list" >
             <?php foreach($item -> extrafields as $field):?>
-                <div class="tp-extrafield__item uk-grid-small" data-uk-grid>
+                <div class="tp-extrafield__item">
                     <?php if($field -> hasTitle()):?>
-                    <div class="tp-extrafield__label uk-width-expand" data-uk-leader>
+                    <div class="tp-extrafield__label">
                         <?php endif;?>
                         <?php if($params -> get('show_cat_field_image', $field -> hasImage())){ ?>
                             <span class="tp-extrafield__image">
@@ -42,7 +42,7 @@ if($item = $this -> item):
                         <?php echo $field -> getTitle();?>
                     </div>
                 <?php endif;?>
-                    <div class="tp-extrafield__value uk-width-auto">
+                    <div class="tp-extrafield__value">
                         <?php echo $field -> getListing();?>
                     </div>
                 </div>

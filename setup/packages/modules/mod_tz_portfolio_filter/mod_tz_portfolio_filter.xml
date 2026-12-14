@@ -91,14 +91,13 @@
                         label="MOD_TZ_PORTFOLIO_FILTER_FIELD_BUTTONTEXT_LABEL"
                         description="MOD_TZ_PORTFOLIO_FILTER_FIELD_BUTTONTEXT_DESC"
                         showon="button:1"/>
-                <field type="list" name="button_style" default="1" showon="button:1"
+                <field type="list" name="button_style" default="btn-primary" showon="button:1"
                        label="MOD_TZ_PORTFOLIO_FILTER_BUTTON_STYLE_LABEL">
-                    <option value="uk-button-default">Default</option>
-                    <option value="uk-button-primary">Primary</option>
-                    <option value="uk-button-secondary">Secondary</option>
-                    <option value="uk-button-danger">Danger</option>
-                    <option value="uk-button-text">Text</option>
-                    <option value="uk-button-link">Link</option>
+                    <option value="btn-outline-secondary">Default</option>
+                    <option value="btn-primary">Primary</option>
+                    <option value="btn-secondary">Secondary</option>
+                    <option value="btn-danger">Danger</option>
+                    <option value="btn-link">Link</option>
                 </field>
                 <field name="button_width" type="number"
                        showon="button:1"
@@ -242,20 +241,6 @@
                 <field type="hidden" name="cachemode"
                        default="static">
                     <option value="static"></option>
-                </field>
-                <field type="radio" name="enable_uikit"
-                       layout="joomla.form.field.radio.switcher"
-                       default="1" class="switcher btn-group"
-                       label="COM_TZ_PORTFOLIO_ENABLE_UIKIT_LABEL">
-                    <option value="0">JNO</option>
-                    <option value="1">JYES</option>
-                </field>
-                <field type="list" name="uikit_loading"
-                       showon="enable_uikit:1"
-                       default="cdn"
-                       label="COM_TZ_PORTFOLIO_UIKIT_LOADING">
-                    <option value="cdn">COM_TZ_PORTFOLIO_CDN</option>
-                    <option value="local">COM_TZ_PORTFOLIO_LOCAL</option>
                 </field>
 <!--                <field type="radio" name="enable_bootstrap"-->
 <!--                       default="0" class="switcher btn-group"-->

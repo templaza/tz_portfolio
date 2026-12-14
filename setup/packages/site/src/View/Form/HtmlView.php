@@ -45,7 +45,6 @@ use TemPlaza\Component\TZ_Portfolio\Site\Helper\RouteHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\CategoriesHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\ExtraFieldsFrontHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
-use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\UIkitHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioTemplate;
 
 /**

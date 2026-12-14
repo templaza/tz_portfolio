@@ -25,7 +25,7 @@ use Joomla\CMS\Language\Text;
 if (!empty($list)) :
     $moduleclass_sfx    = htmlspecialchars($params->get('moduleclass_sfx', ''), ENT_COMPAT, 'UTF-8');
     ?>
-    <ul class="archive-module<?php echo $moduleclass_sfx; ?> uk-list">
+    <ul class="archive-module<?php echo $moduleclass_sfx; ?> tp-list">
         <?php foreach ($list as $item) : ?>
             <li>
                 <a href="<?php echo $item->link; ?>">
