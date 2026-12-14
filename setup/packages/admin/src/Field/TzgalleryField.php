@@ -29,6 +29,7 @@ defined('_JEXEC') or die;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\FormField;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 
 class TzgalleryField extends FormField
@@ -103,7 +104,7 @@ class TzgalleryField extends FormField
         $wa -> useStyle('com_tz_portfolio.dm-uploader');
         $wa -> useScript('com_tz_portfolio.dm-uploader');
         $wa -> useStyle('com_tz_portfolio.dm-uploader.gallery_upload');
-        $ajaxUrl    =   'index.php?option=com_tz_portfolio&task=ajax.gallery_upload&type='.$this->addon_type.'&name='.$this->addon_name.'&folder='.$gallery_tmp;
+        $ajaxUrl    =   'index.php?option=com_tz_portfolio&task=ajax.gallery_upload&type='.$this->addon_type.'&name='.$this->addon_name.'&folder='.$gallery_tmp.'&'.Session::getFormToken().'=1';
         $wa -> addInlineScript('
 var GalleryContent = window.GalleryContent || {};
     jQuery.extend(GalleryContent, {
@@ -142,8 +143,8 @@ var GalleryContent = window.GalleryContent || {};
                         <ul class="list-unstyled p-2 d-flex flex-column col" id="gallery_files">
                             <?php if (isset($this->value->gallery_image) && count($this->value->gallery_image)) : ?>
                                 <?php for ($i=0; $i<count($this->value->gallery_image); $i++) :
-                                    $image     =   $this->value->gallery_image[$i];
-                                    $title     =   isset($this->value->gallery_image_title) ? $this->value->gallery_image_title[$i] : '';
+                                    $image     =   htmlspecialchars((string) $this->value->gallery_image[$i], ENT_QUOTES, 'UTF-8');
+                                    $title     =   htmlspecialchars(isset($this->value->gallery_image_title[$i]) ? (string) $this->value->gallery_image_title[$i] : '', ENT_QUOTES, 'UTF-8');
                                     ?>
                                     <li class="media" data-name="<?php echo $image; ?>" data-source="server">
                                         <img class="mr-3 mb-2 preview-img" src="<?php echo Uri::root().'/images/tz_portfolio_plus/gallery/'.$input->getInt('id').'/'.$image; ?>" alt="Generic placeholder image">
@@ -193,7 +194,7 @@ var GalleryContent = window.GalleryContent || {};
         <!-- File item template -->
         <script type="text/html" id="gallery_files_template">
             <li class="media">
-                <img class="mr-3 mb-2 preview-img" src="https://via.placeholder.com/150" alt="Generic placeholder image">
+                <img class="mr-3 mb-2 preview-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Generic placeholder image">
                 <div class="media-body mb-1">
                     <p class="mb-2">
                         <strong class="filename">%%filename%%</strong> - Status: <span class="text-muted">Waiting</span> - <em class="grid_featured"><input type="radio" name="<?php echo $this->name; ?>[image_featured]" class="grid_image_featured" value="" /> <?php echo Text::_('JFEATURED'); ?></em> - <a href="#" class="delete_grid_image"><?php echo Text::_('JACTION_DELETE'); ?></a>

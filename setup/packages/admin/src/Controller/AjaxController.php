@@ -28,6 +28,7 @@ defined('_JEXEC') or die;
 use Joomla\CMS\Application\ApplicationHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Image\Image;
+use Joomla\CMS\Session\Session;
 use Joomla\Filesystem\Folder;
 use Joomla\Filesystem\Path;
 use Joomla\Filesystem\File;
@@ -47,12 +48,17 @@ class AjaxController extends BaseController
             $japp   = Factory::getApplication();
             $input  = $japp -> input;
 
-            if(!$japp->isClient('administrator') && $input -> get('view') != 'addon'){
+            // Uploading writes files: administrator only, with a valid token and the right to create or edit articles
+            $user   = $japp -> getIdentity();
+            if(!$japp->isClient('administrator') || !Session::checkToken('request')
+                || (!$user -> authorise('core.create', 'com_tz_portfolio')
+                    && !$user -> authorise('core.edit', 'com_tz_portfolio')
+                    && !$user -> authorise('core.edit.own', 'com_tz_portfolio'))){
                 throw new \RuntimeException('You are not authorized!');
             }
 
             // Get the uploaded file information.
-            // Do not change the filter type 'raw'. We need this to let files containing PHP code to upload. See JInputFiles::get.
+            // Filter type 'raw': the image check below decides what is accepted. See JInputFiles::get.
             $userfile   =   $input->files->get('file', null, 'raw');
             $folder     =   $input->get('folder','');
             $addon_type      =   $input->get('type','');
@@ -76,9 +82,21 @@ class AjaxController extends BaseController
                     throw new \RuntimeException('Unknown errors.');
             }
 
+            // The folder is the temporary one the gallery field created (uniqid('gallery_'))
+            if (!preg_match('/^gallery_[a-z0-9]{6,40}$/', (string) $folder)) {
+                throw new \RuntimeException('Invalid parameters.');
+            }
+
+            // Only real images, whatever the file is called
+            $extension  = strtolower(File::getExt($userfile['name']));
+            $basename   = ApplicationHelper::stringURLSafe(File::stripExt($userfile['name']));
+            if (!in_array($extension, array('bmp', 'gif', 'jpg', 'jpeg', 'png', 'webp'), true) || $basename === ''
+                || !is_uploaded_file($userfile['tmp_name']) || !@getimagesize($userfile['tmp_name'])) {
+                throw new \RuntimeException('Only image files can be uploaded.');
+            }
+
             // Build the appropriate paths.
-            $filename           =   ApplicationHelper::stringURLSafe(File::stripExt($userfile['name'])).'.'
-                .File::getExt($userfile['name']);
+            $filename           =   $basename . '.' . $extension;
 
             $config             =   Factory::getApplication()->getConfig();
             $tmp_dest           =   $config->get('tmp_path') . '/' .$folder . '/' . $filename;
