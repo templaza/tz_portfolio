@@ -131,38 +131,38 @@ $statuses   = [
                     </div>
                 <?php }else{ ?>
                 <div class="tp-myarticles__table">
-                <table class="uk-table uk-table-hover uk-table-middle" id="myArticleList">
+                <table class="tp-table" id="myArticleList">
                     <thead>
                         <tr>
-                            <th class="tp-myarticles__check uk-visible@s">
+                            <th class="tp-myarticles__check tp-visible@s">
                                 <?php echo HTMLHelper::_('grid.checkall'); ?>
                             </th>
                             <th>
                                 <?php echo HTMLHelper::_('searchtools.sort', 'JGLOBAL_TITLE', 'a.title', $listDirn, $listOrder); ?>
                             </th>
-                            <th class="uk-text-nowrap uk-visible@l">
+                            <th class="tp-nowrap tp-visible@l">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'COM_TZ_PORTFOLIO_TYPE_OF_MEDIA', 'a.type', $listDirn, $listOrder); ?>
                             </th>
-                            <th class="uk-text-nowrap uk-visible@l">
+                            <th class="tp-nowrap tp-visible@l">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'COM_TZ_PORTFOLIO_GROUP', 'groupname', $listDirn, $listOrder); ?>
                             </th>
 
                             <?php if ($assoc) : ?>
-                            <th class="uk-text-nowrap uk-visible@l">
+                            <th class="tp-nowrap tp-visible@l">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'COM_TZ_PORTFOLIO_HEADING_ASSOCIATION', 'association', $listDirn, $listOrder); ?>
                             </th>
                             <?php endif;?>
 
-                            <th class="uk-text-nowrap">
+                            <th class="tp-nowrap">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'JSTATUS', 'a.state', $listDirn, $listOrder); ?>
                             </th>
-                            <th class="uk-text-nowrap uk-visible@s">
+                            <th class="tp-nowrap tp-visible@s">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'JDATE', 'a.created', $listDirn, $listOrder); ?>
                             </th>
-                            <th class="tp-myarticles__num uk-text-nowrap uk-visible@s">
+                            <th class="tp-myarticles__num tp-nowrap tp-visible@s">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'JGLOBAL_HITS', 'a.hits', $listDirn, $listOrder); ?>
                             </th>
-                            <th class="tp-myarticles__num uk-text-nowrap uk-visible@l">
+                            <th class="tp-myarticles__num tp-nowrap tp-visible@l">
                                 <?php echo HTMLHelper::_('searchtools.sort', 'COM_TZ_PORTFOLIO_PRIORITY', 'a.priority', $listDirn, $listOrder); ?>
                             </th>
                         </tr>
@@ -194,7 +194,7 @@ $statuses   = [
                             ?>
                             <tr class="row<?php echo $i % 2; ?>" sortable-group-id="<?php echo $item -> catid;
                             ?>" data-dragable-group="<?php echo $item->catid; ?>">
-                                <td class="tp-myarticles__check uk-visible@s">
+                                <td class="tp-myarticles__check tp-visible@s">
                                     <?php echo HTMLHelper::_('grid.id', $i, $item->id); ?>
                                 </td>
                                 <td class="tp-myarticles__main">
@@ -237,7 +237,7 @@ $statuses   = [
                                             endif;?>
                                         </span>
                                         <span><?php echo $this->escape($item->author_name); ?></span>
-                                        <span class="uk-hidden@s"><?php
+                                        <span class="tp-hidden@s"><?php
                                             echo HTMLHelper::_('date', $item->created, Text::_('DATE_FORMAT_LC4')); ?></span>
                                     </div>
 
@@ -293,14 +293,14 @@ $statuses   = [
                                         ?>
                                     </ul>
                                 </td>
-                                <td class="tp-myarticles__muted uk-visible@l">
+                                <td class="tp-myarticles__muted tp-visible@l">
                                     <?php echo $this -> escape($item -> type);?>
                                 </td>
-                                <td class="tp-myarticles__muted uk-visible@l">
+                                <td class="tp-myarticles__muted tp-visible@l">
                                     <?php echo $this -> escape($item -> groupname);?>
                                 </td>
                                 <?php if ($assoc) : ?>
-                                <td class="uk-visible@l">
+                                <td class="tp-visible@l">
                                     <?php if ($item->association) : ?>
                                         <?php echo HTMLHelper::_('contentadministrator.association', $item->id); ?>
                                     <?php endif; ?>
@@ -312,13 +312,13 @@ $statuses   = [
                                             echo Text::_($status[0]); ?></span>
                                     <?php } ?>
                                 </td>
-                                <td class="tp-myarticles__muted uk-text-nowrap uk-visible@s">
+                                <td class="tp-myarticles__muted tp-nowrap tp-visible@s">
                                     <?php echo HTMLHelper::_('date', $item->created, Text::_('DATE_FORMAT_LC4')); ?>
                                 </td>
-                                <td class="tp-myarticles__num uk-visible@s">
+                                <td class="tp-myarticles__num tp-visible@s">
                                     <?php echo (int) $item->hits; ?>
                                 </td>
-                                <td class="tp-myarticles__num uk-visible@l">
+                                <td class="tp-myarticles__num tp-visible@l">
                                     <?php echo (int) $item -> priority; ?>
                                 </td>
                             </tr>

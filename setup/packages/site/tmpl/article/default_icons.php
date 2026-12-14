@@ -25,6 +25,7 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
 
 $params     = $this -> item -> params;
 $canEdit	= $this->item->params->get('access-edit');
@@ -32,18 +33,18 @@ $canEdit	= $this->item->params->get('access-edit');
 
 <?php if (!$this->print) : ?>
     <?php if ($canEdit) : ?>
-        <div class="uk-flex uk-flex-right tp-item-icon" data-uk-dropnav="mode: click;">
-            <a class="uk-button uk-button-default uk-button-small" href="#">
-                <i class="fas fa-cog"></i><span data-uk-drop-parent-icon></span>
-            </a>
-            <?php // Note the actions class is deprecated. Use dropdown-menu instead. ?>
-            <div class="uk-dropdown">
-                <ul class="uk-nav uk-dropdown-nav actions">
+        <div class="tp-item-icon">
+            <details class="tp-dropdown">
+                <summary class="btn btn-sm btn-outline-secondary" aria-label="<?php echo Text::_('COM_TZ_PORTFOLIO_ARTICLE_TOOLS'); ?>">
+                    <i class="fas fa-cog" aria-hidden="true"></i> <i class="fas fa-caret-down" aria-hidden="true"></i>
+                </summary>
+                <?php // Note the actions class is deprecated. Use dropdown-menu instead. ?>
+                <ul class="actions">
                     <?php if ($canEdit) : ?>
                         <li class="edit-icon"> <?php echo HTMLHelper::_('tpicon.edit', $this->item, $params); ?> </li>
                     <?php endif; ?>
                 </ul>
-            </div>
+            </details>
         </div>
     <?php endif; ?>
 <?php else : ?>

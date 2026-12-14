@@ -45,8 +45,8 @@ window.TZ_Portfolio = window.TZ_Portfolio || {};
             }
 
             // Get current tag activated
-            if($("#portfolio .js-tp-filter-list .uk-active [data-tp-filter-tag-id]").length){
-                __params["tid"] = $("#portfolio .js-tp-filter-list .uk-active [data-tp-filter-tag-id]")
+            if($("#portfolio .js-tp-filter-list .tp-active [data-tp-filter-tag-id]").length){
+                __params["tid"] = $("#portfolio .js-tp-filter-list .tp-active [data-tp-filter-tag-id]")
                     .data("tp-filter-tag-id");
                 __is_filter_activated   = true;
             }
@@ -78,12 +78,12 @@ window.TZ_Portfolio = window.TZ_Portfolio || {};
             // append item elements
             var $newElems = $($(body.data.articles).children() );
 
-            $newElems.addClass("uk-animation-scale-up");
+            $newElems.addClass("tp-anim-in");
             // ensure that images load before adding to masonry layout
             $newElems.imagesLoaded(function(){
                 $container.infiniteScroll("appendItems", $newElems);
                 setTimeout(function(){
-                    $newElems.removeClass("uk-animation-scale-up");
+                    $newElems.removeClass("tp-anim-in");
                 }, 200);
             });
 
@@ -100,7 +100,7 @@ window.TZ_Portfolio = window.TZ_Portfolio || {};
             }
         });
 
-        $("#portfolio [data-uk-filter]").on("afterFilter", function(){
+        $("#portfolio [data-tp-filter]").on("tp:filter", function(){
 
             var __scroll = $("#portfolio .js-tp-portfolio").data("infiniteScroll");
 
@@ -125,7 +125,7 @@ window.TZ_Portfolio = window.TZ_Portfolio || {};
                 __scroll.updateGetAbsolutePath();
             }
 
-            if(!$(this).find(".js-tp-filter-list .uk-active").data("uk-filter-control")){
+            if(!$(this).find(".js-tp-filter-list .tp-active").attr("data-tp-filter-control")){
                 __scroll.hideAllStatus();
                 __scroll.button.canLoad = true;
                 $(__scroll.button.element).show();
@@ -206,7 +206,17 @@ window.TZ_Portfolio = window.TZ_Portfolio || {};
                         }
                     });
 
-                    UIkit.modal(dataObj).show();
+                    // Native <dialog>: close buttons, Esc, and clean up when closed
+                    var dialog = dataObj.filter("dialog").get(0) || dataObj.find("dialog").get(0);
+                    if (dialog && typeof dialog.showModal === "function") {
+                        $(dialog).on("click", "[data-tp-dialog-close]", function () {
+                            dialog.close();
+                        });
+                        dialog.addEventListener("close", function () {
+                            dataObj.remove();
+                        });
+                        dialog.showModal();
+                    }
 
                     // $('body').on('hidden.bs.modal', '[data-tp-dialog-modal]', function () {
                     //     $(this).removeData('bs.modal').remove();

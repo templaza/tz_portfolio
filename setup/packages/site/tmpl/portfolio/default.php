@@ -28,7 +28,7 @@ use Joomla\CMS\Language\Text;
 
 $params = &$this -> params;
 ?>
-<div id="portfolio" class="<?php echo $this->pageclass_sfx;?> uk-margin-medium-bottom">
+<div id="portfolio" class="tp-portfolio <?php echo $this->pageclass_sfx;?>">
     <?php if ($params->get('show_page_heading', 1)){ ?>
         <h1 class="page-heading">
             <?php echo $this->escape($params->get('page_heading')); ?>
@@ -51,20 +51,18 @@ $params = &$this -> params;
     ?>
 
     <?php if($params -> get('use_filter_first_letter',0)){?>
-        <div class="tp-letters uk-text-center">
+        <div class="tp-letters">
             <?php echo $this -> loadTemplate('letters');?>
         </div>
     <?php } ?>
 
-    <div data-uk-filter="target: .js-tp-portfolio" data-uk-margin>
+    <div class="tp-portfolio__body" data-tp-filter=".js-tp-portfolio">
 
         <?php if($params -> get('tz_show_filter',1)){ ?>
         <div class="js-tp-filter">
             <div class="filter-title"><?php echo Text::_('COM_TZ_PORTFOLIO_FILTER');?></div>
-            <div class="uk-grid-small uk-grid-divider uk-child-width-auto" data-uk-grid>
-                <div>
-                    <ul class="uk-subnav uk-subnav-pill js-tp-filter-list" data-uk-margin>
-                        <li class="uk-active" data-uk-filter-control><a href="#"><?php echo Text::_('JALL');?></a></li>
+            <ul class="tp-pills js-tp-filter-list">
+                        <li class="tp-active" data-tp-filter-control=""><a href="#" aria-pressed="true"><?php echo Text::_('JALL');?></a></li>
                         <?php
                         switch($params -> get('tz_filter_type','tags')){
                             default:
@@ -76,28 +74,24 @@ $params = &$this -> params;
                                 break;
                         }
                         ?>
-                    </ul>
-                </div>
-            </div>
+            </ul>
         </div>
         <?php } ?>
 
         <?php if($params -> get('show_sort',0) && ($sortfields = $params -> get('sort_fields',array('date','hits','title')))){
             $sort   = $params -> get('orderby_sec','rdate');
             ?>
-        <div>
+        <div class="js-tp-sort">
             <div class="filter-title"><?php echo Text::_('COM_TZ_PORTFOLIO_SORT_BY')?></div>
-            <div class="uk-grid-small uk-grid-divider uk-child-width-auto" data-uk-grid>
-                <div>
-                    <ul class="uk-subnav uk-subnav-pill" data-uk-margin>
+            <ul class="tp-pills">
                         <?php
-                        $active = ' class="uk-active"';
+                        $active = ' class="tp-active"';
                         foreach($sortfields as $sortfield):
                             switch($sortfield):
                                 case 'title':
                                     ?>
-                                    <li data-uk-filter-control="sort: data-name<?php
-                                    echo $sort == 'ralpha'?'; order: desc':'';?>"<?php
+                                    <li data-tp-sort="data-name" data-tp-order="<?php
+                                    echo $sort == 'ralpha'?'desc':'asc';?>"<?php
                                     echo ($sort == 'alpha' || $sort == 'ralpha')?$active:''?>>
                                         <a href="#title"><?php echo Text::_('COM_TZ_PORTFOLIO_TITLE');?></a>
                                     </li>
@@ -105,8 +99,8 @@ $params = &$this -> params;
                                     break;
                                 case 'date':
                                     ?>
-                                    <li data-uk-filter-control="sort: data-date<?php
-                                    echo $sort == 'rdate'?'; order: desc':'';?>"<?php
+                                    <li data-tp-sort="data-date" data-tp-order="<?php
+                                    echo $sort == 'rdate'?'desc':'asc';?>"<?php
                                     echo ($sort == 'date' || $sort == 'rdate')?$active:''?>>
                                         <a href="#date"><?php echo Text::_('COM_TZ_PORTFOLIO_DATE');?></a>
                                     </li>
@@ -114,8 +108,8 @@ $params = &$this -> params;
                                     break;
                                 case 'hits':
                                     ?>
-                                    <li data-uk-filter-control="sort: data-hits<?php
-                                    echo $sort == 'rhits'?'; order: desc':'';?>"<?php
+                                    <li data-tp-sort="data-hits" data-tp-order="<?php
+                                    echo $sort == 'rhits'?'desc':'asc';?>"<?php
                                     echo ($sort == 'hits' || $sort == 'rhits')?$active:''?>>
                                         <a href="#hits"><?php echo Text::_('JGLOBAL_HITS');?></a>
                                     </li>
@@ -124,9 +118,7 @@ $params = &$this -> params;
                             endswitch;
                         endforeach;
                         ?>
-                    </ul>
-                </div>
-            </div>
+            </ul>
         </div>
         <?php } ?>
 
@@ -135,7 +127,7 @@ $params = &$this -> params;
     
     <?php if($params -> get('tz_portfolio_layout', 'ajaxButton') == 'default'):?>
         <?php if (($params->def('show_pagination', 1) == 1  || ($params->get('show_pagination', 1) == 2)) && ($this->pagination->pagesTotal > 1)) : ?>
-            <div class="tp-pagination uk-margin-top">
+            <div class="tp-pagination">
                 <?php if ($params->def('show_pagination_results', 1)) : ?>
                     <p class="counter mr-2 mb-0">
                         <?php echo $this->pagination->getPagesCounter(); ?>

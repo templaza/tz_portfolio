@@ -67,12 +67,8 @@ class Textarea extends ExtraFieldCommon
     {
         $class = parent::getInputClass();
 
-        if(Factory::getApplication() -> isClient('administrator') && strpos($class, 'form-control') == false){
+        if(strpos(' '.$class.' ', ' form-control ') === false){
             $class  .= ' form-control';
-        }
-
-        if(strpos($class, 'uk-textarea') == false){
-            $class  .= ' uk-textarea';
         }
 
         return $class;

@@ -83,32 +83,32 @@ else
 
 $input  = $app->input;
 $column     =   [];
-$column[]   =   ($params -> get('column_lg', 1) && intval($params -> get('column_lg', 1))) ? 'uk-width-1-' . $params -> get('column_lg', 1).'@xl' : '';
-$column[]   =   ($params -> get('column_md', 1) && intval($params -> get('column_md', 1))) ? 'uk-width-1-' . $params -> get('column_md', 1) : 'col-md';
-$column[]   =   ($params -> get('column_sm', 1) && intval($params -> get('column_sm', 1))) ? 'uk-width-1-' . $params -> get('column_sm', 1) : 'col-sm';
-$column[]   =   ($params -> get('column', 1) && intval($params -> get('column', 1))) ? 'uk-width-1-' . $params -> get('column', 1) : 'col';
-$gutter     =   $params -> get('gutter', '') ? ' '. $params -> get('gutter', '') : '';
-//$column[]   =   ($params -> get('column_lg', 1) && intval($params -> get('column_lg', 1))) ? 'uk-width-' . 12/$params -> get('column_lg', 1).'@xl' : '';
-//$column[]   =   ($params -> get('column_md', 1) && intval($params -> get('column_md', 1))) ? 'uk-width-' . 12/$params -> get('column_md', 1) : 'col-md';
-//$column[]   =   ($params -> get('column_sm', 1) && intval($params -> get('column_sm', 1))) ? 'uk-width-' . 12/$params -> get('column_sm', 1) : 'col-sm';
-//$column[]   =   ($params -> get('column', 1) && intval($params -> get('column', 1))) ? 'uk-width-' . 12/$params -> get('column', 1) : 'col';
-//$gutter     =   $params -> get('gutter', '') ? ' '. $params -> get('gutter', '') : '';
+// Field widths (css/grid.css): "column" for phones, then @s, @m, @l; "auto" sizes the field to its content
+foreach (array('column' => '', 'column_sm' => '@s', 'column_md' => '@m', 'column_lg' => '@l') as $name => $bp) {
+    $value  = $params -> get($name, 1);
+    if ($value === 'auto') {
+        $column[]   = 'tp-w-auto' . $bp;
+    } elseif (in_array((int) $value, array(1, 2, 3, 4, 6), true)) {
+        $column[]   = 'tp-w-1-' . (int) $value . $bp;
+    }
+}
+$gutter     =   array('gx-1' => 'small', 'gx-2' => 'small', 'gx-3' => 'medium', 'gx-4' => 'large', 'gx-5' => 'large')[$params -> get('gutter', '')] ?? 'small';
 $button_width   =   $params -> get('button_width', '') ? ' style="width:'. $params -> get('button_width', '').'px;"' : '';
 ?>
 <div class="tz-filter<?php echo $moduleclass_sfx ?>">
     <form action="<?php echo Route::_('index.php?option=com_tz_portfolio&view=search&Itemid='.$mitemid);?>"
-          method="post" class="uk-form-stacked">
-        <div class="uk-grid-small" data-uk-grid>
+          method="post" class="tp-filter-form">
+        <div class="tp-row tp-gap-<?php echo $gutter; ?>">
         <?php if($params -> get('show_search_word', 1)) { ?>
             <div class="<?php echo implode(' ', $column); ?>">
-                <div class="uk-margin">
+                <div>
                     <?php if($params -> get('show_box_label', 1)){?>
-                        <label for="mod_tz_portfolio_filter-searchword" class="uk-form-label"><?php echo $label ?></label>
+                        <label for="mod_tz_portfolio_filter-searchword" class="form-label"><?php echo $label ?></label>
                     <?php }?>
-                    <div class="uk-form-controls">
+                    <div>
                         <input type="search" name="searchword" id="mod_tz_portfolio_filter-searchword"
                                maxlength="<?php echo $maxlength; ?>"
-                               class="uk-input" placeholder="<?php echo $text;?>"
+                               class="form-control" placeholder="<?php echo $text;?>"
                                value="<?php echo ($input->get('option') == 'com_tz_portfolio') ? $input->getString('searchword') : ''; ?>"/>
                     </div>
                 </div>
@@ -120,10 +120,10 @@ $button_width   =   $params -> get('button_width', '') ? ' style="width:'. $para
             <div class="<?php echo implode(' ', $column); ?>">
                 <div>
                     <?php if($params -> get('show_category_text', 1)){ ?>
-                        <label class="uk-form-label" for="catid"><?php echo ($text = $params -> get('category_text'))?$text:Text::_('MOD_TZ_PORTFOLIO_FILTER_CATEGORY');?></label>
+                        <label class="form-label" for="catid"><?php echo ($text = $params -> get('category_text'))?$text:Text::_('MOD_TZ_PORTFOLIO_FILTER_CATEGORY');?></label>
                     <?php } ?>
-                    <div class="uk-form-controls">
-                        <select name="id" class="uk-select" id="catid">
+                    <div>
+                        <select name="id" class="form-select" id="catid">
                             <?php echo HTMLHelper::_('select.options', $categoryOptions, 'value', 'text',
                                 (($input -> get('option') == 'com_tz_portfolio')?$input -> get('id'):'')); ?>
                         </select>
@@ -133,15 +133,20 @@ $button_width   =   $params -> get('button_width', '') ? ' style="width:'. $para
             <?php
             }
         if($advfilter && $params -> get('show_fields', 1)){
-            if ($params -> get('show_group_title', 0)) echo '<div class="col-12">';
+            if ($params -> get('show_group_title', 0)) echo '<div class="tp-w-1-1">';
             require ModuleHelper::getLayoutPath('mod_tz_portfolio_filter', 'default_filter');
             if ($params -> get('show_group_title', 0)) echo '</div>';
         }
         ?>
-            <div class="<?php echo $params -> get('search_inline', 0) ? 'uk-width-auto' : 'uk-width-expand'; ?>">
+            <div class="<?php echo $params -> get('search_inline', 0) ? 'tp-w-auto' : 'tp-w-expand'; ?>">
                 <?php if($params -> get('button', 1)){?>
                 <div<?php echo $button_width; ?>>
-                    <button class="uk-button uk-width-1-1 <?php echo $params -> get('button_style', 'btn-primary'); ?>">
+                    <?php
+                    // Values saved before v5 were UIkit classes (uk-button-*)
+                    $buttonStyle = strtr($params -> get('button_style', 'btn-primary'), array('uk-button-default' => 'btn-outline-secondary',
+                        'uk-button-text' => 'btn-link', 'uk-button-' => 'btn-'));
+                    ?>
+                    <button type="submit" class="btn w-100 <?php echo htmlspecialchars($buttonStyle, ENT_QUOTES, 'UTF-8'); ?>">
                         <?php
                         $btn_output = null;
                         if($imagebutton){

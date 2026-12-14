@@ -28,7 +28,7 @@ $params = $this -> item -> params;
 if($params -> get('show_title',1)) {
     $htag    = $this->params->get('show_page_heading', 1) ? 'h2' : 'h1';
     ?>
-    <<?php echo $htag; ?> class="tp-item-title uk-article-title" itemprop="name">
+    <<?php echo $htag; ?> class="tp-item-title" itemprop="name">
     <?php echo $this->escape($this->item->title); ?>
     </<?php echo $htag; ?>>
     <?php

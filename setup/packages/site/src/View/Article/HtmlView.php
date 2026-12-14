@@ -701,7 +701,7 @@ class HtmlView extends BaseHtmlView
         if($container){
             $out   .= '<div class="'.$container.'">';
         }
-        $out   .= '<div'.($grid ? ' class="'.$grid.'"' : '').' data-uk-grid>'."\n".$columns.'</div>';
+        $out   .= '<div class="'.$grid.'">'."\n".$columns.'</div>';
         if($container){
             $out   .= '</div>';
         }

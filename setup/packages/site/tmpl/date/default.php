@@ -55,9 +55,8 @@ echo $this->pageclass_sfx;?>" itemscope itemtype="http://schema.org/Blog">
             <?php if (!empty($this->items)) :
                 ?>
 
-            <div class="tp-date-items uk-padding-small uk-padding-remove-horizontal<?php
-            echo $col > 1 ? ' tp-date-items--grid uk-grid-medium uk-child-width-1-1 uk-child-width-1-2@s uk-child-width-1-'.(int) $col.'@m' : '';?>"<?php
-            echo $col > 1?' data-uk-grid':'';?> itemscope itemtype="http://schema.org/Blog" >
+            <div class="tp-date-items<?php
+            echo $col > 1 ? ' tp-date-items--grid tp-grid tp-gap-medium tp-cols-1 tp-cols-2@s tp-cols-'.(int) $col.'@m' : '';?>" itemscope itemtype="http://schema.org/Blog" >
                 <?php
                 $col        = $this->params -> get('article_columns', 1);
 
@@ -66,13 +65,13 @@ echo $this->pageclass_sfx;?>" itemscope itemtype="http://schema.org/Blog">
 
                     <?php if(isset($item -> date_group) AND !empty($item -> date_group)
                         AND $date != strtotime(date(Text::_('COM_TZ_PORTFOLIO_DATE_FORMAT_LC3'),strtotime($item -> date_group))) ):?>
-                    <div class="tp-date-group uk-width-1-1">
-                        <h2 class="tp-date-heading uk-heading-divider uk-display-inline-block uk-text-success uk-margin-top uk-margin-bottom"><?php echo HTMLHelper::_('date',
+                    <div class="tp-date-group">
+                        <h2 class="tp-date-heading"><?php echo HTMLHelper::_('date',
                                 $item -> date_group,Text::_('COM_TZ_PORTFOLIO_DATE_FORMAT_LC3'));?></h2>
                     </div>
                     <?php endif;?>
 
-                    <div class="tp-item uk-article <?php echo $item->state == 0 ? ' system-unpublished' : null; ?>"
+                    <div class="tp-item <?php echo $item->state == 0 ? ' system-unpublished' : null; ?>"
                          itemprop="blogPost" itemscope itemtype="http://schema.org/BlogPosting">
                         <?php
                             $this->item = &$item;

@@ -37,21 +37,21 @@ if($items = $this -> items){
     $date_format    = 'l, d F Y H:i';
     $enable_masonry = $pparams -> get('enable_masonry', 1);
 
-    // Responsive columns (UIkit child width): base size, then @s, @m, @l, @xl; "inherit" keeps the smaller size.
-    $gridClass  = array('js-tp-portfolio', 'uk-margin-medium-top');
+    // Responsive columns: base size, then @s, @m, @l, @xl; "inherit" keeps the smaller size.
+    $gridClass  = array('js-tp-portfolio', 'tp-grid', 'tp-portfolio__grid');
     foreach(array('xs' => 1, 's' => 2, 'm' => 3, 'l' => 'inherit', 'xl' => 'inherit') as $size => $default){
         $columns    = (int) $pparams -> get('column_'.$size, $default);
         if($columns >= 1 && $columns <= 6){
-            $gridClass[]    = 'uk-child-width-1-'.$columns.($size != 'xs'?'@'.$size:'');
+            $gridClass[]    = 'tp-cols-'.$columns.($size != 'xs'?'@'.$size:'');
         }
     }
     $gap    = $pparams -> get('column_gap', 'default');
     if(in_array($gap, array('small', 'medium', 'large', 'collapse'))){
-        $gridClass[]    = 'uk-grid-'.$gap;
+        $gridClass[]    = 'tp-gap-'.$gap;
     }
 ?>
-<div class="<?php echo implode(' ', $gridClass); ?>" data-uk-grid="<?php
-echo $enable_masonry?' masonry: '.$this -> escape($pparams -> get('masonry_layout', 'pack')):'';?>">
+<div class="<?php echo implode(' ', $gridClass); ?>"<?php
+echo $enable_masonry?' data-tp-masonry="'.($pparams -> get('masonry_layout', 'pack') == 'next' ? 'next' : 'pack').'"':'';?>>
     <?php
     foreach($this -> items as $i => $item){
         $this -> item   = $item;
@@ -72,20 +72,20 @@ echo $enable_masonry?' masonry: '.$this -> escape($pparams -> get('masonry_layou
     echo $item -> title;?>" data-date="<?php echo strtotime($item -> created);
     ?>" data-hits="<?php echo (int) $item -> hits; ?>"<?php
     echo !empty($tag_filter)?' data-filter-tag="'.$tag_filter.'"':''?> data-tp-id="<?php echo $item -> id; ?>">
-        <div class="uk-card uk-card-default">
+        <div class="tp-card">
             <?php
             // Display media from plugin of group tz_portfolio_plus_mediatype
             echo $this -> loadTemplate('media');
             ?>
-            <div class="uk-card-body">
+            <div class="tp-card__body">
                 <?php if ($params -> get('access-edit')){ ?>
-                     <div class="uk-float-right"><?php echo HTMLHelper::_('tpicon.edit', $item, $params); ?></div>
+                     <div class="tp-card__edit"><?php echo HTMLHelper::_('tpicon.edit', $item, $params); ?></div>
                 <?php } ?>
 
                 <?php if($params -> get('show_cat_title',1)){ ?>
-                    <h2 class="tp-item-title uk-card-title" itemprop="name">
+                    <h2 class="tp-item-title" itemprop="name">
                         <?php if($params->get('cat_link_titles',1)){ ?>
-                            <a href="<?php echo $item ->link; ?>"  itemprop="url" class="uk-link-heading">
+                            <a href="<?php echo $item ->link; ?>"  itemprop="url">
                                 <?php echo $this->escape($item -> title); ?>
                             </a>
                         <?php }else{ ?>
@@ -104,14 +104,14 @@ echo $enable_masonry?' masonry: '.$this -> escape($pparams -> get('masonry_layou
                     or !empty($item -> event -> beforeDisplayAdditionInfo)
                     or !empty($item -> event -> afterDisplayAdditionInfo)){
                     ?>
-                    <div class="tp-portfolio__info uk-article-meta uk-margin-bottom">
+                    <div class="tp-portfolio__info">
 
                         <?php echo $item -> event -> beforeDisplayAdditionInfo;?>
 
                         <?php if ($params->get('show_cat_category',0)){ ?>
                             <?php $title = $this->escape($item->category_title);
                             $url = '<a href="' . $item -> category_link
-                                . '" itemprop="genre" class="uk-link-text">' . $title . '</a>';
+                                . '" itemprop="genre">' . $title . '</a>';
                             $lang_text  = 'COM_TZ_PORTFOLIO_CATEGORY';
 
                             if(isset($item -> second_categories) && $item -> second_categories
@@ -123,12 +123,12 @@ echo $enable_masonry?' masonry: '.$this -> escape($pparams -> get('masonry_layou
                                         $url    .= ', ';
                                     }
                                     $url    .= '<a href="' . $scategory -> link
-                                        . '" itemprop="genre" class="uk-link-text">' . $scategory -> title . '</a>';
+                                        . '" itemprop="genre">' . $scategory -> title . '</a>';
                                     $title  .= $this->escape($scategory -> title);
                                 }
                             }?>
                             <div class="tp-item-category" itemprop="genre">
-                                <span data-uk-icon="icon: folder; ratio: 0.75"></span>
+                                <span class="tp-icon fas fa-folder" aria-hidden="true"></span>
                                 <?php if ($params->get('cat_link_category',1)){?>
                                     <?php echo Text::sprintf($lang_text, $url); ?>
                                 <?php }else{ ?>
@@ -141,7 +141,7 @@ echo $enable_masonry?' masonry: '.$this -> escape($pparams -> get('masonry_layou
                             <div class="tp-item-parent-category">
                                 <?php $title = $this->escape($item->parent_title);
                                 $url = '<a href="' . Route::_(RouteHelper::getCategoryRoute($item->parent_id))
-                                    . '" itemprop="genre" class="uk-link-text">' . $title . '</a>'; ?>
+                                    . '" itemprop="genre">' . $title . '</a>'; ?>
                                 <?php if ($params->get('cat_link_parent_category', 1)) : ?>
                                     <?php echo Text::sprintf('COM_TZ_PORTFOLIO_PARENT', $url); ?>
                                 <?php else : ?>
@@ -152,21 +152,21 @@ echo $enable_masonry?' masonry: '.$this -> escape($pparams -> get('masonry_layou
 
                         <?php if ($params->get('show_cat_create_date',0)) : ?>
                             <div class="tp-item-created" itemprop="dateCreated">
-                                <span data-uk-icon="icon: calendar; ratio: 0.75"></span>
+                                <span class="tp-icon fas fa-calendar" aria-hidden="true"></span>
                                 <?php echo Text::sprintf('COM_TZ_PORTFOLIO_CREATED_DATE_ON', HTMLHelper::_('date', $item->created, $date_format)); ?>
                             </div>
                         <?php endif; ?>
 
                         <?php if ($params->get('show_cat_modify_date', 0)) : ?>
                             <div class="tp-item-modified" itemprop="dateModified">
-                                <span data-uk-icon="icon: clock; ratio: 0.75"></span>
+                                <span class="tp-icon fas fa-clock-rotate-left" aria-hidden="true"></span>
                                 <?php echo Text::sprintf('COM_TZ_PORTFOLIO_LAST_UPDATED', HTMLHelper::_('date', $item->modified, $date_format)); ?>
                             </div>
                         <?php endif; ?>
 
                         <?php if ($params->get('show_cat_publish_date',0)) : ?>
                             <div class="tp-item-published" itemprop="datePublished">
-                                <span data-uk-icon="icon: future; ratio: 0.75"></span>
+                                <span class="tp-icon fas fa-calendar-check" aria-hidden="true"></span>
                                 <?php echo Text::sprintf('COM_TZ_PORTFOLIO_PUBLISHED_DATE_ON', HTMLHelper::_('date', $item->publish_up, $date_format)); ?>
                             </div>
                         <?php endif; ?>
@@ -177,11 +177,11 @@ echo $enable_masonry?' masonry: '.$this -> escape($pparams -> get('masonry_layou
                                 <?php $author = ($item->created_by_alias ? $item->created_by_alias : $author);?>
                                 <?php $author = '<span itemprop="name">' . $author . '</span>'; ?>
 
-                                <span data-uk-icon="icon: user; ratio: 0.75"></span>
+                                <span class="tp-icon fas fa-user" aria-hidden="true"></span>
                                 <?php if ($params->get('cat_link_author', 1)):?>
                                     <?php 	echo Text::sprintf('COM_TZ_PORTFOLIO_WRITTEN_BY' ,
                                         HTMLHelper::_('link', $item -> author_link, $author, array(
-                                                'itemprop' => 'url', 'class' => 'uk-link-text'))); ?>
+                                                'itemprop' => 'url'))); ?>
                                 <?php else :?>
                                     <?php echo Text::sprintf('COM_TZ_PORTFOLIO_WRITTEN_BY', $author); ?>
                                 <?php endif; ?>
@@ -190,7 +190,7 @@ echo $enable_masonry?' masonry: '.$this -> escape($pparams -> get('masonry_layou
 
                         <?php if ($params->get('show_cat_hits', 0)) : ?>
                             <div class="tp-item-hit">
-                                <span data-uk-icon="icon: eye; ratio: 0.75"></span>
+                                <span class="tp-icon fas fa-eye" aria-hidden="true"></span>
                                 <?php echo Text::sprintf('COM_TZ_PORTFOLIO_ARTICLE_HITS', $item->hits); ?>
                                 <meta itemprop="interactionCount" content="UserPageVisits:<?php echo $item->hits; ?>" />
                             </div>
@@ -222,7 +222,7 @@ echo $enable_masonry?' masonry: '.$this -> escape($pparams -> get('masonry_layou
                 ?>
 
                 <?php  if ($params->get('show_cat_intro',1) AND !empty($item -> introtext)){?>
-                    <div class="tp-item-introtext uk-margin-bottom" itemprop="description">
+                    <div class="tp-item-introtext" itemprop="description">
                         <?php echo $item -> introtext;?>
                     </div>
                 <?php } ?>
@@ -238,7 +238,7 @@ echo $enable_masonry?' masonry: '.$this -> escape($pparams -> get('masonry_layou
                 ?>
 
                 <?php if($params -> get('show_cat_readmore',1)){?>
-                    <a class="uk-button uk-button-primary tp-item-readmore" href="<?php echo $item ->link; ?>">
+                    <a class="tp-item-readmore" href="<?php echo $item ->link; ?>">
                         <?php echo Text::sprintf('COM_TZ_PORTFOLIO_READ_MORE'); ?>
                     </a>
                 <?php } ?>

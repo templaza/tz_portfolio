@@ -33,7 +33,7 @@ $columns    = max(1, min(6, (int) $params -> get('categories_columns', 3)));
 
 $listClass  = 'tp-categories__items tp-categories__items--' . $layout;
 if($layout === 'grid'){
-    $listClass  .= ' uk-grid-medium uk-child-width-1-1 uk-child-width-1-2@s uk-child-width-1-' . $columns . '@m';
+    $listClass  .= ' tp-grid tp-gap-medium tp-cols-1 tp-cols-2@s tp-cols-' . $columns . '@m';
 }
 ?>
 <div class="tp-categories tp-categories--<?php echo $layout . $this -> pageclass_sfx; ?>">
@@ -57,7 +57,7 @@ if($layout === 'grid'){
         <?php endif; ?>
     <?php endif; ?>
 
-    <div class="<?php echo $listClass; ?>"<?php echo $layout === 'grid' ? ' data-uk-grid' : ''; ?>>
+    <div class="<?php echo $listClass; ?>">
         <?php echo $this -> loadTemplate('items'); ?>
     </div>
 </div>

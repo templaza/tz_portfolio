@@ -36,14 +36,14 @@ if($this -> item && isset($this -> item -> media)){
 }
 die(__FILE__);
 ?>
-<div class="uk-margin">
-    <label class="uk-form-label" for="form-stacked-text"><?php echo $form -> getLabel('url',$group);?></label>
-    <div class="uk-form-controls">
+<div class="control-group">
+    <div class="control-label"><?php echo $form -> getLabel('url',$group);?></div>
+    <div class="controls">
         <?php echo $form -> getInput('url',$group);?>
         <?php
         if($image && isset($image['url']) && !empty($image['url'])){
             ?>
-            <div class="uk-margin">
+            <div class="control-group">
                 <?php
                 echo $form -> getInput('url_remove',$group,$image['url']);
                 ?>
@@ -53,13 +53,13 @@ die(__FILE__);
         ?>
     </div>
 </div>
-<div class="uk-margin">
-    <label class="uk-form-label" for="form-stacked-text"><?php echo $form -> getLabel('url_detail',$group);?></label>
-    <div class="uk-form-controls"><?php echo $form -> getInput('url_detail',$group);?>
+<div class="control-group">
+    <div class="control-label"><?php echo $form -> getLabel('url_detail',$group);?></div>
+    <div class="controls"><?php echo $form -> getInput('url_detail',$group);?>
         <?php
         if($image && isset($image['url_detail']) && !empty($image['url_detail'])){
             ?>
-            <div class="uk-margin">
+            <div class="control-group">
                 <?php
                 echo $form -> getInput('url_detail_remove',$group);
                 ?>
@@ -69,9 +69,9 @@ die(__FILE__);
         ?>
     </div>
 </div>
-<div class="uk-margin">
-    <label class="uk-form-label" for="form-stacked-text"><?php echo $form -> getLabel('caption',$group);?></label>
-    <div class="uk-form-controls">
+<div class="control-group">
+    <div class="control-label"><?php echo $form -> getLabel('caption',$group);?></div>
+    <div class="controls">
         <?php echo $form -> getInput('caption',$group);?>
     </div>
 </div>

@@ -30,20 +30,19 @@ $modalId    = 'tp-myarticle__approve';
 $cids       = $this -> state -> get('article.id', array());
 
 ?>
-    <div id="<?php echo $modalId; ?>" class="tp-dialog-modal" data-uk-modal><div class="uk-modal-dialog">
-            <button class="uk-modal-close-default" type="button" data-uk-close></button>
-            <div class="uk-modal-header">
-                <h4 class="uk-modal-title"><?php echo Text::_('COM_TZ_PORTFOLIO_APPROVE_ARTICLE'); ?></h4>
+    <dialog id="<?php echo $modalId; ?>" class="tp-dialog tp-dialog-modal" aria-labelledby="<?php echo $modalId; ?>-title">
+            <button class="tp-dialog__close" type="button" data-tp-dialog-close aria-label="<?php echo Text::_('JCLOSE'); ?>">&times;</button>
+            <div class="tp-dialog__header">
+                <h4 id="<?php echo $modalId; ?>-title"><?php echo Text::_('COM_TZ_PORTFOLIO_APPROVE_ARTICLE'); ?></h4>
             </div>
-            <div class="uk-modal-body">
+            <div class="tp-dialog__body">
                 <?php echo Text::_('COM_TZ_PORTFOLIO_DIALOG_CONFIRM_APRROVE_CONTENT'); ?>
             </div>
-            <div class="uk-modal-footer uk-text-right">
-                <a class="uk-button uk-button-default uk-modal-close"><?php echo Text::_('JCANCEL');?></a>
-                <a class="uk-button uk-button-primary" data-submit-button><?php echo Text::_('COM_TZ_PORTFOLIO_APPROVE');?></a>
+            <div class="tp-dialog__footer">
+                <button type="button" class="btn btn-secondary" data-tp-dialog-close><?php echo Text::_('JCANCEL');?></button>
+                <button type="button" class="btn btn-primary" data-submit-button><?php echo Text::_('COM_TZ_PORTFOLIO_APPROVE');?></button>
             </div>
-        </div>
-    </div>
+    </dialog>
 <?php
 
 //echo JHtml::_(

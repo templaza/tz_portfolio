@@ -72,8 +72,8 @@ class Radio extends ExtraFieldCommon
             }else {
                 $class[] = 'form-check-input';
             }
-        }elseif(!in_array('uk-radio', $class)) {
-            $class[] = 'uk-radio';
+        }elseif(!in_array('form-check-input', $class)) {
+            $class[] = 'form-check-input';
         }
 
         if ($class) {
