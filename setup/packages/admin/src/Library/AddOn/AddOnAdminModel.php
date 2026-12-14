@@ -60,7 +60,9 @@ class AddOnAdminModel extends AdminModel
         $xml_file   = Path::clean($path.'/'.$name.'.xml');
         $xml_file   = file_exists($xml_file)?$xml_file:Path::clean($path2.'/'.$name.'.xml');
         if(file_exists($xml_file)) {
-            $form = $this->loadForm('plg_' . $this->plugin_type . '_' . $name . '.' . $name, $name,
+            // The full path, not the name: add-ons of two groups can have the same name (content/video and
+            // mediatype/video) and a name is searched in the form paths of every add-on
+            $form = $this->loadForm('plg_' . $this->plugin_type . '_' . $name . '.' . $name, $xml_file,
                 array('control' => 'jform', 'load_data' => $loadData));
         }
 
