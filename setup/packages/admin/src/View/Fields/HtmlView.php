@@ -98,9 +98,9 @@ class HtmlView extends BaseHtmlView
         $user       = $this->getCurrentUser();
         $toolbar    = $this->getDocument()->getToolbar();
 
-        // Get the results for each action.
-        $canDo = TZ_PortfolioHelper::getActions('group',
-            $this->state->get('com_tz_portfolio_plus.filter.group'));
+        // Get the results for each action. Fields inherit their permissions from the component, not from
+        // the group chosen in the filter (FieldModel checks each field), so the buttons use the component.
+        $canDo = TZ_PortfolioHelper::getActions('group');
 
         ToolBarHelper::title(Text::_('COM_TZ_PORTFOLIO_FIELDS_MANAGER'), 'file-2');
 

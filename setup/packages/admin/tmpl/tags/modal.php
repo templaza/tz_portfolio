@@ -41,7 +41,7 @@ $listOrder	= $this->escape($this->state->get('list.ordering'));
 $listDirn	= $this->escape($this->state->get('list.direction'));
 ?>
 
-<form action="<?php echo Route::_('index.php?option=com_tz_portfolio_plus&view=tags&layout=modal&tmpl=component&function='
+<form action="<?php echo Route::_('index.php?option=com_tz_portfolio&view=tags&layout=modal&tmpl=component&function='
     .$function.'&'.Session::getFormToken().'=1');?>"
       method="post" name="adminForm" id="adminForm" class="form-inline tpContainer">
 
@@ -90,7 +90,7 @@ $listDirn	= $this->escape($this->state->get('list.direction'));
                         <a style="cursor: pointer;" class="pointer hasTooltip"
                            data-placement="bottom"
                            data-original-title="<?php echo $item -> title;?>"
-                           onclick="if (window.parent) window.parent.<?php echo $this->escape($function);?>('<?php echo $item->id; ?>', '<?php echo $this->escape(addslashes($item->title)); ?>', '', null, 'index.php?option=com_tz_portfolio_plus&view=tags&id=<?php echo $item -> id;?>');"
+                           onclick="if (window.parent) window.parent.<?php echo $this->escape($function);?>('<?php echo $item->id; ?>', '<?php echo $this->escape(addslashes($item->title)); ?>', '', null, 'index.php?option=com_tz_portfolio&view=tags&id=<?php echo $item -> id;?>');"
                         >
                             <?php echo $item -> title;?>
                         </a>

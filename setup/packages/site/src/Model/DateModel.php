@@ -69,7 +69,7 @@ class DateModel extends ListModel
         $app	= Factory::getApplication('site');
 
         // Load the parameters. Merge Global and Menu Item params into new object
-        $params = $app->getParams('com_tz_portfolio_plus');
+        $params = $app->getParams('com_tz_portfolio');
 
         $pk = $params -> get('tz_catid',array());
         $this->setState('category.id', $pk);
@@ -81,7 +81,7 @@ class DateModel extends ListModel
         $query	= $db->getQuery(true);
         $groups	= implode(',', $user->getAuthorisedViewLevels());
 
-        if ((!$user->authorise('core.edit.state', 'com_tz_portfolio_plus')) &&  (!$user->authorise('core.edit', 'com_tz_portfolio_plus'))){
+        if ((!$user->authorise('core.edit.state', 'com_tz_portfolio')) &&  (!$user->authorise('core.edit', 'com_tz_portfolio'))){
             // limit to published for people who can't edit or edit.state.
             $this->setState('filter.published', 1);
             // Filter by start and end dates.
@@ -452,7 +452,7 @@ class DateModel extends ListModel
             $groups	= $user->getAuthorisedViewLevels();
 
             // Get the global params
-            $globalParams = ComponentHelper::getParams('com_tz_portfolio_plus', true);
+            $globalParams = ComponentHelper::getParams('com_tz_portfolio', true);
 
             // Variable date
             $date   = null;
@@ -532,7 +532,9 @@ class DateModel extends ListModel
 
             return $items;
         }
-        return false;
+
+        // An empty list is an array, so the view can count it. A failed query still returns false.
+        return $items;
     }
 
     public function getCategory()

@@ -94,9 +94,9 @@ class HtmlView extends BaseHtmlView {
             }
         }
 
-        if($user->authorise('core.admin', 'com_tz_portfolio_plus')
-            || $user->authorise('core.options', 'com_tz_portfolio_plus')){
-            ToolBarHelper::preferences('com_tz_portfolio_plus');
+        if($user->authorise('core.admin', 'com_tz_portfolio')
+            || $user->authorise('core.options', 'com_tz_portfolio')){
+            ToolBarHelper::preferences('com_tz_portfolio');
         }
 
         ToolBarHelper::help('JHELP_CONTENT_ARTICLE_MANAGER',false,

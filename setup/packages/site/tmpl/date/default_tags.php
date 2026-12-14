@@ -26,10 +26,14 @@ defined('_JEXEC') or die();
 use Joomla\CMS\Language\Text;
 
 $params     = $this -> item -> params;
-if($params -> get('show_date_tags', 1) && $this -> item && isset($this -> item -> tags)):
-    echo Text::sprintf('COM_TZ_PORTFOLIO_TAGS','');
+if($params -> get('show_date_tags', 1) && $this -> item && !empty($this -> item -> tags)){
     ?>
-    <?php foreach($this -> item -> tags as $i => $item): ?>
-    <a href="<?php echo $item ->link; ?>"><?php echo $item -> title;?></a><?php if($i != count($this -> item -> tags) - 1):?><span><?php echo ','?></span><?php endif;?>
-<?php endforeach;?>
-<?php endif;?>
+    <div class="tpp-item-tags">
+        <span class="tp-icon fas fa-tag" aria-hidden="true"></span>
+        <?php echo Text::sprintf('COM_TZ_PORTFOLIO_TAGS',''); ?>
+        <?php foreach($this -> item -> tags as $i => $item): ?>
+            <a href="<?php echo htmlspecialchars($item -> link, ENT_QUOTES, 'UTF-8', false); ?>">#<?php echo $this -> escape($item -> title); ?></a>
+            <?php if($i != count($this -> item -> tags) - 1):?><span><?php echo ','?></span><?php endif;?>
+        <?php endforeach;?>
+    </div>
+<?php }

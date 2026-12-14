@@ -190,7 +190,7 @@ $wa->useScript('table.columns')
                                 </th>
                                 <td class="center text-center"><?php echo $item -> inheritFrom;?></td>
                                 <td class="small hidden-phone">
-                                    <a href="index.php?option=com_TZ_PORTFOLIO&task=group.edit&id=<?php echo $item -> groupid;?>"><?php echo $item -> groupname;?></a>
+                                    <a href="index.php?option=com_tz_portfolio&task=group.edit&id=<?php echo (int) $item -> groupid;?>"><?php echo $this->escape($item -> groupname);?></a>
                                 </td>
                                 <td class="small hidden-phone">
                                     <?php echo $this->escape($item->access_level); ?>
