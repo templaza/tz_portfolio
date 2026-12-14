@@ -118,9 +118,9 @@ class ArticleModel extends ItemModel
                 $query  = $db -> getQuery(true);
                 $query -> select('DISTINCT c.*, cc.id AS catid,CASE WHEN CHAR_LENGTH(c.alias) THEN CONCAT_WS(":", c.id, c.alias) ELSE c.id END as slug');
                 $query -> select('CASE WHEN CHAR_LENGTH(cc.alias) THEN CONCAT_WS(":", cc.id, cc.alias) ELSE cc.id END as catslug');
-                $query -> from($db -> quoteName('#__tz_portfolio_plus_content').' AS c');
-                $query -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = c.id AND m.main = 1');
-                $query -> join('LEFT',$db -> quoteName('#__tz_portfolio_plus_categories').' AS cc ON cc.id = m.catid');
+                $query -> from($db -> quoteName('#__tz_portfolio_content').' AS c');
+                $query -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.contentid = c.id AND m.main = 1');
+                $query -> join('LEFT',$db -> quoteName('#__tz_portfolio_categories').' AS cc ON cc.id = m.catid');
 
                 $query -> where('c.state = 1');
                 $query -> where('NOT c.id='.$pk);
@@ -132,15 +132,15 @@ class ArticleModel extends ItemModel
                 }
 
                 if($article -> params -> get('related_article_by', 'tag') == 'tag'){
-                    $query -> join('INNER', '#__tz_portfolio_plus_tag_content_map AS tm ON tm.contentid = c.id');
-                    $query -> join('INNER', '#__tz_portfolio_plus_tags AS t ON t.id = tm.tagsid');
+                    $query -> join('INNER', '#__tz_portfolio_tag_content_map AS tm ON tm.contentid = c.id');
+                    $query -> join('INNER', '#__tz_portfolio_tags AS t ON t.id = tm.tagsid');
 
                     $subquery   = $db -> getQuery(true);
 
                     $subquery -> select('t2.id');
-                    $subquery -> from('#__tz_portfolio_plus_tags AS t2');
-                    $subquery -> join('INNER', '#__tz_portfolio_plus_tag_content_map AS tm2 ON tm2.tagsid = t2.id');
-                    $subquery -> join('INNER', '#__tz_portfolio_plus_content AS c2 ON c2.id = tm2.contentid');
+                    $subquery -> from('#__tz_portfolio_tags AS t2');
+                    $subquery -> join('INNER', '#__tz_portfolio_tag_content_map AS tm2 ON tm2.tagsid = t2.id');
+                    $subquery -> join('INNER', '#__tz_portfolio_content AS c2 ON c2.id = tm2.contentid');
                     $subquery -> where('c2.id = '. $pk);
 
                     $query -> where('t.id IN('.(string) $subquery.')');
@@ -208,13 +208,13 @@ class ArticleModel extends ItemModel
                     'a.metakey, a.metadesc, a.access, a.hits, a.metadata, a.featured, a.language, a.xreference'
                 )
                 );
-                $query->from('#__tz_portfolio_plus_content AS a');
+                $query->from('#__tz_portfolio_content AS a');
 
-                $query -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = a.id AND m.main = 1');
+                $query -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.contentid = a.id AND m.main = 1');
 
                 // Join on category table.
                 $query->select('c.id AS catid, c.title AS category_title, c.alias AS category_alias, c.access AS category_access');
-                $query->join('LEFT', '#__tz_portfolio_plus_categories AS c on c.id = m.catid');
+                $query->join('LEFT', '#__tz_portfolio_categories AS c on c.id = m.catid');
 
                 // Join on user table.
                 $query->select('u.id AS author_id, u.name AS author, u.params AS author_params, u.email AS author_email');
@@ -237,7 +237,7 @@ class ArticleModel extends ItemModel
 
                 // Join over the categories to get parent category titles
                 $query->select('parent.title as parent_title, parent.id as parent_id, parent.path as parent_route, parent.alias as parent_alias');
-                $query->join('LEFT', '#__tz_portfolio_plus_categories as parent ON parent.id = c.parent_id');
+                $query->join('LEFT', '#__tz_portfolio_categories as parent ON parent.id = c.parent_id');
 
                 // Join on voting table
 //				$query->select('ROUND(v.rating_sum / v.rating_count, 1) AS rating, v.rating_count as rating_count');
@@ -256,7 +256,7 @@ class ArticleModel extends ItemModel
 
                 // Join to check for category published state in parent categories up the tree
                 // If all categories are published, badcats.id will be null, and we just use the article state
-                $subquery = ' (SELECT cat.id as id FROM #__tz_portfolio_plus_categories AS cat JOIN #__tz_portfolio_plus_categories AS parent ';
+                $subquery = ' (SELECT cat.id as id FROM #__tz_portfolio_categories AS cat JOIN #__tz_portfolio_categories AS parent ';
                 $subquery .= 'ON cat.lft BETWEEN parent.lft AND parent.rgt ';
                 $subquery .= 'WHERE parent.extension = ' . $db->quote('com_tz_portfolio');
                 $subquery .= ' AND parent.published <= 0 GROUP BY cat.id)';
@@ -416,7 +416,7 @@ class ArticleModel extends ItemModel
             $db = $this->getDatabase();
 
             $db->setQuery(
-                'UPDATE #__tz_portfolio_plus_content' .
+                'UPDATE #__tz_portfolio_content' .
                 ' SET hits = hits + 1' .
                 ' WHERE id = '.(int) $pk
             );

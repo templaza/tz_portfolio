@@ -44,7 +44,7 @@ class Category extends Categories
      */
     public function __construct($options = array())
     {
-        $options['table'] = '#__tz_portfolio_plus_content';
+        $options['table'] = '#__tz_portfolio_content';
         $options['extension'] = 'com_tz_portfolio';
         parent::__construct($options);
     }
@@ -73,7 +73,7 @@ class Category extends Categories
         $case_when .= ' ELSE ';
         $case_when .= $c_id . ' END as slug';
         $query->select($case_when)
-            ->from('#__tz_portfolio_plus_categories as c')
+            ->from('#__tz_portfolio_categories as c')
             ->where('(c.extension=' . $db->quote($extension) . ' OR c.extension=' . $db->quote('system')
                 . ' OR c.extension=' . $db->quote('com_tz_portfolio_plus') . ')');
 
@@ -99,11 +99,11 @@ class Category extends Categories
         if ($id != 'root')
         {
             // Get the selected category
-            $query->join('LEFT', '#__tz_portfolio_plus_categories AS s ON (s.lft <= c.lft AND s.rgt >= c.rgt) OR (s.lft > c.lft AND s.rgt < c.rgt)')
+            $query->join('LEFT', '#__tz_portfolio_categories AS s ON (s.lft <= c.lft AND s.rgt >= c.rgt) OR (s.lft > c.lft AND s.rgt < c.rgt)')
                 ->where('s.id=' . (int) $id);
         }
 
-        $subQuery = ' (SELECT cat.id as id FROM #__tz_portfolio_plus_categories AS cat JOIN #__tz_portfolio_plus_categories AS parent ' .
+        $subQuery = ' (SELECT cat.id as id FROM #__tz_portfolio_categories AS cat JOIN #__tz_portfolio_categories AS parent ' .
             'ON cat.lft BETWEEN parent.lft AND parent.rgt WHERE parent.extension = ' . $db->quote($extension) .
             ' AND parent.published != 1 GROUP BY cat.id) ';
         $query->join('LEFT', $subQuery . 'AS badcats ON badcats.id = c.id')
@@ -112,7 +112,7 @@ class Category extends Categories
         // Note: i for item
         if ($this->_options['countItems'] == 1)
         {
-            $queryjoin 	= $db -> quoteName('#__tz_portfolio_plus_content_category_map').' AS m ON m.'
+            $queryjoin 	= $db -> quoteName('#__tz_portfolio_content_category_map').' AS m ON m.'
                 .$db->quoteName($this->_field).'=c.id';
             $queryjoin 	.= ' LEFT JOIN '.$db->quoteName($this->_table) . ' AS i ON m.contentid = i.id';
 

@@ -28,6 +28,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\TZ_PortfolioHelper;
 
@@ -168,6 +169,13 @@ $wa -> addInlineScript('
             <div class="tpHeadline">
                 <h2 class="reset-heading"><?php echo Text::_('COM_TZ_PORTFOLIO_DASHBOARD'); ?></h2>
                 <p><?php echo Text::_('COM_TZ_PORTFOLIO_DASHBOARD_DESC'); ?></p>
+            </div>
+        <?php } ?>
+        <?php if ($this -> showMigrate) { ?>
+            <div class="alert alert-info d-flex flex-wrap align-items-center gap-3">
+                <span><?php echo Text::_('COM_TZ_PORTFOLIO_MIGRATE_NOTICE'); ?></span>
+                <a class="btn btn-primary btn-sm" href="<?php echo Route::_('index.php?option=com_tz_portfolio&view=migrate'); ?>"><?php
+                    echo Text::_('COM_TZ_PORTFOLIO_MIGRATE_OPEN'); ?></a>
             </div>
         <?php } ?>
         <?php echo HTMLHelper::_('tzbootstrap.addrow');?>

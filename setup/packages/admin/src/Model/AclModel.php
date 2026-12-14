@@ -108,7 +108,7 @@ class AclModel extends AdminModel
                     switch ($section){
                         case 'category':
                             $query -> select('*');
-                            $query -> from('#__tz_portfolio_plus_categories');
+                            $query -> from('#__tz_portfolio_categories');
                             $query -> where('extension='.$db -> quote('com_tz_portfolio'));
                             $query -> order('id DESC');
                             $this -> _storePermission($query, $section);
@@ -116,21 +116,21 @@ class AclModel extends AdminModel
                         case 'group':
                             // Create or update permission of field's groups
                             $query -> select('*');
-                            $query -> from('#__tz_portfolio_plus_fieldgroups');
+                            $query -> from('#__tz_portfolio_fieldgroups');
                             $query -> order('id DESC');
                             $this -> _storePermission($query, $section,'', 'name');
 
                             // Create or update permission of fields
                             $query -> clear();
                             $query -> select('*');
-                            $query -> from('#__tz_portfolio_plus_fields');
+                            $query -> from('#__tz_portfolio_fields');
                             $query -> order('id DESC');
                             $this -> _storePermission($query, $section, 'field');
                             break;
                         case 'addon':
                             // Create or update permission of addon
                             $query -> select('*');
-                            $query -> from('#__tz_portfolio_plus_extensions');
+                            $query -> from('#__tz_portfolio_extensions');
                             $query -> where('(type =' . $db->quote('tz_portfolio-addon').' OR type =  '.
                                 $db -> quote('tz_portfolio_plus-plugin').')');
                             $query -> order('id DESC');

@@ -131,18 +131,18 @@ class SearchModel extends ListModel
             $query->select('CASE WHEN CHAR_LENGTH(cc.alias) AND m.main=1 THEN CONCAT_WS(":", cc.id, cc.alias) ELSE cc.id END as catslug');
             $query->select('CASE WHEN CHAR_LENGTH(c.fulltext) THEN c.fulltext ELSE null END as readmore');
 
-            $query->from($db->quoteName('#__tz_portfolio_plus_content') . ' AS c');
+            $query->from($db->quoteName('#__tz_portfolio_content') . ' AS c');
 
-            $query->join('INNER', $db->quoteName('#__tz_portfolio_plus_content_category_map') . ' AS m ON m.contentid=c.id');
-            $query->join('LEFT', $db->quoteName('#__tz_portfolio_plus_categories') . ' AS cc ON cc.id=m.catid');
-            $query->join('LEFT', $db->quoteName('#__tz_portfolio_plus_tag_content_map') . ' AS x ON x.contentid=c.id');
-            $query->join('LEFT', $db->quoteName('#__tz_portfolio_plus_tags') . ' AS t ON t.id=x.tagsid');
+            $query->join('INNER', $db->quoteName('#__tz_portfolio_content_category_map') . ' AS m ON m.contentid=c.id');
+            $query->join('LEFT', $db->quoteName('#__tz_portfolio_categories') . ' AS cc ON cc.id=m.catid');
+            $query->join('LEFT', $db->quoteName('#__tz_portfolio_tag_content_map') . ' AS x ON x.contentid=c.id');
+            $query->join('LEFT', $db->quoteName('#__tz_portfolio_tags') . ' AS t ON t.id=x.tagsid');
             $query->join('LEFT', $db->quoteName('#__users') . ' AS u ON u.id=c.created_by');
 
             // Join over the categories to get parent category titles
             $query->select('parent.title as parent_title, parent.id as parent_id, parent.path as parent_route');
             $query->select('parent.alias as parent_alias');
-            $query->join('LEFT', '#__tz_portfolio_plus_categories as parent ON parent.id = cc.parent_id');
+            $query->join('LEFT', '#__tz_portfolio_categories as parent ON parent.id = cc.parent_id');
 
             // Filter by published state
             $published = $this->getState('filter.published');
@@ -190,8 +190,8 @@ class SearchModel extends ListModel
                 if($params -> get('search_subcategory', 0)) {
                     $subQuery = $db->getQuery(true)
                         ->select('sub.id')
-                        ->from('#__tz_portfolio_plus_categories as sub')
-                        ->join('INNER', '#__tz_portfolio_plus_categories as this ON sub.lft > this.lft AND sub.rgt < this.rgt')
+                        ->from('#__tz_portfolio_categories as sub')
+                        ->join('INNER', '#__tz_portfolio_categories as this ON sub.lft > this.lft AND sub.rgt < this.rgt')
                         ->where('this.id = ' . (int)$catid);
 
                     // Add the subquery to the main query
@@ -305,11 +305,11 @@ class SearchModel extends ListModel
                 foreach($letters as $i => &$letter){
                     $letter = trim($letter);
                     $query  = 'SELECT c.*'
-                        .' FROM #__tz_portfolio_plus_content AS c'
-                        .' LEFT JOIN #__tz_portfolio_plus_content_category_map AS m ON m.contentid = c.id'
-                        .' LEFT JOIN #__tz_portfolio_plus_categories AS cc ON cc.id=m.catid'
-                        .' LEFT JOIN #__tz_portfolio_plus_tag_content_map AS x ON x.contentid=c.id'
-                        .' LEFT JOIN #__tz_portfolio_plus_tags AS t ON t.id=x.tagsid'
+                        .' FROM #__tz_portfolio_content AS c'
+                        .' LEFT JOIN #__tz_portfolio_content_category_map AS m ON m.contentid = c.id'
+                        .' LEFT JOIN #__tz_portfolio_categories AS cc ON cc.id=m.catid'
+                        .' LEFT JOIN #__tz_portfolio_tag_content_map AS x ON x.contentid=c.id'
+                        .' LEFT JOIN #__tz_portfolio_tags AS t ON t.id=x.tagsid'
                         .' LEFT JOIN #__users AS u ON c.created_by=u.id'
                         .' WHERE c.state=1'
                         .$where
@@ -366,7 +366,7 @@ class SearchModel extends ListModel
             }
         }else{
 //            HTMLHelper::addIncludePath(JPATH_ADMINISTRATOR . '/components/com_tz_portfolio/helpers/html');
-            $_options   = HTMLHelper::_('tzcategory.options', 'com_tz_portfolio_plus',array('filter.published' => 1));
+            $_options   = HTMLHelper::_('tzcategory.options', 'com_tz_portfolio',array('filter.published' => 1));
             $options    = array_merge($options, $_options);
         }
         return $options;

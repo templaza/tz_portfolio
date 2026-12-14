@@ -52,7 +52,7 @@ class GroupsHelper{
             $query      = $db -> getQuery(true);
 
             $query -> select('*');
-            $query -> from('#__tz_portfolio_plus_fieldgroups');
+            $query -> from('#__tz_portfolio_fieldgroups');
             $query -> where('access IN (' . implode(',', $viewlevels) . ')');
             if($option) {
                 if(isset($option['filter.published'])) {

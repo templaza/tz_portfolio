@@ -239,7 +239,7 @@ class Router extends RouterView
                         $db = Factory::getContainer()->get(DatabaseInterface::class);
                         $aquery = $db->setQuery($db->getQuery(true)
                             ->select('alias')
-                            ->from('#__tz_portfolio_plus_content')
+                            ->from('#__tz_portfolio_content')
                             ->where('id=' . (int)$query['id'])
                         );
                         $alias = $db->loadResult();
@@ -368,7 +368,7 @@ class Router extends RouterView
                 $db = Factory::getContainer()->get(DatabaseInterface::class);
                 $aquery = $db->setQuery($db->getQuery(true)
                     ->select('alias')
-                    ->from('#__tz_portfolio_plus_tags')
+                    ->from('#__tz_portfolio_tags')
                     ->where('id=' . (int)$query['id'])
                 );
 
@@ -621,7 +621,7 @@ class Router extends RouterView
                         $db = Factory::getContainer()->get(DatabaseInterface::class);
                         $aquery = $db->setQuery($db->getQuery(true)
                             ->select('alias')
-                            ->from('#__tz_portfolio_plus_content')
+                            ->from('#__tz_portfolio_content')
                             ->where('id=' . (int)$query['id'])
                         );
                         $alias = $db->loadResult();
@@ -726,7 +726,7 @@ class Router extends RouterView
                 $db = Factory::getContainer()->get(DatabaseInterface::class);
                 $aquery = $db->setQuery($db->getQuery(true)
                     ->select('alias')
-                    ->from('#__tz_portfolio_plus_tags')
+                    ->from('#__tz_portfolio_tags')
                     ->where('id=' . (int)$query['id'])
                 );
                 $alias = ApplicationHelper::stringURLSafe($db->loadResult());
@@ -892,7 +892,7 @@ class Router extends RouterView
             $aquery     = $db -> getQuery(true);
 
             $aquery -> select('alias');
-            $aquery -> from('#__tz_portfolio_plus_tags');
+            $aquery -> from('#__tz_portfolio_tags');
             $aquery -> where('id='.(int) $query['tid']);
             $db -> setQuery($aquery);
 
@@ -966,7 +966,7 @@ class Router extends RouterView
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
         $query  = $db -> getQuery(true);
         $query -> select('*');
-        $query -> from('#__tz_portfolio_plus_categories');
+        $query -> from('#__tz_portfolio_categories');
         $query -> where('alias='.$db -> quote($alias));
         $query -> where('extension='.$db -> quote('com_tz_portfolio'));
 
@@ -1170,9 +1170,9 @@ class Router extends RouterView
                 $db     = Factory::getContainer()->get(DatabaseInterface::class);
                 $query  = $db -> getQuery(true);
                 $query -> select('c.*');
-                $query -> from('#__tz_portfolio_plus_content AS c');
-                $query -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = c.id');
-                $query -> join('INNER', '#__tz_portfolio_plus_categories AS cc ON cc.id = m.catid AND m.main = 1');
+                $query -> from('#__tz_portfolio_content AS c');
+                $query -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.contentid = c.id');
+                $query -> join('INNER', '#__tz_portfolio_categories AS cc ON cc.id = m.catid AND m.main = 1');
                 $query -> where('c.alias='.$db -> quote($lastAlias));
 
 
@@ -1214,8 +1214,8 @@ class Router extends RouterView
                 $alias = $segments[$count - 1];
                 $alias = str_replace(':', '-', $alias);
 
-                $query = 'SELECT c.id FROM #__tz_portfolio_plus_content AS c'
-                    .' LEFT JOIN #__tz_portfolio_plus_content_category_map AS m ON m.contentid = c.id AND m.main = 1'
+                $query = 'SELECT c.id FROM #__tz_portfolio_content AS c'
+                    .' LEFT JOIN #__tz_portfolio_content_category_map AS m ON m.contentid = c.id AND m.main = 1'
                     .' WHERE m.catid = ' . $cat_id . ' AND c.alias = ' . $db->Quote($alias);
                 $db->setQuery($query);
                 if ($_cid = $db->loadResult()) {
@@ -1280,8 +1280,8 @@ class Router extends RouterView
             if ($found == 0) {
                 if ($advanced) {
                     $db = Factory::getContainer()->get(DatabaseInterface::class);
-                    $query = 'SELECT c.id FROM #__tz_portfolio_plus_content AS c'
-                        .' LEFT JOIN #__tz_portfolio_plus_content_category_map AS m ON m.contenti = c.id AND m.main = 1'
+                    $query = 'SELECT c.id FROM #__tz_portfolio_content AS c'
+                        .' LEFT JOIN #__tz_portfolio_content_category_map AS m ON m.contenti = c.id AND m.main = 1'
                         .' WHERE m.catid = ' . $vars['catid'] . ' AND c.alias = ' . $db->Quote($segment);
                     $db->setQuery($query);
                     $cid = $db->loadResult();
@@ -1396,8 +1396,8 @@ class Router extends RouterView
                 $query  = $db -> getQuery(true);
 
                 $query -> select('c.alias, m.catid');
-                $query -> from('#__tz_portfolio_plus_content AS c');
-                $query -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = c.id');
+                $query -> from('#__tz_portfolio_content AS c');
+                $query -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.contentid = c.id');
                 $query -> where('id='). (int)$id;
 //                $query = 'SELECT alias, catid FROM #__content WHERE id = ' . (int)$id;
                 $db->setQuery($query);
@@ -1512,8 +1512,8 @@ class Router extends RouterView
             if ($found == 0) {
                 if ($advanced) {
                     $db = Factory::getContainer()->get(DatabaseInterface::class);
-                    $query = 'SELECT c.id FROM #__tz_portfolio_plus_content AS c'
-                        .' LEFT JOIN #__tz_portfolio_plus_content_category_map AS m ON m.contentid = c.id AND m.main = 1'
+                    $query = 'SELECT c.id FROM #__tz_portfolio_content AS c'
+                        .' LEFT JOIN #__tz_portfolio_content_category_map AS m ON m.contentid = c.id AND m.main = 1'
                         .' WHERE m.catid = ' . $vars['catid'] . ' AND c.alias = ' . $db->Quote($segment);
                     $db->setQuery($query);
                     $cid = $db->loadResult();

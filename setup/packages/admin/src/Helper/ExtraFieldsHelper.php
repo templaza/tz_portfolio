@@ -39,13 +39,13 @@ class ExtraFieldsHelper{
             $query  = $db->getQuery(true);
 
             $query -> select('f.*');
-            $query -> from($db -> quoteName('#__tz_portfolio_plus_fields').' AS f');
-            $query -> join('LEFT', $db -> quoteName('#__tz_portfolio_plus_field_fieldgroup_map')
+            $query -> from($db -> quoteName('#__tz_portfolio_fields').' AS f');
+            $query -> join('LEFT', $db -> quoteName('#__tz_portfolio_field_fieldgroup_map')
                             .' AS m ON m.fieldsid = f.id');
-            $query -> join('LEFT', $db -> quoteName('#__tz_portfolio_plus_categories')
+            $query -> join('LEFT', $db -> quoteName('#__tz_portfolio_categories')
                             .' AS c ON c.groupid = m.groupid');
 
-            $query -> join('INNER', '#__tz_portfolio_plus_extensions AS e ON e.element = f.type')
+            $query -> join('INNER', '#__tz_portfolio_extensions AS e ON e.element = f.type')
                 -> where('(e.type = '.$db -> quote('tz_portfolio-addon').' OR e.type = '.
                     $db -> quote('tz_portfolio_plus-plugin').')')
                 -> where('e.folder = '.$db -> quote('extrafields'))
@@ -78,14 +78,14 @@ class ExtraFieldsHelper{
         $query  = $db->getQuery(true);
 
         $query -> select('f.*');
-        $query -> from($db -> quoteName('#__tz_portfolio_plus_fields').' AS f');
-        $query -> join('LEFT', $db -> quoteName('#__tz_portfolio_plus_field_fieldgroup_map')
+        $query -> from($db -> quoteName('#__tz_portfolio_fields').' AS f');
+        $query -> join('LEFT', $db -> quoteName('#__tz_portfolio_field_fieldgroup_map')
             .' AS m ON m.fieldsid = f.id');
 
         $query -> select('g.id AS groupid, g.name AS group_title');
-        $query -> join('INNER', $db -> quoteName('#__tz_portfolio_plus_fieldgroups').' AS g ON g.id = m.groupid');
+        $query -> join('INNER', $db -> quoteName('#__tz_portfolio_fieldgroups').' AS g ON g.id = m.groupid');
 
-        $query -> join('INNER', '#__tz_portfolio_plus_extensions AS e ON e.element = f.type')
+        $query -> join('INNER', '#__tz_portfolio_extensions AS e ON e.element = f.type')
             -> where('(e.type = '.$db -> quote('tz_portfolio-addon')
                 .' OR e.type = '.$db -> quote('tz_portfolio_plus-plugin').')')
             -> where('e.folder = '.$db -> quote('extrafields'))
@@ -110,7 +110,7 @@ class ExtraFieldsHelper{
             $query  = $db -> getQuery(true);
 
             $query -> select('groupid');
-            $query -> from($db -> quoteName('#__tz_portfolio_plus_field_fieldgroup_map'));
+            $query -> from($db -> quoteName('#__tz_portfolio_field_fieldgroup_map'));
             $query -> where('fieldsid='.$fieldid);
             $db -> setQuery($query);
             if($items = $db -> loadColumn()){
@@ -125,7 +125,7 @@ class ExtraFieldsHelper{
             $db     = Factory::getContainer()->get(DatabaseInterface::class);
             $query  = $db -> getQuery(true);
 
-            $query -> delete($db -> quoteName('#__tz_portfolio_plus_field_fieldgroup_map'));
+            $query -> delete($db -> quoteName('#__tz_portfolio_field_fieldgroup_map'));
             if(is_array($fieldid)) {
                 $query->where('fieldsid IN(' . implode(',', $fieldid) . ')');
             }else{
@@ -161,7 +161,7 @@ class ExtraFieldsHelper{
 
             if(count($_groupid)) {
                 $query = $db->getQuery(true);
-                $query->insert($db->quoteName('#__tz_portfolio_plus_field_fieldgroup_map'));
+                $query->insert($db->quoteName('#__tz_portfolio_field_fieldgroup_map'));
                 $query->columns('fieldsid,groupid');
                 if (is_array($_groupid)) {
                     foreach ($_groupid as $gid) {

@@ -108,7 +108,7 @@ class TZ_PortfolioSetupControllerAddons_InstallStyle extends TZ_PortfolioSetupCo
         // Get the layout created for this style when it was installed
         $query  = $db -> getQuery(true)
             -> select($db -> quoteName(array('id', 'layout')))
-            -> from($db -> quoteName('#__tz_portfolio_plus_templates'))
+            -> from($db -> quoteName('#__tz_portfolio_templates'))
             -> where($db -> quoteName('template').' = :template')
             -> bind(':template', $style)
             -> bind(':title', $title)
@@ -130,7 +130,7 @@ class TZ_PortfolioSetupControllerAddons_InstallStyle extends TZ_PortfolioSetupCo
 
             if($layout && json_decode($layout) !== null){
                 $query  = $db -> getQuery(true)
-                    -> update($db -> quoteName('#__tz_portfolio_plus_templates'))
+                    -> update($db -> quoteName('#__tz_portfolio_templates'))
                     -> set($db -> quoteName('layout').' = :layout')
                     -> where($db -> quoteName('id').' = :id')
                     -> bind(':layout', $layout)
@@ -142,8 +142,8 @@ class TZ_PortfolioSetupControllerAddons_InstallStyle extends TZ_PortfolioSetupCo
         // Keep the current default layout if it belongs to an installed style
         $query  = $db -> getQuery(true)
             -> select('COUNT(t.id)')
-            -> from($db -> quoteName('#__tz_portfolio_plus_templates', 't'))
-            -> join('INNER', $db -> quoteName('#__tz_portfolio_plus_extensions', 'e')
+            -> from($db -> quoteName('#__tz_portfolio_templates', 't'))
+            -> join('INNER', $db -> quoteName('#__tz_portfolio_extensions', 'e')
                 .' ON '.$db -> quoteName('e.element').' = '.$db -> quoteName('t.template'))
             -> where($db -> quoteName('t.home').' = 1')
             -> where($db -> quoteName('t.template').' <> '.$db -> quote(''))
@@ -157,12 +157,12 @@ class TZ_PortfolioSetupControllerAddons_InstallStyle extends TZ_PortfolioSetupCo
 
         // Only one layout can be the default
         $query  = $db -> getQuery(true)
-            -> update($db -> quoteName('#__tz_portfolio_plus_templates'))
+            -> update($db -> quoteName('#__tz_portfolio_templates'))
             -> set($db -> quoteName('home').' = 0');
         $db -> setQuery($query) -> execute();
 
         $query  = $db -> getQuery(true)
-            -> update($db -> quoteName('#__tz_portfolio_plus_templates'))
+            -> update($db -> quoteName('#__tz_portfolio_templates'))
             -> set($db -> quoteName('home').' = 1')
             -> where($db -> quoteName('id').' = :id')
             -> bind(':id', $id, ParameterType::INTEGER);
@@ -180,7 +180,7 @@ class TZ_PortfolioSetupControllerAddons_InstallStyle extends TZ_PortfolioSetupCo
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
         $query  = $db -> getQuery(true);
 
-        $query -> update('#__tz_portfolio_plus_extensions');
+        $query -> update('#__tz_portfolio_extensions');
         $query -> set('protected = 1');
         $query -> where('element='.$db -> quote($style));
         $query -> where('type='.$db -> quote('tz_portfolio_plus-template'));
@@ -188,7 +188,7 @@ class TZ_PortfolioSetupControllerAddons_InstallStyle extends TZ_PortfolioSetupCo
         $db -> execute();
 
         $query -> clear();
-        $query -> update('#__tz_portfolio_plus_templates');
+        $query -> update('#__tz_portfolio_templates');
         $query -> set('protected = 1');
         $query -> where('template='.$db -> quote($style));
         $db -> setQuery($query);

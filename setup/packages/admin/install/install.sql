@@ -18,10 +18,10 @@
 
 
 --
--- Table structure for table `#__tz_portfolio_plus_addon_data`
+-- Table structure for table `#__tz_portfolio_addon_data`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_addon_data` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_addon_data` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `extension_id` int(11) NOT NULL,
   `element` varchar(255) NOT NULL,
@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_addon_data` (
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_addon_meta` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_addon_meta` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `addon_id` INT UNSIGNED NOT NULL DEFAULT '0',
   `data_id` int(11) NOT NULL DEFAULT '0',
@@ -54,9 +54,9 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_addon_meta` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Table structure for table `#__tz_portfolio_plus_categories`
+-- Table structure for table `#__tz_portfolio_categories`
 --
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_categories` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_categories` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `groupid` int(11) NOT NULL DEFAULT '0',
   `images` text NULL,
@@ -100,17 +100,17 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_categories` (
 -- --------------------------------------------------------
 
 --
--- Dumping data for table `#__tz_portfolio_plus_categories`
+-- Dumping data for table `#__tz_portfolio_categories`
 --
-INSERT IGNORE INTO `#__tz_portfolio_plus_categories` (`id`, `groupid`, `images`, `template_id`, `asset_id`, `parent_id`, `lft`, `rgt`, `level`, `path`, `extension`, `title`, `alias`, `note`, `description`, `published`, `checked_out`, `checked_out_time`, `access`, `params`, `metadesc`, `metakey`, `metadata`, `created_user_id`, `created_time`, `modified_user_id`, `modified_time`, `hits`, `language`, `version`) VALUES
+INSERT IGNORE INTO `#__tz_portfolio_categories` (`id`, `groupid`, `images`, `template_id`, `asset_id`, `parent_id`, `lft`, `rgt`, `level`, `path`, `extension`, `title`, `alias`, `note`, `description`, `published`, `checked_out`, `checked_out_time`, `access`, `params`, `metadesc`, `metakey`, `metadata`, `created_user_id`, `created_time`, `modified_user_id`, `modified_time`, `hits`, `language`, `version`) VALUES
 (1, 0, '', 0, 0, 0, 0, 3, 0, '', 'system', 'ROOT', 'root', '', '', 1, 0, '0000-00-00 00:00:00', 1, '{}', '', '', '', 288, '2011-01-01 00:00:01', 0, '0000-00-00 00:00:00', 0, '*', 1),
 (2, 0, '', 0, 0, 1, 1, 2, 1, 'uncategorised', 'com_tz_portfolio', 'Uncategorised', 'uncategorised', '', '', 1, 0, '0000-00-00 00:00:00', 1, '{"inheritFrom":"0","category_layout":"","image":"","show_cat_title":"1","cat_link_titles":"1","show_cat_intro":"1","show_cat_category":"0","cat_link_category":"1","show_cat_parent_category":"0","cat_link_parent_category":"1","show_cat_author":"0","cat_link_author":"1","show_cat_create_date":"0","show_cat_modify_date":"0","show_cat_publish_date":"0","show_cat_readmore":"1","show_cat_hits":"0","show_cat_tags":"0","show_cat_icons":"1","show_cat_print_icon":"0","show_cat_email_icon":"0","show_icons":"1","show_print_icon":"1","show_email_icon":"1","show_noauth":"0","link_category":"1","link_parent_category":"1","show_gender_user":"1","show_email_user":"1","show_url_user":"1","show_description_user":"1","show_related_article":"1","related_limit":"5","show_related_heading":"1","related_heading":"","show_related_title":"1","show_related_featured":"1","related_orderby":"rdate","mt_show_cat_image_hover":"","mt_cat_image_size":"","mt_image_size":"","mt_show_image_hover":"","mt_image_use_cloud":"","mt_image_related_show_image":"","mt_image_related_size":"","show_cat_vote":""}', '', '', '{"author":"","robots":""}', 233, '2015-12-12 14:42:28', 0, '2015-12-12 14:42:28', 0, '*', 1);
 
 --
--- Table structure for table `#__tz_portfolio_plus_content`
+-- Table structure for table `#__tz_portfolio_content`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_content` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_content` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `groupid` int(11) NOT NULL DEFAULT '0',
   `asset_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT 'FK to the #__assets table.',
@@ -159,10 +159,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_content` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `#__tz_portfolio_plus_content_category_map`
+-- Table structure for table `#__tz_portfolio_content_category_map`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_content_category_map` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_content_category_map` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `contentid` int(11) NOT NULL DEFAULT '0',
   `catid` int(11) NOT NULL DEFAULT '0',
@@ -173,10 +173,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_content_category_map` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `#__tz_portfolio_plus_content_featured_map`
+-- Table structure for table `#__tz_portfolio_content_featured_map`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_content_featured_map` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_content_featured_map` (
   `content_id` int(11) NOT NULL DEFAULT '0',
   `ordering` int(11) NOT NULL DEFAULT '0',
   PRIMARY KEY (`content_id`)
@@ -184,10 +184,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_content_featured_map` (
 
 -- --------------------------------------------------------
 --
--- Table structure for table `#__tz_portfolio_plus_content_rating`
+-- Table structure for table `#__tz_portfolio_content_rating`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_content_rating` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_content_rating` (
   `content_id` int(11) NOT NULL DEFAULT '0',
   `lastip` varchar(50) NOT NULL DEFAULT '',
   `rating_sum` int(11) NOT NULL DEFAULT '0',
@@ -198,12 +198,12 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_content_rating` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `#__tz_portfolio_plus_content_rejected`
+-- Table structure for table `#__tz_portfolio_content_rejected`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_content_rejected` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_content_rejected` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `content_id` int(10) UNSIGNED NOT NULL DEFAULT '0' COMMENT 'FK to the #__tz_portfolio_plus_content table.',
+  `content_id` int(10) UNSIGNED NOT NULL DEFAULT '0' COMMENT 'FK to the #__tz_portfolio_content table.',
   `created` datetime NOT NULL,
   `created_by` int(11) UNSIGNED NOT NULL COMMENT 'FK to the #__users table.',
   `message` text NOT NULL,
@@ -211,10 +211,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_content_rejected` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Table structure for table `#__tz_portfolio_plus_extensions`
+-- Table structure for table `#__tz_portfolio_extensions`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_extensions` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_extensions` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(100) NOT NULL DEFAULT '',
   `type` varchar(100) NOT NULL DEFAULT '',
@@ -235,9 +235,9 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_extensions` (
 -- --------------------------------------------------------
 
 --
--- Dumping data for table `#__tz_portfolio_plus_extensions`
+-- Dumping data for table `#__tz_portfolio_extensions`
 --
-INSERT IGNORE INTO `#__tz_portfolio_plus_extensions` (`id`, `name`, `type`, `element`, `folder`, `protected`, `manifest_cache`, `params`, `checked_out`, `checked_out_time`, `published`, `access`, `ordering`) VALUES
+INSERT IGNORE INTO `#__tz_portfolio_extensions` (`id`, `name`, `type`, `element`, `folder`, `protected`, `manifest_cache`, `params`, `checked_out`, `checked_out_time`, `published`, `access`, `ordering`) VALUES
 (1, 'system', 'tz_portfolio_plus-template', 'system', '', 1, '{"name":"system","type":"tz_portfolio_plus-template","creationDate":"July 17th 2015","author":"DuongTVTemplaza","copyright":"Copyright (C) 2015 TemPlaza. All rights reserved.","authorEmail":"info@templaza.com","authorUrl":"","version":"1.0","description":"TZ_PORTFOLIO_PLUS_TPL_XML_DESCRIPTION","group":"","filename":"template"}', '', 0, '0000-00-00 00:00:00', 1, 1, 0),
 (2, 'plg_content_vote', 'tz_portfolio_plus-plugin', 'vote', 'content', 1, '{"name":"plg_content_vote","type":"tz_portfolio_plus-plugin","creationDate":"Aug, 09th 2012","author":"Sonny","copyright":"Copyright (C) 2015 Open Source Matters. All rights reserved.","authorEmail":"support@templaza.com","authorUrl":"templaza.com","version":"1.0.3","description":"PLG_CONTENT_VOTE_XML_DESCRIPTION","group":"","filename":"vote","special":0}', '{"show_cat_vote":"0","show_cat_counter":"1","cat_unrated":"1","show_counter":"1","unrated":"1"}', 0, '2016-01-07 10:03:01', 1, 1, 0),
 (3, 'plg_mediatype_image', 'tz_portfolio_plus-plugin', 'image', 'mediatype', 1, '{"name":"plg_mediatype_image","type":"tz_portfolio_plus-plugin","creationDate":"September 17th 2015","author":"Sonny","copyright":"Copyright (C) 2015 TemPlaza. All rights reserved.","authorEmail":"support@templaza.com","authorUrl":"templaza.com\\/","version":"1.0.3","description":"PLG_MEDIATYPE_IMAGE_XML_DESCRIPTION","group":"","filename":"image","special":0}', '{"image_file_size":"10","image_file_type":"bmp,gif,jpg,jpeg,png,BMP,GIF,JPG,JPEG,PNG","image_mime_type":"image\\/jpeg,image\\/gif,image\\/png,image\\/bmp","image_size":["{\\"title\\":\\"XSmall\\",\\"width\\":\\"100\\",\\"image_name_prefix\\":\\"xs\\"}","{\\"title\\":\\"Small\\",\\"width\\":\\"200\\",\\"image_name_prefix\\":\\"s\\"}","{\\"title\\":\\"Medium\\",\\"width\\":\\"400\\",\\"image_name_prefix\\":\\"m\\"}","{\\"title\\":\\"Large\\",\\"width\\":\\"600\\",\\"image_name_prefix\\":\\"l\\"}","{\\"title\\":\\"XLarge\\",\\"width\\":\\"900\\",\\"image_name_prefix\\":\\"xl\\"}"],"mt_image_show_feed_image":"1","mt_image_feed_size":"o","mt_show_cat_image_hover":"1","mt_cat_image_size":"o","mt_image_size":"o","mt_show_image_hover":"1","mt_image_use_cloud":"0","mt_image_related_show_image":"1","mt_image_related_size":"o","mt_image_cloud_size":"o","mt_image_cloud_position":"inside","mt_image_cloud_softfocus":"0","mt_image_cloud_show_title":"1","mt_image_cloud_width":"","mt_image_cloud_height":"","mt_image_cloud_adjustX":"0","mt_image_cloud_adjustY":"0","mt_image_cloud_tint":"","mt_image_cloud_tint_opacity":"0.5","mt_image_cloud_len_opacity":"0.5","mt_image_cloud_smoothmove":"3","mt_image_cloud_title_opacity":"0.5"}', 0, '0000-00-00 00:00:00', 1, 1, 0),
@@ -252,10 +252,10 @@ INSERT IGNORE INTO `#__tz_portfolio_plus_extensions` (`id`, `name`, `type`, `ele
 
 
 --
--- Table structure for table `#__tz_portfolio_plus_fieldgroups`
+-- Table structure for table `#__tz_portfolio_fieldgroups`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_fieldgroups` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_fieldgroups` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `asset_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT 'FK to the #__assets table.',
   `name` varchar(255) NOT NULL DEFAULT '',
@@ -276,10 +276,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_fieldgroups` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `#__tz_portfolio_plus_fields`
+-- Table structure for table `#__tz_portfolio_fields`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_fields` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_fields` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NULL DEFAULT '',
   `title` varchar(255) NOT NULL DEFAULT '',
@@ -308,10 +308,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_fields` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `#__tz_portfolio_plus_field_content_map`
+-- Table structure for table `#__tz_portfolio_field_content_map`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_field_content_map` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_field_content_map` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `contentid` int(11) NOT NULL DEFAULT '0',
   `fieldsid` int(11) NOT NULL DEFAULT '0',
@@ -325,10 +325,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_field_content_map` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `#__tz_portfolio_plus_field_fieldgroup_map`
+-- Table structure for table `#__tz_portfolio_field_fieldgroup_map`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_field_fieldgroup_map` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_field_fieldgroup_map` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fieldsid` int(11) NOT NULL DEFAULT '0',
   `groupid` int(11) NOT NULL DEFAULT '0',
@@ -339,10 +339,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_field_fieldgroup_map` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `#__tz_portfolio_plus_tags`
+-- Table structure for table `#__tz_portfolio_tags`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_tags` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_tags` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) NOT NULL DEFAULT '',
   `alias` varchar(255) NOT NULL DEFAULT '',
@@ -355,10 +355,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_tags` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `#__tz_portfolio_plus_tag_content_map`
+-- Table structure for table `#__tz_portfolio_tag_content_map`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_tag_content_map` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_tag_content_map` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `tagsid` int(11) NOT NULL DEFAULT '0',
   `contentid` int(11) NOT NULL DEFAULT '0',
@@ -368,10 +368,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_tag_content_map` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `#__tz_portfolio_plus_templates`
+-- Table structure for table `#__tz_portfolio_templates`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_templates` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_templates` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `template` varchar(100) NOT NULL,
   `title` varchar(255) NOT NULL,
@@ -386,7 +386,7 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_templates` (
 -- --------------------------------------------------------
 
 --
--- Dumping data for table `#__tz_portfolio_plus_templates`
+-- Dumping data for table `#__tz_portfolio_templates`
 --
-INSERT IGNORE INTO `#__tz_portfolio_plus_templates` (`id`, `template`, `title`, `home`, `protected`, `layout`, `params`, `preset`) VALUES
+INSERT IGNORE INTO `#__tz_portfolio_templates` (`id`, `template`, `title`, `home`, `protected`, `layout`, `params`, `preset`) VALUES
 (1, 'system', 'system - Default', '1', 0, '[{\"name\":\"Media\",\"class\":\"\",\"responsive\":\"\",\"backgroundcolor\":\"rgba(255, 255, 255, 0)\",\"textcolor\":\"rgba(255, 255, 255, 0)\",\"linkcolor\":\"rgba(255, 255, 255, 0)\",\"linkhovercolor\":\"rgba(255, 255, 255, 0)\",\"margin\":\"\",\"padding\":\"\",\"containertype\":\"\",\"children\":[{\"col-xs\":\"\",\"col-sm\":\"\",\"col-md\":\"\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"media\",\"customclass\":\"\",\"responsiveclass\":\"\"}]},{\"name\":\"Title\",\"class\":\"\",\"responsive\":\"\",\"backgroundcolor\":\"rgba(255, 255, 255, 0)\",\"textcolor\":\"rgba(255, 255, 255, 0)\",\"linkcolor\":\"rgba(255, 255, 255, 0)\",\"linkhovercolor\":\"rgba(255, 255, 255, 0)\",\"margin\":\"\",\"padding\":\"0 0 20px\",\"containertype\":\"\",\"children\":[{\"col-xs\":\"\",\"col-sm\":\"\",\"col-md\":\"\",\"col-lg\":\"10\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"title\",\"customclass\":\"\",\"responsiveclass\":\"\"},{\"col-xs\":\"\",\"col-sm\":\"\",\"col-md\":\"\",\"col-lg\":\"2\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"icons\",\"customclass\":\"\",\"responsiveclass\":\"\"}]},{\"name\":\"Information\",\"class\":\"inline-style muted\",\"responsive\":\"\",\"backgroundcolor\":\"rgba(255, 255, 255, 0)\",\"textcolor\":\"rgba(255, 255, 255, 0)\",\"linkcolor\":\"rgba(255, 255, 255, 0)\",\"linkhovercolor\":\"rgba(255, 255, 255, 0)\",\"margin\":\"\",\"padding\":\"0 0 20px\",\"containertype\":\"\",\"children\":[{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"created_date\",\"customclass\":\"\",\"responsiveclass\":\"\"},{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"vote\",\"customclass\":\"\",\"responsiveclass\":\"\"},{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"author\",\"customclass\":\"\",\"responsiveclass\":\"\"},{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"category\",\"customclass\":\"\",\"responsiveclass\":\"\"},{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"hits\",\"customclass\":\"\",\"responsiveclass\":\"\"},{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"published_date\",\"customclass\":\"\",\"responsiveclass\":\"\"},{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"modified_date\",\"customclass\":\"\",\"responsiveclass\":\"\"}]},{\"name\":\"Extra Fields\",\"class\":\"\",\"responsive\":\"\",\"backgroundcolor\":\"rgba(255, 255, 255, 0)\",\"textcolor\":\"rgba(255, 255, 255, 0)\",\"linkcolor\":\"rgba(255, 255, 255, 0)\",\"linkhovercolor\":\"rgba(255, 255, 255, 0)\",\"margin\":\"\",\"padding\":\"\",\"containertype\":\"\",\"children\":[{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"extrafields\",\"customclass\":\"\",\"responsiveclass\":\"\"}]},{\"name\":\"Introtext\",\"class\":\"\",\"responsive\":\"\",\"backgroundcolor\":\"rgba(255, 255, 255, 0)\",\"textcolor\":\"rgba(255, 255, 255, 0)\",\"linkcolor\":\"rgba(255, 255, 255, 0)\",\"linkhovercolor\":\"rgba(255, 255, 255, 0)\",\"margin\":\"\",\"padding\":\"\",\"containertype\":\"\",\"children\":[{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"introtext\",\"customclass\":\"\",\"responsiveclass\":\"\"},{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"fulltext\",\"customclass\":\"\",\"responsiveclass\":\"\"},{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"tags\",\"customclass\":\"\",\"responsiveclass\":\"\"}]},{\"name\":\"Author Info\",\"class\":\"\",\"responsive\":\"\",\"backgroundcolor\":\"rgba(255, 255, 255, 0)\",\"textcolor\":\"rgba(255, 255, 255, 0)\",\"linkcolor\":\"rgba(255, 255, 255, 0)\",\"linkhovercolor\":\"rgba(255, 255, 255, 0)\",\"margin\":\"\",\"padding\":\"\",\"containertype\":\"\",\"children\":[{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"author_about\",\"customclass\":\"\",\"responsiveclass\":\"\"}]},{\"name\":\"Related Articles\",\"class\":\"\",\"responsive\":\"\",\"backgroundcolor\":\"rgba(255, 255, 255, 0)\",\"textcolor\":\"rgba(255, 255, 255, 0)\",\"linkcolor\":\"rgba(255, 255, 255, 0)\",\"linkhovercolor\":\"rgba(255, 255, 255, 0)\",\"margin\":\"\",\"padding\":\"\",\"containertype\":\"\",\"children\":[{\"col-xs\":\"12\",\"col-sm\":\"12\",\"col-md\":\"12\",\"col-lg\":\"12\",\"col-xs-offset\":\"\",\"col-sm-offset\":\"\",\"col-md-offset\":\"\",\"col-lg-offset\":\"\",\"type\":\"related\",\"customclass\":\"\",\"responsiveclass\":\"\"}]}]', '{\"layout\":\"default\",\"use_single_layout_builder\":\"1\",\"date_format\":\"l, d F Y H:i\",\"load_style\":\"0\"}', NULL);

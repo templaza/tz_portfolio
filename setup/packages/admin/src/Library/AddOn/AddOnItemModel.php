@@ -112,11 +112,11 @@ class AddOnItemModel extends ItemModel {
         $db = $this->getDatabase();
         $query = $db->getQuery(true);
         $query->select('DISTINCT d.*');
-        $query->from($db->quoteName('#__tz_portfolio_plus_addon_data').' AS d');
-        $query -> join('INNER', '#__tz_portfolio_plus_content AS c ON c.id = d.content_id');
-        $query ->join('INNER', '#__tz_portfolio_plus_content_category_map AS cm ON cm.contentid = c.id');
-        $query ->join('INNER', '#__tz_portfolio_plus_categories AS cc ON cc.id = cm.catid');
-        $query -> join('INNER', '#__tz_portfolio_plus_extensions AS e ON e.id = d.extension_id');
+        $query->from($db->quoteName('#__tz_portfolio_addon_data').' AS d');
+        $query -> join('INNER', '#__tz_portfolio_content AS c ON c.id = d.content_id');
+        $query ->join('INNER', '#__tz_portfolio_content_category_map AS cm ON cm.contentid = c.id');
+        $query ->join('INNER', '#__tz_portfolio_categories AS cc ON cc.id = cm.catid');
+        $query -> join('INNER', '#__tz_portfolio_extensions AS e ON e.id = d.extension_id');
 
         if($addon = AddonHelper::getPlugin($this->addon->type, $this->addon->name)) {
             $query->where('d.extension_id =' .(int) $addon -> id);

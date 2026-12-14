@@ -31,6 +31,6 @@ defined('_JEXEC') or die();
 class TagContentMapTable extends Table
 {
     public function __construct(&$db) {
-        parent::__construct('#__tz_portfolio_plus_tag_content_map','id',$db);
+        parent::__construct('#__tz_portfolio_tag_content_map','id',$db);
     }
 }

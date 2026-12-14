@@ -33,7 +33,7 @@ class ContentRejectedTable extends Table
 {
     public function __construct($db)
     {
-        parent::__construct('#__tz_portfolio_plus_content_rejected', 'id', $db);
+        parent::__construct('#__tz_portfolio_content_rejected', 'id', $db);
     }
 
     public function store($updateNulls = false)

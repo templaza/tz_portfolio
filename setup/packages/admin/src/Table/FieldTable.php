@@ -34,7 +34,7 @@ use Joomla\CMS\Table\Table;
 class FieldTable extends Table
 {
     function __construct(&$db) {
-        parent::__construct('#__tz_portfolio_plus_fields','id',$db);
+        parent::__construct('#__tz_portfolio_fields','id',$db);
     }
 
     public function updateState($pks = null, $state = 1, $userId = 0): bool

@@ -36,7 +36,7 @@ class AddonDataTable extends Table
     public function __construct(&$db)
     {
         $this->_jsonEncode = ['value'];
-        parent::__construct('#__tz_portfolio_plus_addon_data', 'id', $db);
+        parent::__construct('#__tz_portfolio_addon_data', 'id', $db);
     }
     public function load($keys = null, $reset = true) {
         $fields = array_keys($this->getProperties());

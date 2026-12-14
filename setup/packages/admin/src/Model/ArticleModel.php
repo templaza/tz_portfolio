@@ -157,12 +157,12 @@ class ArticleModel extends AdminModel
             // Add the new ID to the array
             $newIds[$pk] = $newId;
 
-            // Check if the article was featured and update the #__tz_portfolio_plus_content_featured_map table
+            // Check if the article was featured and update the #__tz_portfolio_content_featured_map table
             if ($featured == 1)
             {
                 $db = $this->getDatabase();
                 $query = $db->getQuery(true)
-                    ->insert($db->quoteName('#__tz_portfolio_plus_content_featured_map'))
+                    ->insert($db->quoteName('#__tz_portfolio_content_featured_map'))
                     ->values($newId . ', 0');
                 $db->setQuery($query);
                 $db->execute();
@@ -227,7 +227,7 @@ class ArticleModel extends AdminModel
                 $query  = $db->getQuery(true);
 
                 // Remove content map to category
-                $query -> delete('#__tz_portfolio_plus_content_category_map');
+                $query -> delete('#__tz_portfolio_content_category_map');
                 $query -> where('contentid IN(' . implode(',', $_pks) . ')');
 
                 $db -> setQuery($query);
@@ -235,7 +235,7 @@ class ArticleModel extends AdminModel
 
                 // Remove tag map to content
                 $query -> clear();
-                $query -> delete('#__tz_portfolio_plus_tag_content_map');
+                $query -> delete('#__tz_portfolio_tag_content_map');
                 $query -> where('contentid IN(' . implode(',', $_pks) . ')');
 
                 $db -> setQuery($query);
@@ -243,7 +243,7 @@ class ArticleModel extends AdminModel
 
                 // Remove field map to content
                 $query -> clear();
-                $query -> delete('#__tz_portfolio_plus_field_content_map');
+                $query -> delete('#__tz_portfolio_field_content_map');
                 $query -> where('contentid IN(' . implode(',', $_pks) . ')');
 
                 $db -> setQuery($query);
@@ -251,7 +251,7 @@ class ArticleModel extends AdminModel
 
                 // Remove content rejected from tz_portfolio_content_rejected
                 $query -> clear();
-                $query -> delete('#__tz_portfolio_plus_content_rejected');
+                $query -> delete('#__tz_portfolio_content_rejected');
                 $query -> where('content_id IN(' . implode(',', $_pks) . ')');
 
                 $db -> setQuery($query);
@@ -890,7 +890,7 @@ class ArticleModel extends AdminModel
         }
 
         // Delete all categories did not map article
-        $query -> delete('#__tz_portfolio_plus_content_category_map');
+        $query -> delete('#__tz_portfolio_content_category_map');
         $query -> where('contentid = '.$artId);
         $query -> where('catid NOT IN('.implode(',', $catIds).')');
 
@@ -949,9 +949,9 @@ class ArticleModel extends AdminModel
             $query  = $db -> getQuery(true);
 
             $query -> select('c.*');
-            $query -> from('#__tz_portfolio_plus_content AS c');
-            $query -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = c.id');
-            $query -> join('LEFT', '#__tz_portfolio_plus_categories AS cc ON cc.id = m.catid');
+            $query -> from('#__tz_portfolio_content AS c');
+            $query -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.contentid = c.id');
+            $query -> join('LEFT', '#__tz_portfolio_categories AS cc ON cc.id = m.catid');
             if(is_array($catid)){
                 $query -> where('m.catid IN('.implode(',',$catid).')');
             }else{
@@ -994,7 +994,7 @@ class ArticleModel extends AdminModel
         {
             $db = $this->getDatabase();
             $query = $db->getQuery(true)
-                ->update($db->quoteName('#__tz_portfolio_plus_content'))
+                ->update($db->quoteName('#__tz_portfolio_content'))
                 ->set('featured = ' . (int) $value)
                 ->where('id IN (' . implode(',', $pks) . ')');
             $db->setQuery($query);
@@ -1005,7 +1005,7 @@ class ArticleModel extends AdminModel
                 // Adjust the mapping table.
                 // Clear the existing features settings.
                 $query = $db->getQuery(true)
-                    ->delete($db->quoteName('#__tz_portfolio_plus_content_featured_map'))
+                    ->delete($db->quoteName('#__tz_portfolio_content_featured_map'))
                     ->where('content_id IN (' . implode(',', $pks) . ')');
                 $db->setQuery($query);
                 $db->execute();
@@ -1015,7 +1015,7 @@ class ArticleModel extends AdminModel
                 // First, we find out which of our new featured articles are already featured.
                 $query = $db->getQuery(true)
                     ->select('f.content_id')
-                    ->from('#__tz_portfolio_plus_content_featured_map AS f')
+                    ->from('#__tz_portfolio_content_featured_map AS f')
                     ->where('content_id IN (' . implode(',', $pks) . ')');
                 $db->setQuery($query);
 
@@ -1037,7 +1037,7 @@ class ArticleModel extends AdminModel
                     $db = $this->getDatabase();
                     $columns = array('content_id', 'ordering');
                     $query = $db->getQuery(true)
-                        ->insert($db->quoteName('#__tz_portfolio_plus_content_featured_map'))
+                        ->insert($db->quoteName('#__tz_portfolio_content_featured_map'))
                         ->columns($db->quoteName($columns))
                         ->values($tuples);
                     $db->setQuery($query);
@@ -1156,11 +1156,11 @@ class ArticleModel extends AdminModel
 
                 $query -> clear();
                 $query->select("field.*, m.groupid");
-                $query->from("#__tz_portfolio_plus_fields AS field");
-                $query -> join('LEFT','#__tz_portfolio_plus_field_fieldgroup_map AS m ON field.id = m.fieldsid');
-                $query -> join('INNER', '#__tz_portfolio_plus_fieldgroups AS fg ON fg.id = m.groupid');
+                $query->from("#__tz_portfolio_fields AS field");
+                $query -> join('LEFT','#__tz_portfolio_field_fieldgroup_map AS m ON field.id = m.fieldsid');
+                $query -> join('INNER', '#__tz_portfolio_fieldgroups AS fg ON fg.id = m.groupid');
 
-                $query -> join('INNER', '#__tz_portfolio_plus_extensions AS e ON e.element = field.type')
+                $query -> join('INNER', '#__tz_portfolio_extensions AS e ON e.element = field.type')
                     -> where('(e.type = '.$db -> quote('tz_portfolio-addon').' OR e.type = '
                         .$db -> quote('tz_portfolio_plus-plugin').')')
                     -> where('e.folder = '.$db -> quote('extrafields'))
@@ -1176,7 +1176,7 @@ class ArticleModel extends AdminModel
                 $subquery   = $db -> getQuery(true);
 
                 $subquery -> select('subg.id');
-                $subquery -> from('#__tz_portfolio_plus_fieldgroups AS subg');
+                $subquery -> from('#__tz_portfolio_fieldgroups AS subg');
                 $subquery -> where('subg.access IN('.$viewlevels.')');
 
                 $query -> where('field.access IN('.$viewlevels.')');

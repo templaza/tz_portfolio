@@ -106,17 +106,17 @@ class DashboardModel extends ListModel
 
         $query -> select('a.type');
 
-        $query->from('#__tz_portfolio_plus_content AS a');
+        $query->from('#__tz_portfolio_content AS a');
 
         // Join over fields group
         $query -> select('g.name AS groupname,g.id AS groupid');
         if($this -> state -> get('filter.group') != 0){
-//            $query -> join('LEFT','#__tz_portfolio_plus_field_content_map AS xc ON xc.contentid=a.id');
-            $query -> join('LEFT','#__tz_portfolio_plus_fieldgroups AS g ON xc.groupid=g.id');
+//            $query -> join('LEFT','#__tz_portfolio_field_content_map AS xc ON xc.contentid=a.id');
+            $query -> join('LEFT','#__tz_portfolio_fieldgroups AS g ON xc.groupid=g.id');
         }
         else{
-//            $query -> join('LEFT','#__tz_portfolio_plus_categories AS tc ON tc.id=m.catid');
-            $query -> join('LEFT','#__tz_portfolio_plus_fieldgroups AS g ON a.groupid=g.id');
+//            $query -> join('LEFT','#__tz_portfolio_categories AS tc ON tc.id=m.catid');
+            $query -> join('LEFT','#__tz_portfolio_fieldgroups AS g ON a.groupid=g.id');
         }
 
         // Join over the language
@@ -125,7 +125,7 @@ class DashboardModel extends ListModel
 
         // Join over the content table.
         $query->select('fp.ordering');
-        $query->join('INNER', '#__tz_portfolio_plus_content_featured_map AS fp ON fp.content_id = a.id');
+        $query->join('INNER', '#__tz_portfolio_content_featured_map AS fp ON fp.content_id = a.id');
 
         // Join over the users for the checked out user.
         $query->select('uc.name AS editor');
@@ -136,11 +136,11 @@ class DashboardModel extends ListModel
         $query->join('LEFT', '#__viewlevels AS ag ON ag.id = a.access');
 
         $query -> select('m.catid');
-        $query -> join('LEFT', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = a.id');
+        $query -> join('LEFT', '#__tz_portfolio_content_category_map AS m ON m.contentid = a.id');
 
         // Join over the categories.
         $query->select('m.catid, c.title AS category_title');
-        $query->join('LEFT', '#__tz_portfolio_plus_categories AS c ON c.id = m.catid');
+        $query->join('LEFT', '#__tz_portfolio_categories AS c ON c.id = m.catid');
         $query->where('m.main = 1');
 
         // Join over the users for the author.

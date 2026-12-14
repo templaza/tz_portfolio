@@ -83,10 +83,10 @@ abstract class AssociationHelper
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
         $query  = $db->getQuery(true)
             ->select($db->quoteName('c2.language'))
-            ->from($db->quoteName('#__tz_portfolio_plus_content', 'c'))
+            ->from($db->quoteName('#__tz_portfolio_content', 'c'))
             ->join('INNER', $db->quoteName('#__associations', 'a') . ' ON a.id = c.' . $db->quoteName($pk) . ' AND a.context=' . $db->quote('com_tz_portfolio.article.item'))
             ->join('INNER', $db->quoteName('#__associations', 'a2') . ' ON a.key = a2.key')
-            ->join('INNER', $db->quoteName('#__tz_portfolio_plus_content', 'c2') . ' ON a2.id = c2.' . $db->quoteName($pk));
+            ->join('INNER', $db->quoteName('#__tz_portfolio_content', 'c2') . ' ON a2.id = c2.' . $db->quoteName($pk));
 
         // Use alias field ?
         if (!empty($aliasField))
@@ -111,10 +111,10 @@ abstract class AssociationHelper
         {
             $query->join(
                 'INNER',
-                $db->quoteName('#__tz_portfolio_plus_content_category_map', 'm') . ' ON ' . $db->quoteName('c2.' . $pk)
+                $db->quoteName('#__tz_portfolio_content_category_map', 'm') . ' ON ' . $db->quoteName('c2.' . $pk)
                 . ' = m.contentid'
             )
-            -> join('INNER', $db -> quoteName('#__tz_portfolio_plus_categories','ca').' ON '. $db -> quoteName('m.'.$catField)
+            -> join('INNER', $db -> quoteName('#__tz_portfolio_categories','ca').' ON '. $db -> quoteName('m.'.$catField)
                 .' = ca.id  AND ca.extension = ' . $db->quote($extension))
                 ->select(
                     $query->concatenate(

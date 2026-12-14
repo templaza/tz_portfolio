@@ -176,7 +176,7 @@ class CategoriesModel extends ListModel
         $query  = $db -> getQuery(true);
 
         $query -> select('*');
-        $query -> from('#__tz_portfolio_plus_fieldgroups');
+        $query -> from('#__tz_portfolio_fieldgroups');
 
         $db -> setQuery($query);
 
@@ -217,12 +217,12 @@ class CategoriesModel extends ListModel
             )
         );
         $query -> select('a.params');
-        $query->from('#__tz_portfolio_plus_categories AS a');
+        $query->from('#__tz_portfolio_categories AS a');
 
         // Join over the fields group
         $query -> select('fg.name AS groupname,fg.id AS groupid');
-//        $query -> join('LEFT','#__tz_portfolio_plus_categories AS c ON c.catid = a.id');
-        $query -> join('LEFT','#__tz_portfolio_plus_fieldgroups AS fg ON a.groupid = fg.id');
+//        $query -> join('LEFT','#__tz_portfolio_categories AS c ON c.catid = a.id');
+        $query -> join('LEFT','#__tz_portfolio_fieldgroups AS fg ON a.groupid = fg.id');
 
         // Join over the language
         $query->select('l.title AS language_title');
@@ -339,8 +339,8 @@ class CategoriesModel extends ListModel
         $query	= $db->getQuery(true);
 
         $query -> select('fg.*');
-        $query -> from('#__tz_portfolio_plus_fieldgroups AS fg');
-        $query -> join('LEFT','#__tz_portfolio_plus_categories AS c ON c.groupid = fg.id');
+        $query -> from('#__tz_portfolio_fieldgroups AS fg');
+        $query -> join('LEFT','#__tz_portfolio_categories AS c ON c.groupid = fg.id');
         $query -> where('c.catid ='.$catid);
         $query -> group('fg.id');
 
@@ -372,7 +372,7 @@ class CategoriesModel extends ListModel
                     $db	= $this -> getDatabase();
                     $query	= $db -> getQuery(true)
                         -> select('title')
-                        -> from($db -> quoteName('#__tz_portfolio_plus_categories'))
+                        -> from($db -> quoteName('#__tz_portfolio_categories'))
                         -> where('extension='.$db -> quote('com_tz_portfolio'))
                         -> where('id = '.$catid);
                     $db -> setQuery($query);

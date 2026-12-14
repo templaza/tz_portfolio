@@ -22,7 +22,7 @@ final class TzAssociationsAdmin
             ->select('DISTINCT c.id, c.title, c.language, c.created_by, l.title AS language_title')
             ->from($db->quoteName('#__associations', 'a'))
             ->join('INNER', $db->quoteName('#__associations', 'b') . ' ON b.' . $db->quoteName('key') . ' = a.' . $db->quoteName('key') . ' AND b.context = a.context')
-            ->join('INNER', $db->quoteName('#__tz_portfolio_plus_content', 'c') . ' ON c.id = b.id')
+            ->join('INNER', $db->quoteName('#__tz_portfolio_content', 'c') . ' ON c.id = b.id')
             ->join('LEFT', $db->quoteName('#__languages', 'l') . ' ON l.lang_code = c.language')
             ->where('a.context = ' . $db->quote('com_tz_portfolio.article.item'))
             ->where('a.id = ' . (int) $articleId)

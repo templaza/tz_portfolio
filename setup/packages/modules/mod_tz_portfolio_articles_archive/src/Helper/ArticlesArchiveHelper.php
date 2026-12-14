@@ -54,14 +54,14 @@ class ArticlesArchiveHelper
         $subQuery   = $db->getQuery(true);
 
         $query->select('MONTH(created) AS created_month, created, id, title, YEAR(created) AS created_year');
-        $query->from('#__tz_portfolio_plus_content');
+        $query->from('#__tz_portfolio_content');
         $query->where('checked_out = 0');
         $query->where('state = 1');
         $query->group('created_year DESC, created_month DESC');
 
 
         $subQuery->select('COUNT(*)');
-        $subQuery->from('#__tz_portfolio_plus_content');
+        $subQuery->from('#__tz_portfolio_content');
         $subQuery->where('checked_out = 0');
         $subQuery->where('MONTH(created) = created_month AND YEAR(created) = created_year');
         $subQuery->where('state = 1');

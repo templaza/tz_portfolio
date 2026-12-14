@@ -100,7 +100,7 @@ class TagModel extends AdminModel
             $db     = $this -> getDatabase();
             $query  = $db -> getQuery(true);
             $query -> select('contentid');
-            $query -> from('#__tz_portfolio_plus_tag_content_map');
+            $query -> from('#__tz_portfolio_tag_content_map');
             $query -> where('tagsid = '.$pk);
             $db -> setQuery($query);
             if($rows = $db -> loadColumn()){
@@ -182,7 +182,7 @@ class TagModel extends AdminModel
             if(!empty($articlesAssignment) && count($articlesAssignment)){
 
                 $query -> select('DISTINCT contentid');
-                $query -> from($db -> quoteName('#__tz_portfolio_plus_tag_content_map'));
+                $query -> from($db -> quoteName('#__tz_portfolio_tag_content_map'));
                 $query->where('tagsid = ' . (int) $id);
                 $db -> setQuery($query);
 
@@ -196,7 +196,7 @@ class TagModel extends AdminModel
 
                     if(!empty($insertIds)) {
                         $query->clear();
-                        $query->insert($db->quoteName('#__tz_portfolio_plus_tag_content_map'));
+                        $query->insert($db->quoteName('#__tz_portfolio_tag_content_map'));
                         $query->columns('contentid,tagsid');
                         foreach ($insertIds as $cid) {
                             $query->values($cid . ',' . $id);
@@ -212,7 +212,7 @@ class TagModel extends AdminModel
             if (!empty($articlesAssignment) && count($articlesAssignment))
             {
                 $query -> clear();
-                $query -> delete('#__tz_portfolio_plus_tag_content_map');
+                $query -> delete('#__tz_portfolio_tag_content_map');
                 $query->where('contentid NOT IN (' . implode(',', $articlesAssignment) . ')');
                 $query->where('tagsid = ' . (int) $id);
 
@@ -235,7 +235,7 @@ class TagModel extends AdminModel
 
                 // Remove tag map to content
                 $query -> clear();
-                $query -> delete('#__tz_portfolio_plus_tag_content_map');
+                $query -> delete('#__tz_portfolio_tag_content_map');
                 $query -> where('tagsid IN(' . implode(',', $_pks) . ')');
 
                 $db -> setQuery($query);

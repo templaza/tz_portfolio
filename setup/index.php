@@ -28,8 +28,6 @@ use Joomla\CMS\Factory;
 use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Plugin\PluginHelper;
-use Joomla\CMS\Component\ComponentHelper;
 
 /* Require defines */
 require_once (dirname(__FILE__).'/includes/defines.php');
@@ -54,7 +52,7 @@ if($cancelSetup){
         Folder::delete(COM_TZ_PORTFOLIO_SETUP_PATH);
     }
 
-    // Redirect the user back to TZ Portfolio Plus
+    // Redirect the user back to TZ Portfolio
     return $app->redirect('index.php?option=com_tz_portfolio');
 }
 
@@ -88,118 +86,10 @@ if($task){
 $contents = file_get_contents(COM_TZ_PORTFOLIO_SETUP_CONFIG . '/install.json');
 $steps = json_decode($contents);
 
-if(ComponentHelper::isInstalled('com_tz_portfolio_plus')
-    || PluginHelper::getPlugin('system','tz_portfolio_plus')){
-//    array_shift($steps);
-//    $lastStep   = array_pop($steps);
-//    $lastStep -> index++;
-    $lastStep   = end($steps);
-    array_push($steps,
-        (object)[
-            "index"     => $lastStep -> index + 1,
-            "title"     => "COM_TZ_PORTFOLIO_INSTALLATION_DISABLE_TZ_PORTFOLIO_PLUS",
-            "desc"      => "COM_TZ_PORTFOLIO_INSTALLATION_DISABLE_TZ_PORTFOLIO_PLUS_DESC",
-            "template"  => "disable",
-        ]);
-}
-
 // Workflow
 $active = $input->get('active', 0, 'default');
 
 if ($active === 'complete') {
-    if($input -> get('disable_tz_portfolio_plus') && (ComponentHelper::isInstalled('com_tz_portfolio_plus')
-            || PluginHelper::getPlugin('system','tz_portfolio_plus'))){
-
-        $db     = Factory::getDbo();
-
-        // Disable TZ Portfolio Plus component
-        if(ComponentHelper::isInstalled('com_tz_portfolio_plus')){
-            $query  = $db -> getQuery(true);
-
-            $query -> update('#__extensions');
-            $query -> set('enabled = 0');
-            $query -> where('type='.$db -> quote('component'));
-            $query -> where('element='.$db -> quote('com_tz_portfolio_plus'));
-
-            $db -> setQuery($query);
-            $db -> execute();
-        }
-
-        // Disable System TZ Portfolio Plus plugin
-        if(PluginHelper::getPlugin('system','tz_portfolio_plus')){
-
-            $query  = $db -> getQuery(true);
-
-            $query -> update('#__extensions');
-            $query -> set('enabled = 0');
-            $query -> where('type='.$db -> quote('plugin'));
-            $query -> where('folder='.$db -> quote('system'));
-            $query -> where('element='.$db -> quote('tz_portfolio_plus'));
-
-            $db -> setQuery($query);
-            $db -> execute();
-        }
-
-        // Update database
-        $query  = $db -> getQuery(true);
-        $query -> update('#__tz_portfolio_plus_categories');
-        $query -> set('extension = '.$db -> quote('com_tz_portfolio'));
-        $query -> where('extension = '.$db -> quote('com_tz_portfolio_plus'));
-
-        $db -> setQuery($query);
-        $db -> execute();
-
-        // Disable TZ Portfolio Plus modules
-        $query  = $db -> getQuery(true);
-        $query->update($db->quoteName('#__modules'));
-        $query->set($db->quoteName('published') . ' = 0');
-        $query->where($db->quoteName('module') . ' LIKE ' . $db->quote('mod_tz_portfolio_plus%'));
-
-        $db->setQuery($query);
-        $db->execute();
-
-        // Move Elegant style to TZ Portfolio style
-        $query  = $db -> getQuery(true);
-        $query->select($db->quoteName('layout'));
-        $query->from($db->quoteName('#__tz_portfolio_plus_templates'));
-        $query->where($db->quoteName('template') . ' = ' . $db->quote('elegant'));
-
-        $db->setQuery($query);
-        $layout = $db->loadResult();
-
-        if (!empty($layout)) {
-            $query  = $db -> getQuery(true);
-            $query->update($db->quoteName('#__tz_portfolio_plus_templates'));
-            $query->set($db->quoteName('home') . ' = 0');
-            $query->where($db->quoteName('template') . ' = ' . $db->quote('elegant'));
-            $db->setQuery($query);
-            $db->execute();
-
-            $query  = $db -> getQuery(true);
-            $query->update($db->quoteName('#__tz_portfolio_plus_templates'));
-            $query->set($db->quoteName('layout') . ' = ' . $db->quote($layout));
-            $query->set($db->quoteName('home') . ' = 1');
-            $query->where($db->quoteName('template') . ' = ' . $db->quote('system'));
-            $db->setQuery($query);
-            $db->execute();
-        }
-
-        // Copy data from TZ Portfolio Plus to TZ Portfolio
-        if (Folder::exists(JPATH_ROOT . '/media/tz_portfolio_plus/article/cache')) {
-            if (!Folder::exists(JPATH_ROOT . '/media/com_tz_portfolio/article')) {
-                Folder::create(JPATH_ROOT . '/media/com_tz_portfolio/article');
-            }
-
-            Folder::copy(JPATH_ROOT . '/media/tz_portfolio_plus/article/cache',
-                JPATH_ROOT . '/media/com_tz_portfolio/article/cache', '', true);
-        }
-
-        if (Folder::exists(JPATH_ROOT . '/images/tz_portfolio_plus')) {
-            Folder::copy(JPATH_ROOT . '/images/tz_portfolio_plus',
-                JPATH_ROOT . '/images/com_tz_portfolio', '', true);
-        }
-    }
-
     $activeStep = new stdClass();
 
     $activeStep->title = Text::_('COM_TZ_PORTFOLIO_INSTALLER_INSTALLATION_COMPLETED');

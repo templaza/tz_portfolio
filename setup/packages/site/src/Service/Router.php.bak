@@ -200,7 +200,7 @@ class Router extends RouterView
             $id      = (int) $id;
             $dbquery = $this->db->getQuery(true);
             $dbquery->select($this->db->quoteName('alias'))
-                ->from($this->db->quoteName('#__tz_portfolio_plus_content'))
+                ->from($this->db->quoteName('#__tz_portfolio_content'))
                 ->where($this->db->quoteName('id') . ' = :id')
                 ->bind(':id', $id, ParameterType::INTEGER);
             $this->db->setQuery($dbquery);
@@ -293,7 +293,7 @@ class Router extends RouterView
         if ($this->noIDs) {
             $dbquery = $this->db->getQuery(true);
             $dbquery->select($this->db->quoteName('id'))
-                ->from($this->db->quoteName('#__tz_portfolio_plus_content'))
+                ->from($this->db->quoteName('#__tz_portfolio_content'))
                 ->where(
                     [
                         $this->db->quoteName('alias') . ' = :alias',

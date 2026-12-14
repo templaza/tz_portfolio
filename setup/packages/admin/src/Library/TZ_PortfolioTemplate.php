@@ -70,8 +70,8 @@ class TZ_PortfolioTemplate {
         $query                  = $db -> getQuery(true);
 
         $query -> select('COUNT(t.id)');
-        $query -> from('#__tz_portfolio_plus_templates AS t');
-        $query -> join('INNER', '#__tz_portfolio_plus_extensions AS e On e.element = t.template');
+        $query -> from('#__tz_portfolio_templates AS t');
+        $query -> join('INNER', '#__tz_portfolio_extensions AS e On e.element = t.template');
         $query -> where('(e.type = '.$db -> quote('tz_portfolio-template')
             .' OR e.type = '.$db -> quote('tz_portfolio_plus-template').')');
         $query -> where('e.published = 1');
@@ -238,7 +238,7 @@ class TZ_PortfolioTemplate {
         if($db = $table -> getDatabase()){
             $query  = $db -> getQuery(true);
             $query -> select('*')
-                -> from($db -> quoteName('#__tz_portfolio_plus_templates'))
+                -> from($db -> quoteName('#__tz_portfolio_templates'))
                 -> where($db -> quoteName('id').' = :id')
                 -> bind(':id', $id, ParameterType::INTEGER);
             $db -> setQuery($query);
@@ -359,7 +359,7 @@ class TZ_PortfolioTemplate {
         if($_catId){
             $query  = $db -> getQuery(true);
             $query -> select($db -> quoteName('template_id'));
-            $query -> from($db -> quoteName('#__tz_portfolio_plus_categories'));
+            $query -> from($db -> quoteName('#__tz_portfolio_categories'));
             $query -> where($db -> quoteName('id').'='.$_catId);
             $db -> setQuery($query);
             if($crow = $db -> loadObject()){
@@ -371,7 +371,7 @@ class TZ_PortfolioTemplate {
         if($_artId){
             $query  = $db -> getQuery(true);
             $query -> select($db -> quoteName('template_id'));
-            $query -> from($db -> quoteName('#__tz_portfolio_plus_content'));
+            $query -> from($db -> quoteName('#__tz_portfolio_content'));
             $query -> where($db -> quoteName('id').'='.$_artId);
             $db -> setQuery($query);
             if($row = $db -> loadObject()){

@@ -53,7 +53,7 @@ class CategoryTable extends Nested
     {
         
         $this->typeAlias = '{extension}.category';
-        parent::__construct('#__tz_portfolio_plus_categories', 'id', $db);
+        parent::__construct('#__tz_portfolio_categories', 'id', $db);
         $this->access = (int) Factory::getApplication()->getConfig()->get('access');
     }
 
@@ -105,7 +105,7 @@ class CategoryTable extends Nested
             // Build the query to get the asset id for the parent category.
             $query = $this->_db->getQuery(true)
                 ->select($this->_db->quoteName('asset_id'))
-                ->from($this->_db->quoteName('#__tz_portfolio_plus_categories'))
+                ->from($this->_db->quoteName('#__tz_portfolio_categories'))
                 ->where($this->_db->quoteName('id') . ' = ' . $this->parent_id);
 
             // Get the asset id from the database.

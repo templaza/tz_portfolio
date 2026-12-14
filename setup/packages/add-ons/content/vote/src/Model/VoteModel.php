@@ -45,7 +45,7 @@ class VoteModel extends AddOnItemModel {
                 $query = $db->getQuery(true);
 
                 $query->select('*');
-                $query->from('#__tz_portfolio_plus_content_rating');
+                $query->from('#__tz_portfolio_content_rating');
                 $query->where('content_id = ' . (int) $item -> id);
                 $db->setQuery($query);
 
@@ -76,7 +76,7 @@ class VoteModel extends AddOnItemModel {
 
             if($votesdb = VoteHelper::getVoteByArticleId($cid)){
                 $query -> clear();
-                $query -> update('#__tz_portfolio_plus_content_rating');
+                $query -> update('#__tz_portfolio_content_rating');
                 $query -> set('rating_count = rating_count + 1')
                     -> set('rating_sum = rating_sum + ' .   $user_rating)
                     -> set('lastip='.$db -> quote($currip));
@@ -84,7 +84,7 @@ class VoteModel extends AddOnItemModel {
             }else{
                 // Insert voting
                 $query -> clear();
-                $query -> insert('#__tz_portfolio_plus_content_rating');
+                $query -> insert('#__tz_portfolio_content_rating');
                 $query -> columns('content_id, lastip, rating_sum, rating_count');
                 $query -> values($cid.','. $db -> quote($currip).','.$user_rating.',1');
             }
@@ -106,7 +106,7 @@ class VoteModel extends AddOnItemModel {
 
         $db     = $this -> getDatabase();
         $query  = $db -> getQuery(true);
-        $query -> delete('#__tz_portfolio_plus_content_rating');
+        $query -> delete('#__tz_portfolio_content_rating');
         $query -> where('content_id='.$table -> id);
         $db -> setQuery($query);
         return $db -> execute();

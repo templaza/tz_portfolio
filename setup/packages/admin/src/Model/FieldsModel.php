@@ -121,12 +121,12 @@ class FieldsModel extends ListModel
             )
         );
 
-        $query -> from('#__tz_portfolio_plus_fields AS f');
-        $query -> join('LEFT','#__tz_portfolio_plus_field_fieldgroup_map AS x ON f.id=x.fieldsid');
+        $query -> from('#__tz_portfolio_fields AS f');
+        $query -> join('LEFT','#__tz_portfolio_field_fieldgroup_map AS x ON f.id=x.fieldsid');
 
-        $query -> join('LEFT','#__tz_portfolio_plus_fieldgroups AS fg ON fg.id=x.groupid');
+        $query -> join('LEFT','#__tz_portfolio_fieldgroups AS fg ON fg.id=x.groupid');
 
-        $query -> join('INNER', '#__tz_portfolio_plus_extensions AS e ON e.element = f.type')
+        $query -> join('INNER', '#__tz_portfolio_extensions AS e ON e.element = f.type')
             -> where('(e.type = '.$db -> quote('tz_portfolio-addon').' OR e.type = '
                 .$db -> quote('tz_portfolio_plus-plugin').')')
             -> where('e.folder = '.$db -> quote('extrafields'))
@@ -207,7 +207,7 @@ class FieldsModel extends ListModel
             $groups     = implode(',', $user->getAuthorisedViewLevels());
             $subquery   = $db -> getQuery(true);
             $subquery -> select('subg.id');
-            $subquery -> from('#__tz_portfolio_plus_fieldgroups AS subg');
+            $subquery -> from('#__tz_portfolio_fieldgroups AS subg');
             $subquery -> where('subg.access IN('.$groups.')');
 
             $query -> where('f.access IN('.$groups.')');

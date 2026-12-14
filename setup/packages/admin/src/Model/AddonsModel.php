@@ -136,7 +136,7 @@ class AddonsModel extends ListModel
         $user   = Factory::getApplication()->getIdentity();
         $query  = $db -> getQuery(true);
         $query -> select('e.*');
-        $query -> from($db -> quoteName('#__tz_portfolio_plus_extensions').' AS e');
+        $query -> from($db -> quoteName('#__tz_portfolio_extensions').' AS e');
 
         $query -> where('(type = '.$db -> quote('tz_portfolio-addon').' OR type ='.
             $db -> quote('tz_portfolio_plus-plugin').')');

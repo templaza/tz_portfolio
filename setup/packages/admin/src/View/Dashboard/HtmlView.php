@@ -50,12 +50,23 @@ class HtmlView extends BaseHtmlView {
 
     protected $info;
 
+    /* @since 5.0.0 */
+    protected $showMigrate  = false;
+
     /**
      * Display the view.
      */
     public function display($tpl = null) {
 
         $this -> info   = $this -> get('Information');
+
+        // Offer the migration when TZ Portfolio+ data exists and TZ Portfolio is still empty
+        if ($this -> getCurrentUser() -> authorise('core.admin', 'com_tz_portfolio')) {
+            $migrate    = Factory::getApplication() -> bootComponent('com_tz_portfolio') -> getMVCFactory()
+                -> createModel('Migrate', 'Administrator', array('ignore_request' => true));
+
+            $this -> showMigrate    = $migrate && $migrate -> hasSource() && !$migrate -> hasTargetData();
+        }
 
         $this -> license    = $this -> get('License');
 

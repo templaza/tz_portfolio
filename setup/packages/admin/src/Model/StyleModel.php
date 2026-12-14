@@ -127,7 +127,7 @@ class StyleModel extends AddonModel
                         // Store layout
                         $db     = $this -> getDatabase();
                         $query  = $db -> getQuery(true);
-                        $query -> update('#__tz_portfolio_plus_templates');
+                        $query -> update('#__tz_portfolio_templates');
                         $query -> set('layout='.$db -> quote($config->layout));
                         $query -> set('params='.$db -> quote(json_encode($style -> params)));
                         if(isset($style -> presets) && $style -> presets){
@@ -150,7 +150,7 @@ class StyleModel extends AddonModel
         $db     = $this -> getDatabase();
         $query  = $db -> getQuery(true);
         $query -> select('*');
-        $query -> from($db -> quoteName('#__tz_portfolio_plus_templates'));
+        $query -> from($db -> quoteName('#__tz_portfolio_templates'));
         $query -> where($db -> quoteName('template').'='.$db -> quote($template));
         $query -> group($db -> quoteName('template'));
         $db -> setQuery($query);

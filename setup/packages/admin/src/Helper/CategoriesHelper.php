@@ -41,10 +41,10 @@ class CategoriesHelper
             $db = Factory::getContainer()->get(DatabaseInterface::class);
 
             $query = $db->getQuery(true)
-                ->from('#__tz_portfolio_plus_categories as c')
+                ->from('#__tz_portfolio_categories as c')
                 ->join('INNER', '#__associations as a ON a.id = c.id AND a.context=' . $db->quote('com_tz_portfolio.categories.item'))
                 ->join('INNER', '#__associations as a2 ON a.key = a2.key')
-                ->join('INNER', '#__tz_portfolio_plus_categories as c2 ON a2.id = c2.id AND c2.extension = ' . $db->quote($extension))
+                ->join('INNER', '#__tz_portfolio_categories as c2 ON a2.id = c2.id AND c2.extension = ' . $db->quote($extension))
                 ->where('c.id =' . (int)$pk)
                 ->where('c.extension = ' . $db->quote($extension));
 
@@ -86,7 +86,7 @@ class CategoriesHelper
                 $db = Factory::getContainer()->get(DatabaseInterface::class);
 				$query  =  $db -> getQuery(true);
 				$query  -> select('*');
-				$query  -> from('#__tz_portfolio_plus_categories');
+				$query  -> from('#__tz_portfolio_categories');
 
 				if(is_array($catid)) {
 					$query -> where('cc.id IN('.implode(',', $catid) .')');
@@ -134,9 +134,9 @@ class CategoriesHelper
                 $db = Factory::getContainer()->get(DatabaseInterface::class);
 				$query  =  $db -> getQuery(true);
 				$query  -> select('c.*');
-				$query  -> from('#__tz_portfolio_plus_categories AS c');
-				$query  -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.catid = c.id');
-				$query  -> join('LEFT', '#__tz_portfolio_plus_content AS cc ON cc.id = m.contentid');
+				$query  -> from('#__tz_portfolio_categories AS c');
+				$query  -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.catid = c.id');
+				$query  -> join('LEFT', '#__tz_portfolio_content AS cc ON cc.id = m.contentid');
 
 				if(is_array($articleId)) {
 					$query -> where('cc.id IN('.implode(',', $articleId) .')');
@@ -188,9 +188,9 @@ class CategoriesHelper
                     $db = Factory::getContainer()->get(DatabaseInterface::class);
 					$query	= $db -> getQuery(true);
 					$query -> select('c.*');
-					$query -> from('#__tz_portfolio_plus_categories AS c');
-					$query -> join('INNER', '#__tz_portfolio_plus_content_category_map AS m ON m.catid = c.id');
-					$query -> join('LEFT', '#__tz_portfolio_plus_content AS cc ON cc.id = m.contentid');
+					$query -> from('#__tz_portfolio_categories AS c');
+					$query -> join('INNER', '#__tz_portfolio_content_category_map AS m ON m.catid = c.id');
+					$query -> join('LEFT', '#__tz_portfolio_content AS cc ON cc.id = m.contentid');
 					if(is_array($articleId)){
 						$query -> where('cc.id IN('.implode(',',$articleId).')');
 					}else{
@@ -235,8 +235,8 @@ class CategoriesHelper
             $db = Factory::getContainer()->get(DatabaseInterface::class);
 			$query = $db->getQuery(true);
 			$query -> select('c.*');
-			$query -> from('#__tz_portfolio_plus_categories AS c');
-			$query -> join('INNER', '#__tz_portfolio_plus_fieldgroups AS fg ON c.groupid = fg.id');
+			$query -> from('#__tz_portfolio_categories AS c');
+			$query -> join('INNER', '#__tz_portfolio_fieldgroups AS fg ON c.groupid = fg.id');
 			if (is_numeric($groupid)) {
 				$query -> where('fg.id = '.$groupid);
 			}elseif(is_array($groupid) && count($groupid)){

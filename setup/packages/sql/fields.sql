@@ -1,10 +1,10 @@
 
 
 --
--- Table structure for table `#__tz_portfolio_plus_fieldgroups`
+-- Table structure for table `#__tz_portfolio_fieldgroups`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_fieldgroups` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_fieldgroups` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `asset_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT 'FK to the #__assets table.',
   `name` varchar(255) NOT NULL DEFAULT '',
@@ -25,10 +25,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_fieldgroups` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `#__tz_portfolio_plus_fields`
+-- Table structure for table `#__tz_portfolio_fields`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_fields` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_fields` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NULL DEFAULT '',
   `title` varchar(255) NOT NULL DEFAULT '',
@@ -56,10 +56,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_fields` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `#__tz_portfolio_plus_field_content_map`
+-- Table structure for table `#__tz_portfolio_field_content_map`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_field_content_map` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_field_content_map` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `contentid` int(11) NOT NULL DEFAULT '0',
   `fieldsid` int(11) NOT NULL DEFAULT '0',
@@ -73,10 +73,10 @@ CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_field_content_map` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `#__tz_portfolio_plus_field_fieldgroup_map`
+-- Table structure for table `#__tz_portfolio_field_fieldgroup_map`
 --
 
-CREATE TABLE IF NOT EXISTS `#__tz_portfolio_plus_field_fieldgroup_map` (
+CREATE TABLE IF NOT EXISTS `#__tz_portfolio_field_fieldgroup_map` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fieldsid` int(11) NOT NULL DEFAULT '0',
   `groupid` int(11) NOT NULL DEFAULT '0',

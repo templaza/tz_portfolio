@@ -718,7 +718,7 @@ class ExtraFieldCommon implements BootableExtensionInterface,
         $db     = Factory::getContainer()->get(DatabaseInterface::class);
         $query  = $db -> getQuery(true);
         $query -> select('value');
-        $query -> from('#__tz_portfolio_plus_field_content_map');
+        $query -> from('#__tz_portfolio_field_content_map');
         $query -> where('contentid = '.(int) $this -> article -> id);
         $query -> where('fieldsid = '.(int) $this -> id);
         $db -> setQuery($query);
@@ -1103,7 +1103,7 @@ class ExtraFieldCommon implements BootableExtensionInterface,
         $db         = Factory::getContainer()->get(DatabaseInterface::class);
         $query      = $db -> getQuery(true);
         $result     = true;
-        $table_name = '#__tz_portfolio_plus_field_content_map';
+        $table_name = '#__tz_portfolio_field_content_map';
         $query      -> select('m.*');
         $query      -> from($table_name.' AS m');
         $query      -> where('m.fieldsid = '.$this -> id);
@@ -1117,7 +1117,7 @@ class ExtraFieldCommon implements BootableExtensionInterface,
             if($groupid    = ExtraFieldsFrontHelper::getFieldGroupsByArticleId($this -> article_id)) {
                 $groupid = ArrayHelper::getColumn($groupid, 'id');
                 if(count($groupid)){
-                    $query -> join('INNER', '#__tz_portfolio_plus_field_fieldgroup_map AS fm ON fm.fieldsid = m.fieldsid');
+                    $query -> join('INNER', '#__tz_portfolio_field_fieldgroup_map AS fm ON fm.fieldsid = m.fieldsid');
                     $query -> where('fm.groupid IN('.implode(',', $groupid).')');
                 }
             }
@@ -1235,7 +1235,7 @@ class ExtraFieldCommon implements BootableExtensionInterface,
 
         if ($search || $forceModifyQuery)
         {
-            $query -> join('LEFT', '#__tz_portfolio_plus_field_content_map AS field_values_'.$this -> id
+            $query -> join('LEFT', '#__tz_portfolio_field_content_map AS field_values_'.$this -> id
                 . ' ON (c.id = field_values_' . $this -> id . '.contentid AND field_values_' . $this -> id
                 . '.fieldsid = ' . $this -> id . ')');
         }

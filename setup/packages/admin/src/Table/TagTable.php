@@ -36,7 +36,7 @@ defined('_JEXEC') or die();
 class TagTable extends Table
 {
     public function __construct(&$db) {
-        parent::__construct('#__tz_portfolio_plus_tags','id',$db);
+        parent::__construct('#__tz_portfolio_tags','id',$db);
     }
 
     public function store($updateNulls = false)
@@ -137,7 +137,7 @@ class TagTable extends Table
             // Delete the row by primary key from tags_xref table
             $query = $this->_db->getQuery(true);
             $query->delete();
-            $query->from($this -> _db -> quoteName('#__tz_portfolio_plus_tag_content_map')) ;
+            $query->from($this -> _db -> quoteName('#__tz_portfolio_tag_content_map')) ;
             $this->appendPrimaryKeys($query, $pk);
             $this ->_db->setQuery($query);
 

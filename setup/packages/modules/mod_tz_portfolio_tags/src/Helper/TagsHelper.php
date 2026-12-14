@@ -52,23 +52,23 @@ class TagsHelper
         $query -> select(' count(t.id) as total, t.*');
         $query -> select('CASE WHEN CHAR_LENGTH(t.alias) THEN CONCAT_WS(":", t.id, t.alias) ELSE t.id END as tagslug');
 
-        $query -> from('#__tz_portfolio_plus_tags AS t');
+        $query -> from('#__tz_portfolio_tags AS t');
         $query -> where('t.published = 1');
 
-        $query -> join('LEFT', '#__tz_portfolio_plus_tag_content_map AS tm ON tm.tagsid = t.id');
+        $query -> join('LEFT', '#__tz_portfolio_tag_content_map AS tm ON tm.tagsid = t.id');
 
-        $query -> join('LEFT', '#__tz_portfolio_plus_content AS c ON (tm.contentid = c.id)');
+        $query -> join('LEFT', '#__tz_portfolio_content AS c ON (tm.contentid = c.id)');
         $query -> where('c.state = 1');
 
-        $query -> join('LEFT', '#__tz_portfolio_plus_content_category_map AS cm ON (cm.contentid = c.id)');
-        $query -> join('LEFT', '#__tz_portfolio_plus_categories AS cc ON cc.id = cm.catid');
+        $query -> join('LEFT', '#__tz_portfolio_content_category_map AS cm ON (cm.contentid = c.id)');
+        $query -> join('LEFT', '#__tz_portfolio_categories AS cc ON cc.id = cm.catid');
         $query -> where('cc.published = 1');
 
         $subQuery   = $db -> getQuery(true);
         $subQuery -> select('COUNT(DISTINCT c2.id)');
-        $subQuery -> from('#__tz_portfolio_plus_content AS c2');
-        $subQuery -> join('INNER', '#__tz_portfolio_plus_tag_content_map AS tm2 ON tm2.contentid = c2.id');
-        $subQuery -> join('INNER', '#__tz_portfolio_plus_tags AS t2 ON tm2.tagsid = t2.id');
+        $subQuery -> from('#__tz_portfolio_content AS c2');
+        $subQuery -> join('INNER', '#__tz_portfolio_tag_content_map AS tm2 ON tm2.contentid = c2.id');
+        $subQuery -> join('INNER', '#__tz_portfolio_tags AS t2 ON tm2.tagsid = t2.id');
         $subQuery -> where('t2.id = t.id');
         $query -> select('('.(string) $subQuery.') AS article_count');
 
@@ -122,11 +122,11 @@ class TagsHelper
         $query = $db->getQuery(true);
         $query -> select('COUNT(DISTINCT c.id)');
 
-        $query -> from('#__tz_portfolio_plus_content AS c');
-        $query -> join('INNER', '#__tz_portfolio_plus_tag_content_map AS tm ON tm.contentid = c.id');
-        $query -> join('INNER', '#__tz_portfolio_plus_tags AS t ON tm.tagsid = t.id AND c.state = 1');
-        $query -> join('LEFT', '#__tz_portfolio_plus_content_category_map AS cm ON cm.contentid = c.id');
-        $query -> join('INNER', '#__tz_portfolio_plus_categories AS cc ON cc.id = cm.catid AND cc.published = 1');
+        $query -> from('#__tz_portfolio_content AS c');
+        $query -> join('INNER', '#__tz_portfolio_tag_content_map AS tm ON tm.contentid = c.id');
+        $query -> join('INNER', '#__tz_portfolio_tags AS t ON tm.tagsid = t.id AND c.state = 1');
+        $query -> join('LEFT', '#__tz_portfolio_content_category_map AS cm ON cm.contentid = c.id');
+        $query -> join('INNER', '#__tz_portfolio_categories AS cc ON cc.id = cm.catid AND cc.published = 1');
 
         $query -> where('t.published = 1');
 

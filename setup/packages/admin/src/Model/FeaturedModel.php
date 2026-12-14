@@ -98,13 +98,13 @@ class FeaturedModel extends ArticlesModel
 
         $query -> select('a.type');
 
-        $query->from('#__tz_portfolio_plus_content AS a');
+        $query->from('#__tz_portfolio_content AS a');
         // Keep language associations available in the featured list as well.
         $query->select("EXISTS (SELECT 1 FROM #__associations af JOIN #__associations bf ON bf.`key` = af.`key` AND bf.context = af.context WHERE af.context = 'com_tz_portfolio.article.item' AND af.id = a.id AND bf.id <> a.id) AS association");
 
         // Join over fieldgroups
         $query -> select('g.name AS groupname,g.id AS groupid');
-        $query -> join('LEFT','#__tz_portfolio_plus_fieldgroups AS g ON a.groupid=g.id');
+        $query -> join('LEFT','#__tz_portfolio_fieldgroups AS g ON a.groupid=g.id');
 
         // Join over the language
         $query->select('l.title AS language_title');
@@ -112,7 +112,7 @@ class FeaturedModel extends ArticlesModel
 
         // Join over the content table.
         $query->select('fp.ordering');
-        $query->join('INNER', '#__tz_portfolio_plus_content_featured_map AS fp ON fp.content_id = a.id');
+        $query->join('INNER', '#__tz_portfolio_content_featured_map AS fp ON fp.content_id = a.id');
 
         // Join over the users for the checked out user.
         $query->select('uc.name AS editor');
@@ -123,11 +123,11 @@ class FeaturedModel extends ArticlesModel
         $query->join('LEFT', '#__viewlevels AS ag ON ag.id = a.access');
 
         $query -> select('m.catid');
-        $query -> join('LEFT', '#__tz_portfolio_plus_content_category_map AS m ON m.contentid = a.id');
+        $query -> join('LEFT', '#__tz_portfolio_content_category_map AS m ON m.contentid = a.id');
 
         // Join over the categories.
         $query->select('m.catid, c.title AS category_title');
-        $query->join('LEFT', '#__tz_portfolio_plus_categories AS c ON c.id = m.catid');
+        $query->join('LEFT', '#__tz_portfolio_categories AS c ON c.id = m.catid');
         $query->where('m.main = 1');
 
         // Join over the users for the author.

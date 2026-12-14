@@ -32,7 +32,7 @@ defined('_JEXEC') or die('Restricted access');
 class StyleTable extends Table
 {
     public function __construct(&$db) {
-        parent::__construct('#__tz_portfolio_plus_templates','id',$db);
+        parent::__construct('#__tz_portfolio_templates','id',$db);
     }
 
     public function hasData(){

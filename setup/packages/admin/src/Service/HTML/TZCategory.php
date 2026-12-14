@@ -82,7 +82,7 @@ class TZCategory
             $db     = Factory::getContainer()->get(DatabaseInterface::class);
             $query  = $db->getQuery(true)
                 ->select('a.id, a.title, a.level')
-                ->from('#__tz_portfolio_plus_categories AS a')
+                ->from('#__tz_portfolio_categories AS a')
                 ->where('a.parent_id > 0');
 
             // Filter on extension.
@@ -168,7 +168,7 @@ class TZCategory
             $db     = Factory::getContainer()->get(DatabaseInterface::class);
             $query  = $db->getQuery(true)
                 ->select('a.id, a.title, a.level, a.parent_id')
-                ->from('#__tz_portfolio_plus_categories AS a')
+                ->from('#__tz_portfolio_categories AS a')
                 ->where('a.parent_id > 0');
 
             // Filter on extension.
