@@ -366,7 +366,7 @@ class SearchModel extends ListModel
             }
         }else{
 //            HTMLHelper::addIncludePath(JPATH_ADMINISTRATOR . '/components/com_tz_portfolio/helpers/html');
-            $_options   = HTMLHelper::_('tzcategory.options', 'com_tz_portfolio_plus',array('filter.published' => 1));
+            $_options   = HTMLHelper::_('tzcategory.options', 'com_tz_portfolio',array('filter.published' => 1));
             $options    = array_merge($options, $_options);
         }
         return $options;

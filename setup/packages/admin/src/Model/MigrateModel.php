@@ -56,7 +56,9 @@ class MigrateModel extends BaseDatabaseModel
         'content'       => array('introtext', 'fulltext', 'images', 'media', 'attribs'),
         'categories'    => array('description', 'images', 'params'),
         'fields'        => array('images', 'params', 'value', 'default_value'),
+        'field_content_map' => array('value'),
         'addon_data'    => array('value'),
+        'extensions'    => array('params'),
     );
 
     /** Options of TZ Portfolio+ that TZ Portfolio does not use any more */
@@ -68,6 +70,9 @@ class MigrateModel extends BaseDatabaseModel
 
     /** @var array|null  Names of the existing tables (lower case, with prefix) */
     protected $tableList;
+
+    /** @var array  Ids of the TZ Portfolio+ add-ons and styles => ids of the same ones in TZ Portfolio */
+    protected $extensionMap = array();
 
     /**
      * @return  boolean  True when the tables of TZ Portfolio+ exist.
@@ -83,10 +88,15 @@ class MigrateModel extends BaseDatabaseModel
      */
     public function hasTargetData()
     {
-        foreach (array('content', 'fields', 'fieldgroups', 'tags') as $name) {
+        foreach (array('content', 'fields', 'fieldgroups', 'tags', 'addon_data', 'addon_meta') as $name) {
             if ($this -> countRows('#__tz_portfolio_' . $name)) {
                 return true;
             }
+        }
+
+        // The installer makes the default layout (id 1)
+        if ($this -> countRows('#__tz_portfolio_templates', 'id > 1')) {
+            return true;
         }
 
         // The installer makes the ROOT (id 1) and "Uncategorised" (id 2) categories
@@ -194,11 +204,19 @@ class MigrateModel extends BaseDatabaseModel
 
         try {
             foreach (self::TABLES as $name) {
-                if (!$this -> tableExists('#__tz_portfolio_plus_' . $name)) {
+                if (!$this -> tableExists('#__tz_portfolio_' . $name)) {
                     continue;
                 }
 
-                $this -> copyTable($name);
+                if ($this -> tableExists('#__tz_portfolio_plus_' . $name)) {
+                    $this -> copyTable($name);
+                } elseif ($name !== 'templates') {
+                    // An older TZ Portfolio+ without this table: the rows TZ Portfolio had are replaced too.
+                    // Layouts stay, so TZ Portfolio keeps its default layout.
+                    $db -> setQuery('DELETE FROM ' . $db -> quoteName('#__tz_portfolio_' . $name));
+                    $db -> execute();
+                }
+
                 $copied[]   = $name;
             }
 
@@ -223,7 +241,19 @@ class MigrateModel extends BaseDatabaseModel
         }
         $report = array_merge($report, $notes);
 
-        $this -> copyAssets($report);
+        /*
+         * Not in the transaction above: Joomla's asset table locks #__assets (LOCK TABLES), which commits a
+         * running transaction. If it fails, no copied row may keep pointing to an asset of TZ Portfolio+:
+         * saving that row in TZ Portfolio would rename the asset of TZ Portfolio+.
+         */
+        try {
+            $this -> copyAssets($report);
+        } catch (\Throwable $e) {
+            $this -> unlinkPlusAssets();
+
+            $report[]   = Text::sprintf('COM_TZ_PORTFOLIO_MIGRATE_REPORT_ASSETS_ERROR', $e -> getMessage());
+        }
+
         $this -> copyOptions($report);
         $this -> copyFolders($report);
 
@@ -288,6 +318,7 @@ class MigrateModel extends BaseDatabaseModel
             -> from($db -> quoteName('#__tz_portfolio_plus_extensions')));
 
         $map        = array();
+        $this -> extensionMap   = array();
         foreach ($db -> loadObjectList() as $row) {
             $k  = $key($row);
 
@@ -300,6 +331,7 @@ class MigrateModel extends BaseDatabaseModel
             }
 
             $map[(int) $row -> id]  = (int) $tp[$k] -> id;
+            $this -> extensionMap[(int) $row -> id] = (int) $tp[$k] -> id;
 
             // Options and state of the add-on
             $params = trim((string) $row -> params);
@@ -501,13 +533,41 @@ class MigrateModel extends BaseDatabaseModel
         $created    = 0;
         $updated    = 0;
 
+        // Add-on data that was copied (the data of add-ons TZ Portfolio does not have was left out)
+        $addonData  = array();
+        if ($this -> tableExists('#__tz_portfolio_addon_data')) {
+            $db -> setQuery($db -> getQuery(true)
+                -> select($db -> quoteName('id'))
+                -> from($db -> quoteName('#__tz_portfolio_addon_data')));
+            $addonData  = array_flip(array_map('intval', $db -> loadColumn()));
+        }
+
         foreach ($assets as $old) {
+            $name   = self::TP . substr($old -> name, $length);
+
             // The ids of the add-ons are not the same in TZ Portfolio
-            if (preg_match('/^com_tz_portfolio_plus\.addon\.\d+$/', $old -> name)) {
+            if (preg_match('/^com_tz_portfolio_plus\.addon\.(\d+)$/', $old -> name, $match)) {
+                if (!isset($this -> extensionMap[(int) $match[1]])) {
+                    continue;
+                }
+
+                $name   = self::TP . '.addon.' . $this -> extensionMap[(int) $match[1]];
+            } elseif (preg_match('/^com_tz_portfolio_plus\.addon_data\.(\d+)$/', $old -> name, $match)
+                && !isset($addonData[(int) $match[1]])) {
                 continue;
             }
 
-            $name   = self::TP . substr($old -> name, $length);
+            // The parent in TZ Portfolio: the twin of the parent in TZ Portfolio+
+            $parentId   = null;
+
+            if ($old -> parent_name && strpos($old -> parent_name, self::PLUS) === 0) {
+                $parent = new Asset($db);
+
+                if ($parent -> loadByName(self::TP . substr($old -> parent_name, $length))) {
+                    $parentId   = (int) $parent -> id;
+                }
+            }
+
             $asset  = new Asset($db);
 
             if ($asset -> loadByName($name)) {
@@ -519,21 +579,19 @@ class MigrateModel extends BaseDatabaseModel
                 $asset -> rules = $old -> rules;
                 $asset -> title = $old -> title;
 
+                // Same place in the tree as in TZ Portfolio+, e.g. an article moved to another category
+                if ($parentId && (int) $asset -> parent_id !== $parentId) {
+                    $asset -> setLocation($parentId, 'last-child');
+                    $asset -> parent_id = $parentId;
+                }
+
                 if ($asset -> check() && $asset -> store()) {
                     $updated++;
                 }
                 continue;
             }
 
-            $parentId   = 1;
-
-            if ($old -> parent_name && strpos($old -> parent_name, self::PLUS) === 0) {
-                $parent = new Asset($db);
-
-                if ($parent -> loadByName(self::TP . substr($old -> parent_name, $length))) {
-                    $parentId   = (int) $parent -> id;
-                }
-            }
+            $parentId   = $parentId ?: 1;
 
             $asset  = new Asset($db);
             $asset -> setLocation($parentId, 'last-child');
@@ -545,6 +603,16 @@ class MigrateModel extends BaseDatabaseModel
             if ($asset -> check() && $asset -> store()) {
                 $created++;
             }
+        }
+
+        // Point the add-ons to their assets
+        if (count($this -> extensionMap)) {
+            $db -> setQuery('UPDATE ' . $db -> quoteName('#__tz_portfolio_extensions') . ' AS e'
+                . ' INNER JOIN ' . $db -> quoteName('#__assets') . ' AS n ON n.name = CONCAT('
+                . $db -> quote(self::TP . '.addon.') . ', e.id)'
+                . ' SET e.asset_id = n.id'
+                . ' WHERE e.id IN (' . implode(',', array_unique($this -> extensionMap)) . ')');
+            $db -> execute();
         }
 
         // Point the copied rows to the new assets
@@ -562,16 +630,35 @@ class MigrateModel extends BaseDatabaseModel
                 . ' SET t.asset_id = n.id'
                 . ' WHERE o.name LIKE ' . $db -> quote('com\_tz\_portfolio\_plus.%'));
             $db -> execute();
+        }
 
-            // No twin: TZ Portfolio makes the asset again when the item is saved
+        // No twin: TZ Portfolio makes the asset again when the item is saved
+        $this -> unlinkPlusAssets();
+
+        $report[]   = Text::sprintf('COM_TZ_PORTFOLIO_MIGRATE_REPORT_ASSETS', $created, $updated);
+    }
+
+    /**
+     * Copied rows that still point to an asset of TZ Portfolio+ get no asset (0). They use the permissions
+     * of their parent until they are saved, and the assets of TZ Portfolio+ are never changed from here.
+     */
+    protected function unlinkPlusAssets()
+    {
+        $db     = $this -> getDatabase();
+
+        foreach (self::TABLES as $name) {
+            $table  = '#__tz_portfolio_' . $name;
+
+            if (!$this -> tableExists($table) || !array_key_exists('asset_id', $db -> getTableColumns($table))) {
+                continue;
+            }
+
             $db -> setQuery('UPDATE ' . $db -> quoteName($table) . ' AS t'
                 . ' INNER JOIN ' . $db -> quoteName('#__assets') . ' AS o ON o.id = t.asset_id'
                 . ' SET t.asset_id = 0'
                 . ' WHERE o.name LIKE ' . $db -> quote('com\_tz\_portfolio\_plus%'));
             $db -> execute();
         }
-
-        $report[]   = Text::sprintf('COM_TZ_PORTFOLIO_MIGRATE_REPORT_ASSETS', $created, $updated);
     }
 
     /**

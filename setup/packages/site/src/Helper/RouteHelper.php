@@ -653,7 +653,7 @@ abstract class RouteHelper
         $query = $db->getQuery(true)
             ->select('id')
             ->from('#__tz_portfolio_categories')
-            -> where('extension = '.$db -> quote("com_tz_portfolio_plus"))
+            -> where('extension = '.$db -> quote("com_tz_portfolio"))
             -> where('published = 1');
 
         $db->setQuery($query);

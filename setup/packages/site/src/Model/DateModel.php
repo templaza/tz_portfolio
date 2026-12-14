@@ -225,7 +225,7 @@ class DateModel extends ListModel
         $query->select('c.published, CASE WHEN badcats.id is null THEN c.published ELSE 0 END AS parents_published');
         $subquery = 'SELECT cat.id as id FROM #__tz_portfolio_categories AS cat JOIN #__tz_portfolio_categories AS parent ';
         $subquery .= 'ON cat.lft BETWEEN parent.lft AND parent.rgt ';
-        $subquery .= 'WHERE parent.extension = ' . $db->quote('com_tz_portfolio_plus');
+        $subquery .= 'WHERE parent.extension = ' . $db->quote('com_tz_portfolio');
 
         if ($this->getState('filter.published') == 2) {
             // Find any up-path categories that are archived
