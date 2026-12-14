@@ -78,6 +78,13 @@ class HtmlView extends BaseHtmlView {
             return;
         }
 
+        // An add-on whose data manager is not a list of records can turn the default buttons off
+        $manager = is_object($this->addon) && method_exists($this->addon, 'getDataManager') ? $this->addon->getDataManager() : null;
+
+        if (is_array($manager) && isset($manager['toolbar']) && !$manager['toolbar']) {
+            return;
+        }
+
         if ($layout == 'edit') {
             $isNew = ($id == 0);
             $toolbar->apply('addon_data.apply');
