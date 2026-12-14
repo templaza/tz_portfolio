@@ -110,7 +110,9 @@ class AjaxController extends BaseController
             if (Folder::create($tmp_resize_folder)) {
                 $addon      =   AddonHelper::getAddOn($addon_type,$addon_name);
                 $params     =   new Registry($addon->params);
-                if ($params && $image_size = $params->get('gallery_size')) {
+                // Sizes of the add-on: "gallery_size", or "<add-on name>_size" (image_gallery_size...)
+                $size_param = preg_replace('/[^a-z0-9_]/', '', strtolower((string) $addon_name)) . '_size';
+                if ($params && $image_size = ($params->get('gallery_size') ?: $params->get($size_param))) {
                     if($image_size && !is_array($image_size) && preg_match_all('/(\{.*?\})/',$image_size,$match)) {
                         $image_size = $match[1];
                     }
