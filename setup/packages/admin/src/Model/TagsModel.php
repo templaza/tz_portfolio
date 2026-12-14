@@ -126,7 +126,7 @@ class TagsModel extends ListModel
         }
 
         // Add the list ordering clause
-        $listOrdering   = $this->getState('list.ordering', 'f.id');
+        $listOrdering   = $this->getState('list.ordering', 't.id');
         $listDirn       = $this->getState('list.direction', 'DESC');
 
         $query -> order($db->escape($listOrdering) . ' ' . $db->escape($listDirn));

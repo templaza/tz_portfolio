@@ -637,8 +637,11 @@ class ImageModel extends AddOnAdminModel {
 
         $stype      = $params -> get('mt_image_watermark_stype', 'text');
         $text       = $params -> get('mt_image_watermark_text');
-        $fontPath   = JPATH_ROOT.'/'.$params -> get('mt_image_watermark_fontpath',
-                'media/com_tz_portfolio/fonts/arial.ttf');
+        // Options copied from TZ Portfolio+ can still point to its font, which goes away with TZ Portfolio+
+        $fontPath   = str_replace('administrator/components/com_tz_portfolio_plus/fonts/',
+            'media/com_tz_portfolio/fonts/', (string) $params -> get('mt_image_watermark_fontpath',
+                'media/com_tz_portfolio/fonts/arial.ttf'));
+        $fontPath   = JPATH_ROOT.'/'.$fontPath;
         $_fontSize  = $fontSize?$fontSize:$params -> get('mt_image_watermark_fontsize', 14);
         $textColor  = $params -> get('mt_image_watermark_color', '#fff');
         $textColor  = str_replace('#', '', $textColor);

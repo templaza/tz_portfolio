@@ -53,6 +53,9 @@ class HtmlView extends BaseHtmlView {
     /* @since 5.0.0 */
     protected $showMigrate  = false;
 
+    /* @since 5.0.0 */
+    protected $hasPlusData  = false;
+
     /**
      * Display the view.
      */
@@ -65,7 +68,8 @@ class HtmlView extends BaseHtmlView {
             $migrate    = Factory::getApplication() -> bootComponent('com_tz_portfolio') -> getMVCFactory()
                 -> createModel('Migrate', 'Administrator', array('ignore_request' => true));
 
-            $this -> showMigrate    = $migrate && $migrate -> hasSource() && !$migrate -> hasTargetData();
+            $this -> hasPlusData    = $migrate && $migrate -> hasSource();
+            $this -> showMigrate    = $this -> hasPlusData && !$migrate -> hasTargetData();
         }
 
         $this -> license    = $this -> get('License');
@@ -88,6 +92,12 @@ class HtmlView extends BaseHtmlView {
         $user   = $this -> getCurrentUser();
 
         ToolbarHelper::title(Text::_('COM_TZ_PORTFOLIO_DASHBOARD'), 'home-2');
+
+        // The Migrate view stays reachable after the first migration, as long as TZ Portfolio+ data exists
+        if ($this -> hasPlusData) {
+            ToolbarHelper::link(Route::_('index.php?option=com_tz_portfolio&view=migrate'),
+                Text::_('COM_TZ_PORTFOLIO_MIGRATE_OPEN'), 'upload');
+        }
 
         if ($user->authorise('core.admin', 'com_tz_portfolio')
             || $user->authorise('core.options', 'com_tz_portfolio')) {

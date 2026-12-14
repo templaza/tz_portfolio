@@ -31,7 +31,7 @@
     </files>
 
     <config>
-        <fields name="params" addfieldpath="administrator/components/com_tz_portfolio_plus/models/fields"
+        <fields name="params"
                 addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field">
             <!-- Parameters for back-end -->
             <fieldset name="basic">
@@ -113,7 +113,7 @@
                        showon="mt_image_watermark:1[AND]mt_image_watermark_stype:image"
                        label="COM_TZ_PORTFOLIO_FORM_IMAGE"/>
                 <field type="media" name="mt_image_watermark_fontpath"
-                       default="administrator/components/com_tz_portfolio_plus/fonts/arial.ttf"
+                       default="media/com_tz_portfolio/fonts/arial.ttf"
                        showon="mt_image_watermark:1[AND]mt_image_watermark_stype:text"
                        label="PLG_MEDIATYPE_IMAGE_FONT_PATH"
                        description="PLG_MEDIATYPE_IMAGE_FONT_PATH_DESC"/>
