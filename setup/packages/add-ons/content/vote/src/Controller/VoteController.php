@@ -79,16 +79,6 @@ class VoteController extends AddOnController {
         }
         $config['base_path']    = $this->basePath;
 
-//        var_dump($name);
-//        var_dump($prefix);
-//        var_dump($this->model_prefix);
-
-//        if (empty($name)) {
-//            $name = $this->context;
-//        }
-//        var_dump($this->name);
-//        var_dump('$this->task');
-//        var_dump($this->task);
         return parent::getModel($name, $prefix, $config);
     }
     
@@ -106,6 +96,22 @@ class VoteController extends AddOnController {
 
         $cid            = $input -> getInt('cid');
         $user_rating    = $input -> getInt('user_rating');
+
+        // A vote changes data: only accept it by POST, with a rating from 1 to 5,
+        // for a published article the visitor is allowed to see
+        $article    = null;
+        if($input -> getMethod() == 'POST' && $cid > 0){
+            $article    = ArticleHelper::getArticleById($cid);
+        }
+        if(!$article || $article -> state != 1
+            || !in_array($article -> access, $app -> getIdentity() -> getAuthorisedViewLevels())){
+            echo new JsonResponse($dataReturn, Text::_('PLG_CONTENT_VOTE_ARTICLE_NOT_FOUND'), true);
+            $app -> close();
+        }
+        if($user_rating < 1 || $user_rating > 5){
+            echo new JsonResponse($dataReturn, Text::_('PLG_CONTENT_VOTE_INVALID_RATING'), true);
+            $app -> close();
+        }
 
         if(($votesdb = VoteHelper::getVoteByArticleId($cid)) && $votesdb -> lastip == $currip){
 
