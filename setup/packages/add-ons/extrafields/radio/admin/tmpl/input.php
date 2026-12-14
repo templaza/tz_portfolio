@@ -29,7 +29,6 @@ $html = "";
 if ($options)
 {
     $switcherLabel      = null;
-//    $isAdmin            = Factory::getApplication() -> isClient('administrator');
     $switcher           = $this -> params -> get('switcher', 0) && count($options) <= 2;
     $number_columns     = $this -> params -> get("number_columns", 0);
     $bootstrap_style    = $this -> params -> get('bootstrap_style',1);
@@ -55,8 +54,6 @@ if ($options)
 
     <?php foreach($options as $key => $option): ?>
         <?php
-    //        $classAttrib    = $this -> getAttribute('class', '', 'input');
-
         if ($option->text == strtoupper($option->text))
         {
             $text = Text::_($option->text);
@@ -68,16 +65,6 @@ if ($options)
         $text = htmlspecialchars($text, ENT_COMPAT, 'UTF-8');
 
         $this->setAttribute("value", htmlspecialchars($option->value, ENT_COMPAT, 'UTF-8'), "input");
-
-    //        if($switcher && $key == 0){
-    //            $this -> setAttribute("class", "active", "input");
-    //        }else{
-    //            $this -> setAttribute("class", "", "input");
-    //        }
-
-    //        if($isAdmin){
-    //            $classAttrib    .= '';
-    //        }
 
         if (($value && $option->value === $value) || ($switcher && !$value && $key == 0))
         {

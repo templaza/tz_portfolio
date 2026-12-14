@@ -77,13 +77,16 @@ class Textarea extends ExtraFieldCommon
     public function getTextArea($value, $class = '')
     {
         $placeholder = $this->params->get("placeholder", "") ? "placeholder=\"" . htmlspecialchars($this->params->get("placeholder", ""), ENT_COMPAT, 'UTF-8') . "\"" : "";
-        $width       = $this->params->get('width');
-        $height      = $this->params->get('height');
-        $cols        = $this->params->get('cols', 50);
-        $rows        = $this->params->get('rows', 5);
-        $html        = '<textarea id="' . $this->getId() . '" name="' . $this->getName() . '" class="' . $class . '"
-							style="width: ' . $width . 'px; height: ' . $height . 'px;"
-						    cols="' . $cols . '" rows="' . $rows . '" ' . $placeholder . ' >' . $value . '</textarea>';
+        $width       = (int) $this->params->get('width');
+        $height      = (int) $this->params->get('height');
+        $cols        = (int) $this->params->get('cols', 50);
+        $rows        = (int) $this->params->get('rows', 5);
+        $style       = ($width ? 'width: ' . $width . 'px;' : '') . ($height ? ' height: ' . $height . 'px;' : '');
+        $html        = '<textarea id="' . $this->getId() . '" name="' . $this->getName() . '" class="'
+            . htmlspecialchars((string) $class, ENT_COMPAT, 'UTF-8') . '"'
+            . ($style ? ' style="' . trim($style) . '"' : '')
+            . ' cols="' . $cols . '" rows="' . $rows . '" ' . $placeholder . '>'
+            . htmlspecialchars((string) $value, ENT_COMPAT, 'UTF-8') . '</textarea>';
 
         return $html;
     }

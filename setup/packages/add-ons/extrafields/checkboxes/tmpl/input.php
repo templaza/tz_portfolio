@@ -97,7 +97,7 @@ if ($options)
             <div class="form-check form-check-inline">
                 <label for="<?php echo $this -> getId().$key; ?>" class="form-check-label">
                     <input id="<?php echo $this -> getId().$key; ?>" name="<?php echo $this -> getName();?>" <?php
-                    echo $this -> getAttribute(null, null, "input"); ?>/><?php echo ' '.$text; ?></label>
+                    echo $this -> getAttribute(null, null, "input"); ?>/><?php echo ' '.htmlspecialchars((string) $text, ENT_COMPAT, 'UTF-8'); ?></label>
             </div>
         <?php if($number_columns){ ?>
         </li>

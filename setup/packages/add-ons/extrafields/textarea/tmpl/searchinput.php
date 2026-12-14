@@ -23,7 +23,7 @@ defined('_JEXEC') or die('Restricted access');
 $params = $this -> params;
 
 if($params -> get('show_label', 1)){ ?>
-    <label class="group-label"><?php echo $this -> getTitle();?></label>
+    <label class="group-label"><?php echo htmlspecialchars((string) $this -> getTitle(), ENT_COMPAT, 'UTF-8');?></label>
 <?php } ?>
 <textarea name="<?php echo $this -> getSearchName();?>" id="<?php echo $this -> getSearchId();?>" rows="10" cols="50"<?php
- echo $this->getAttribute(null, null, 'search');?>><?php echo $value;?></textarea>
+ echo $this->getAttribute(null, null, 'search');?>><?php echo is_string($value) ? htmlspecialchars($value, ENT_COMPAT, 'UTF-8') : '';?></textarea>

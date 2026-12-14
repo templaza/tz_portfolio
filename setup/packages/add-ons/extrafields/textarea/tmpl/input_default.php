@@ -21,4 +21,4 @@
 defined('_JEXEC') or die('Restricted access');
 
 ?>
-<textarea name="<?php echo $this -> getGroupName();?>" rows="10" cols="50"><?php echo $value;?></textarea>
+<textarea name="<?php echo $this -> getGroupName();?>" rows="10" cols="50"><?php echo is_string($value) ? htmlspecialchars($value, ENT_COMPAT, 'UTF-8') : '';?></textarea>

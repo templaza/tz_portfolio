@@ -193,7 +193,7 @@ class Dropdownlist extends ExtraFieldCommon
 
         $this -> setAttribute('class', 'form-select', 'search');
 
-        $html   = '<label class="form-label">'.$this -> getTitle().'</label>';
+        $html   = '<label class="form-label">'.htmlspecialchars((string) $this -> getTitle(), ENT_COMPAT, 'UTF-8').'</label>';
 
         $html  .= '<input name="'.$this -> getSearchName().'" id="'.$this -> getSearchId().'" '
             .($this -> isRequired()?' required=""':''). $this->getAttribute(null, null, 'search') .'/>';

@@ -56,7 +56,7 @@ class Text extends ExtraFieldCommon
 
         $values          = !is_null($fieldValue) ? $fieldValue : (string) $this -> value;
 
-        $this -> setAttribute('value', $values, 'input');
+        $this -> setAttribute('value', htmlspecialchars((string) $values, ENT_COMPAT, 'UTF-8'), 'input');
 
         return parent::getInput($fieldValue);
     }
