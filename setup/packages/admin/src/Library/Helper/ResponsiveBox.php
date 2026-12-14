@@ -37,8 +37,16 @@ class ResponsiveBox{
         $document = Factory::getApplication() -> getDocument() -> getWebAssetManager();
         $document->useStyle('com_tz_portfolio.addon-admin.style');
         $document->useScript('com_tz_portfolio.addon-admin.script');
-        $val      = (isset($value) && $value) ? json_decode($value, true): json_decode('{"md": {"top": "", "right": "", "bottom": "", "left": ""}, "sm": {"top":"", "right":"", "bottom":"", "left":""}, "xs": {"top":"", "right":"", "bottom":"", "left":""}}', true);
-        if (empty($val)) {
+        // Add-on data is decoded into objects before it is bound to the form, so
+        // normalize arrays/objects back to a JSON string; anything else is empty.
+        if (is_array($value) || is_object($value)) {
+            $value  = json_encode($value);
+        }
+        if (!is_string($value)) {
+            $value  = '';
+        }
+        $val      = $value ? json_decode($value, true): null;
+        if (empty($val) || !is_array($val)) {
             $val = json_decode('{"md": {"top": "", "right": "", "bottom": "", "left": ""}, "sm": {"top":"", "right":"", "bottom":"", "left":""}, "xs": {"top":"", "right":"", "bottom":"", "left":""}}', true);
         }
         $html   =   '<div class="tz'.preg_replace('/\s/','-',$type).'-container tzportfolio-box-responsive">';
@@ -56,25 +64,25 @@ class ResponsiveBox{
         $html   .=  '</label>';
         $html   .=  '<div class="clearfix tzportfolio-tabcontent-container">';
         $html   .=  '<div class="tzportfolio-box md row-fluid active">';
-        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-top form-control" placeholder="Top" value="'.$val['md']['top'].'" /></div>';
-        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-right form-control" placeholder="Right" value="'.$val['md']['right'].'" /></div>';
-        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-bottom form-control" placeholder="Bottom" value="'.$val['md']['bottom'].'" /></div>';
-        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-left form-control" placeholder="Left" value="'.$val['md']['left'].'" /></div>';
+        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-top form-control" placeholder="Top" value="'.htmlspecialchars((string) ($val['md']['top'] ?? ''), ENT_QUOTES, 'UTF-8').'" /></div>';
+        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-right form-control" placeholder="Right" value="'.htmlspecialchars((string) ($val['md']['right'] ?? ''), ENT_QUOTES, 'UTF-8').'" /></div>';
+        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-bottom form-control" placeholder="Bottom" value="'.htmlspecialchars((string) ($val['md']['bottom'] ?? ''), ENT_QUOTES, 'UTF-8').'" /></div>';
+        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-left form-control" placeholder="Left" value="'.htmlspecialchars((string) ($val['md']['left'] ?? ''), ENT_QUOTES, 'UTF-8').'" /></div>';
         $html   .=  '</div>';
         $html   .=  '<div class="tzportfolio-box sm row-fluid">';
-        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-top form-control" placeholder="Top" value="'.$val['sm']['top'].'" /></div>';
-        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-right form-control" placeholder="Right" value="'.$val['sm']['right'].'" /></div>';
-        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-bottom form-control" placeholder="Bottom" value="'.$val['sm']['bottom'].'" /></div>';
-        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-left form-control" placeholder="Left" value="'.$val['sm']['left'].'" /></div>';
+        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-top form-control" placeholder="Top" value="'.htmlspecialchars((string) ($val['sm']['top'] ?? ''), ENT_QUOTES, 'UTF-8').'" /></div>';
+        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-right form-control" placeholder="Right" value="'.htmlspecialchars((string) ($val['sm']['right'] ?? ''), ENT_QUOTES, 'UTF-8').'" /></div>';
+        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-bottom form-control" placeholder="Bottom" value="'.htmlspecialchars((string) ($val['sm']['bottom'] ?? ''), ENT_QUOTES, 'UTF-8').'" /></div>';
+        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-left form-control" placeholder="Left" value="'.htmlspecialchars((string) ($val['sm']['left'] ?? ''), ENT_QUOTES, 'UTF-8').'" /></div>';
         $html   .=  '</div>';
         $html   .=  '<div class="tzportfolio-box xs row-fluid">';
-        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-top form-control" placeholder="Top" value="'.$val['xs']['top'].'" /></div>';
-        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-right form-control" placeholder="Right" value="'.$val['xs']['right'].'" /></div>';
-        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-bottom form-control" placeholder="Bottom" value="'.$val['xs']['bottom'].'" /></div>';
-        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-left form-control" placeholder="Left" value="'.$val['xs']['left'].'" /></div>';
+        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-top form-control" placeholder="Top" value="'.htmlspecialchars((string) ($val['xs']['top'] ?? ''), ENT_QUOTES, 'UTF-8').'" /></div>';
+        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-right form-control" placeholder="Right" value="'.htmlspecialchars((string) ($val['xs']['right'] ?? ''), ENT_QUOTES, 'UTF-8').'" /></div>';
+        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-bottom form-control" placeholder="Bottom" value="'.htmlspecialchars((string) ($val['xs']['bottom'] ?? ''), ENT_QUOTES, 'UTF-8').'" /></div>';
+        $html   .=  '<div class="tzportfolio-box-item col-md-3 span3"><input type="text" class="pm-left form-control" placeholder="Left" value="'.htmlspecialchars((string) ($val['xs']['left'] ?? ''), ENT_QUOTES, 'UTF-8').'" /></div>';
         $html   .=  '</div>';
         $html   .=  '</div>';
-        $html   .= '<input type="hidden" name="'.$name.'" id="'.$id.'" class="pm-data" value="' . htmlspecialchars($value, ENT_COMPAT, 'UTF-8') . '" />';
+        $html   .= '<input type="hidden" name="'.$name.'" id="'.$id.'" class="pm-data" value="' . htmlspecialchars((string) $value, ENT_COMPAT, 'UTF-8') . '" />';
         $html   .=  '</div>';
         return $html;
     }
