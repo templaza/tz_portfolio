@@ -77,15 +77,6 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
             return $this->output();
         }
 
-        // Move the data of TZ Portfolio+ / TZ Portfolio 4 to the new table names first,
-        // so the queries below do not create empty tables with these names
-        try {
-            $this -> migrateLegacyTables();
-        } catch (\Exception $e) {
-            $this->setInfo(Text::sprintf('COM_TZ_PORTFOLIO_SETUP_ERROR_RENAME_TABLES', $e -> getMessage()), false);
-            return $this->output();
-        }
-
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $isMySQL = $this->isMySQL();
         $total = 0;
@@ -115,10 +106,6 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
 
         $this -> createSectionPermissions();
 
-        if(file_exists(JPATH_ADMINISTRATOR.'/components/com_tz_portfolio_plus/tz_portfolio_plus.xml')){
-            $this -> migratePermissions();
-        }
-
         // lets fix the created_by id
         $this->fixArticlesAuthorId();
 
@@ -129,100 +116,6 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
 
         $this->setInfo(Text::sprintf('COM_TZ_PORTFOLIO_INSTALLATION_SQL_EXECUTED_SUCCESS', $total), true);
         return $this->output();
-    }
-
-    /**
-     * TZ Portfolio 5 keeps its data in #__tz_portfolio_* tables. TZ Portfolio+ and TZ Portfolio 4
-     * used #__tz_portfolio_plus_*: rename those tables to the new names.
-     *
-     * - Nothing to do when no old table exists (new install, or already renamed).
-     * - When a new table with the same columns already holds data, the site was migrated before
-     *   (TZ Portfolio+ may have created its tables again): keep everything as it is.
-     * - A table that already has a new name but is empty (left by a stopped install) or comes from
-     *   another extension (e.g. TZ Portfolio 3) is kept under the name "<name>_old".
-     * - All the tables are renamed by one RENAME TABLE statement, which MySQL runs all or nothing.
-     *
-     * Nothing is ever dropped.
-     *
-     * @since   5.0.0
-     */
-    public function migrateLegacyTables()
-    {
-        $db     = Factory::getContainer()->get(DatabaseInterface::class);
-        $names  = array('addon_data', 'addon_meta', 'categories', 'content', 'content_category_map',
-            'content_featured_map', 'content_rating', 'content_rejected', 'extensions', 'field_content_map',
-            'field_fieldgroup_map', 'fieldgroups', 'fields', 'tag_content_map', 'tags', 'templates');
-
-        $prefix = strtolower($db -> getPrefix());
-        $tables = array_map('strtolower', $db -> getTableList());
-        $exists = function ($table) use ($prefix, $tables) {
-            return in_array($prefix . substr($table, 3), $tables, true);
-        };
-
-        $pairs  = array();
-        foreach ($names as $name) {
-            if ($exists('#__tz_portfolio_plus_' . $name)) {
-                $pairs['#__tz_portfolio_plus_' . $name] = '#__tz_portfolio_' . $name;
-            }
-        }
-
-        if (!count($pairs)) {
-            return;
-        }
-
-        $clashes    = array();
-        foreach ($pairs as $old => $new) {
-            if (!$exists($new)) {
-                continue;
-            }
-
-            $oldColumns = array_keys($db -> getTableColumns($old));
-            $newColumns = array_keys($db -> getTableColumns($new));
-
-            if (!array_diff($oldColumns, $newColumns) && $this -> countRows($new)) {
-                return;
-            }
-
-            $clashes[]  = $new;
-        }
-
-        foreach ($clashes as $new) {
-            $backup = $new . '_old';
-
-            if ($exists($backup)) {
-                $backup .= '_' . date('YmdHis');
-            }
-
-            $db -> setQuery('RENAME TABLE ' . $db -> quoteName($new) . ' TO ' . $db -> quoteName($backup));
-            $db -> execute();
-        }
-
-        $renames    = array();
-        foreach ($pairs as $old => $new) {
-            $renames[]  = $db -> quoteName($old) . ' TO ' . $db -> quoteName($new);
-        }
-
-        $db -> setQuery('RENAME TABLE ' . implode(', ', $renames));
-        $db -> execute();
-    }
-
-    /**
-     * @param   string  $table  Table name (with #__).
-     *
-     * @return  integer  Number of rows of the table.
-     *
-     * @since   5.0.0
-     */
-    protected function countRows($table)
-    {
-        $db     = Factory::getContainer()->get(DatabaseInterface::class);
-        $query  = $db -> getQuery(true)
-            -> select('COUNT(*)')
-            -> from($db -> quoteName($table));
-
-        $db -> setQuery($query);
-
-        return (int) $db -> loadResult();
     }
 
     /**
@@ -641,63 +534,6 @@ class TZ_PortfolioSetupControllerInstall_Sql extends TZ_PortfolioSetupController
                     {
                         $asset->store();
                     }
-                }
-            }
-        }
-    }
-
-    protected function migratePermissions(){
-        $db     = Factory::getContainer()->get(DatabaseInterface::class);
-        $query  = $db -> getQuery(true);
-
-        // Get the parent asset id so we have a correct tree.
-        $tblAsset       = Table::getInstance('Asset');
-        $tblParentAsset = Table::getInstance('Asset');
-
-        $query -> select('a.*');
-        $query -> from($tblAsset -> getTableName().' AS a');
-        $query -> where('a.name LIKE '.$db -> quote('com_tz_portfolio_plus%'));
-        $query -> order('a.parent_id ASC');
-
-        $db -> setQuery($query);
-
-        if($assets = $db -> loadObjectList()){
-            foreach($assets as $asset){
-                $tblAsset -> reset();
-                $tblAsset -> set('id', 0);
-
-                $tblParentAsset -> reset();
-                $tblParentAsset -> set('id', 0);
-
-                $newAssetName   = preg_replace('/^com_tz_portfolio_plus/',
-                    'com_tz_portfolio', $asset -> name);
-
-                if(!$tblAsset -> loadByName($newAssetName)){
-                    /* Get parent asset */
-                    $parentId   = $asset -> parent_id;
-
-                    if($tblParentAsset -> load($asset -> parent_id)){
-                        $parentId   = $tblParentAsset -> parent_id;
-
-                        if(preg_match('/^com_tz_portfolio_plus/', $tblParentAsset -> name)){
-                            $parentName   = preg_replace('/^com_tz_portfolio_plus/',
-                                'com_tz_portfolio', $tblParentAsset -> name);
-                            $tblParentAsset -> reset();
-                            $tblParentAsset -> id   = 0;
-                            if($tblParentAsset -> loadByName($parentName)){
-                                $parentId   = $tblParentAsset -> id;
-                            }
-                        }
-                    }
-                    /* Create asset */
-                    $tblAsset->setLocation($parentId, 'last-child');
-
-                    $tblAsset -> parent_id  = $parentId;
-                    $tblAsset -> name       = $newAssetName;
-                    $tblAsset -> rules      = $asset -> rules;
-                    $tblAsset -> title      = $asset -> title;
-
-                    $tblAsset -> store();
                 }
             }
         }
