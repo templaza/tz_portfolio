@@ -116,7 +116,7 @@ if($item = $this -> item):
 
                 <?php
                 if ($params->get('show_date_tags', 0)) {
-                    echo $this->loadTemplate('item_tags');
+                    echo $this->loadTemplate('tags');
                 }
                 ?>
 

@@ -54,7 +54,7 @@ class SearchModel extends ListModel
 
         if($layout_type = $params -> get('layout_type',array())){
 
-            if(!count($layout_type)){
+            if(empty($layout_type) || (is_array($layout_type) && !count($layout_type))){
                 $params -> set('layout_type',$global_params -> get('layout_type',array()));
             }
         }else{

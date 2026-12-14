@@ -100,7 +100,7 @@ class HtmlView extends BaseHtmlView
 
         // Get the results for each action.
         $canDo = TZ_PortfolioHelper::getActions('group',
-            $this->state->get('com_tz_portfolio_plus.filter.group'));
+            $this->state->get('filter.group'));
 
         ToolBarHelper::title(Text::_('COM_TZ_PORTFOLIO_FIELDS_MANAGER'), 'file-2');
 

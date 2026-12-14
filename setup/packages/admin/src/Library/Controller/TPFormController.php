@@ -94,7 +94,7 @@ class TPFormController extends FormController {
         // Guess the option as com_NameOfController
         if (empty($this->option))
         {
-            $this->option = 'com_tz_portfolio_plus';
+            $this->option = 'com_tz_portfolio';
         }
 
         // Guess the Text message prefix. Defaults to the option.

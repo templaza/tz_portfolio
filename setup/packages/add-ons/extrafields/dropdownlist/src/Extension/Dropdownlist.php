@@ -170,7 +170,7 @@ class Dropdownlist extends ExtraFieldCommon
                 $firstOption = new \stdClass();
 
                 $lang = Factory::getApplication()->getLanguage();
-                $lang->load('com_tz_portfolio_plus', JPATH_SITE);
+                $lang->load('com_tz_portfolio', JPATH_SITE);
 
                 $firstOption->text = \Joomla\CMS\Language\Text::sprintf('COM_TZ_PORTFOLIO_OPTION_SELECT', $this->getTitle());
                 $firstOption->value = '';
