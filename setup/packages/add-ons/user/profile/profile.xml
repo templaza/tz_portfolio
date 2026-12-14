@@ -12,7 +12,6 @@
 
     <tpTargetPlatforms>
         <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
-<!--        <tpTargetPlatform name="com_tz_portfolio_plus"/>-->
     </tpTargetPlatforms>
 
     <files>
