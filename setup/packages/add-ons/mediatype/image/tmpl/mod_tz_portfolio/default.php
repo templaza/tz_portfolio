@@ -24,27 +24,24 @@
 // No direct access.
 defined('_JEXEC') or die;
 
-use Joomla\CMS\Factory;
-
+// Included by the add-on (not by a view): $item, $image, $image_properties and $params come from it.
 if($item && $image && isset($image -> url) && !empty($image -> url)):
-    $image_uikit  =   $params->get('mt_image_uikit',0);
     if($params -> get('mt_show_image',1)):
+        $caption    = (isset($image -> caption) && $image -> caption) ? $image -> caption : $item -> title;
+        $caption    = htmlspecialchars((string) $caption, ENT_QUOTES, 'UTF-8');
+        $lazy       = $params -> get('mt_image_uikit', 0);
+        $size       = '';
+
+        // "Lazy Load Images" (mt_image_uikit): native lazy loading with the image's width and height
+        if($lazy && !empty($image_properties) && is_array($image_properties)){
+            $size   = ' width="'.(int) $image_properties[0].'" height="'.(int) $image_properties[1].'"';
+        }
         ?>
         <div class="tz_portfolio_plus_image">
-            <a href="<?php echo $item -> link;?>">
-                <?php
-                $imagesrc   =   $image -> url;
-                if ($image_uikit) :
-                    ?>
-                    <img src="<?php echo $imagesrc; ?>" alt="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>"
-                         title="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>"<?php
-                        if ($image_properties && is_array($image_properties)) echo ' width="'.(int) $image_properties[0].'" height="'.(int) $image_properties[1].'" ';
-                        ?> itemprop="image" loading="lazy" />
-                <?php else: ?>
-                    <img src="<?php echo $imagesrc; ?>" alt="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>"
-                         title="<?php echo isset($image -> caption) && $image -> caption ? $image -> caption : $item -> title; ?>"
-                         itemprop="image" />
-                <?php endif; ?>
+            <a href="<?php echo htmlspecialchars((string) $item -> link, ENT_QUOTES, 'UTF-8', false);?>">
+                <img src="<?php echo htmlspecialchars((string) $image -> url, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php
+                echo $caption; ?>" title="<?php echo $caption; ?>"<?php echo $size; ?> itemprop="image"<?php
+                echo $lazy ? ' loading="lazy"' : ''; ?> />
             </a>
         </div>
     <?php endif;?>
