@@ -532,7 +532,9 @@ class DateModel extends ListModel
 
             return $items;
         }
-        return false;
+
+        // An empty list is an array, so the view can count it. A failed query still returns false.
+        return $items;
     }
 
     public function getCategory()

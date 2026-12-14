@@ -32,7 +32,7 @@ if($params -> get('show_date_tags', 1) && $this -> item && !empty($this -> item 
         <span class="tp-icon fas fa-tag" aria-hidden="true"></span>
         <?php echo Text::sprintf('COM_TZ_PORTFOLIO_TAGS',''); ?>
         <?php foreach($this -> item -> tags as $i => $item): ?>
-            <a href="<?php echo $this -> escape($item -> link); ?>">#<?php echo $this -> escape($item -> title); ?></a>
+            <a href="<?php echo htmlspecialchars($item -> link, ENT_QUOTES, 'UTF-8', false); ?>">#<?php echo $this -> escape($item -> title); ?></a>
             <?php if($i != count($this -> item -> tags) - 1):?><span><?php echo ','?></span><?php endif;?>
         <?php endforeach;?>
     </div>
