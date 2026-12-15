@@ -474,6 +474,8 @@ class MigrateModel extends BaseDatabaseModel
     /**
      * Point the copied rows to images/tz_portfolio and media/com_tz_portfolio (copied in copyFolders()),
      * the folders TZ Portfolio uses (COM_TZ_PORTFOLIO_IMAGES_BASE and COM_TZ_PORTFOLIO_MEDIA_BASE).
+     * Links to TZ Portfolio+ pages in the text (index.php?option=com_tz_portfolio_plus&view=article...)
+     * point to TZ Portfolio, so they keep working once TZ Portfolio+ is uninstalled.
      */
     protected function rewritePaths()
     {
@@ -483,6 +485,8 @@ class MigrateModel extends BaseDatabaseModel
             'images\\/tz_portfolio_plus\\/' => 'images\\/tz_portfolio\\/',
             'media/tz_portfolio_plus/'      => 'media/com_tz_portfolio/',
             'media\\/tz_portfolio_plus\\/'  => 'media\\/com_tz_portfolio\\/',
+            'option=com_tz_portfolio_plus&' => 'option=com_tz_portfolio&',
+            'option=com_tz_portfolio_plus"' => 'option=com_tz_portfolio"',
         );
 
         foreach (self::PATH_COLUMNS as $name => $columns) {
