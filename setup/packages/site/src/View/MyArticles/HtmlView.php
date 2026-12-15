@@ -26,6 +26,7 @@ namespace TemPlaza\Component\TZ_Portfolio\Site\View\Myarticles;
 // No direct access.
 defined('_JEXEC') or die;
 
+use TemPlaza\Component\TZ_Portfolio\Site\View\StyleTemplatePathTrait;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -44,6 +45,8 @@ use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\ToolbarHelper as TZ_Por
  */
 class HtmlView extends BaseHtmlView
 {
+    use StyleTemplatePathTrait;
+
     protected $char             = null;
     protected $item             = null;
     protected $items            = null;

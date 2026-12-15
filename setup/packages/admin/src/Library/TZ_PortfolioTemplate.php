@@ -72,7 +72,8 @@ class TZ_PortfolioTemplate {
         $query -> select('COUNT(t.id)');
         $query -> from('#__tz_portfolio_templates AS t');
         $query -> join('INNER', '#__tz_portfolio_extensions AS e On e.element = t.template');
-        $query -> where('(e.type = '.$db -> quote('tz_portfolio-template')
+        $query -> where('(e.type = '.$db -> quote('tz_portfolio-style')
+            .' OR e.type = '.$db -> quote('tz_portfolio-template')
             .' OR e.type = '.$db -> quote('tz_portfolio_plus-template').')');
         $query -> where('e.published = 1');
         $query -> where('t.id =' . $templateId);
@@ -118,6 +119,11 @@ class TZ_PortfolioTemplate {
                     $template -> layout = json_decode($home -> layout);
                 }
             }
+        }
+
+        // A Layout that was never saved has no builder structure yet: use the style's default preset.
+        if(empty($template -> layout)){
+            $template -> layout = self::getStyleDefaultLayout($template -> template);
         }
 
         $tplparams      = $template -> params;
@@ -176,6 +182,31 @@ class TZ_PortfolioTemplate {
 
         self::$cache[$storeId]  = $template -> template;
         return $template->template;
+    }
+
+    /**
+     * Layout Builder structure of the default preset of a style (config/default.json).
+     *
+     * @param   string  $styleName  Folder name of the style.
+     *
+     * @return  mixed   The decoded layout or null.
+     */
+    public static function getStyleDefaultLayout($styleName){
+        if(!$styleName){
+            return null;
+        }
+
+        $file   = COM_TZ_PORTFOLIO_STYLE_PATH.'/'.$styleName.'/config/default.json';
+        if(!file_exists($file) || !($config = json_decode(file_get_contents($file)))){
+            return null;
+        }
+
+        $layout = $config -> layout ?? null;
+        if(is_string($layout)){
+            $layout = json_decode($layout);
+        }
+
+        return $layout ?: null;
     }
 
     public static function getTemplateDefault(){
@@ -255,7 +286,7 @@ class TZ_PortfolioTemplate {
 
             $template -> base_path  = COM_TZ_PORTFOLIO_STYLE_PATH.DIRECTORY_SEPARATOR
                 . $template->template. DIRECTORY_SEPARATOR . 'html'. DIRECTORY_SEPARATOR
-                . $template->params -> get('layout','default');
+                . COM_TZ_PORTFOLIO . DIRECTORY_SEPARATOR . $template->params -> get('layout','default');
 
             if($home = $table -> getHome()){
                 $default_params = new Registry;
@@ -267,11 +298,11 @@ class TZ_PortfolioTemplate {
                 if($home -> template != $template -> template) {
                     $template->home_path = COM_TZ_PORTFOLIO_STYLE_PATH . DIRECTORY_SEPARATOR
                         . $home->template . DIRECTORY_SEPARATOR . 'html' . DIRECTORY_SEPARATOR
-                        . $tplparams->get('layout', 'default');
+                        . COM_TZ_PORTFOLIO . DIRECTORY_SEPARATOR . $tplparams->get('layout', 'default');
                 }else{
                     $template->home_path = COM_TZ_PORTFOLIO_STYLE_PATH . DIRECTORY_SEPARATOR
                         . $home->template . DIRECTORY_SEPARATOR . 'html' . DIRECTORY_SEPARATOR
-                        . $home -> params->get('layout', 'default');
+                        . COM_TZ_PORTFOLIO . DIRECTORY_SEPARATOR . $home -> params->get('layout', 'default');
                 }
             }
 
@@ -305,7 +336,7 @@ class TZ_PortfolioTemplate {
         }
 
 
-        $option = array_merge(array('type' => array('tz_portfolio-template', 'tz_portfolio_plus-template')), $option );
+        $option = array_merge(array('type' => array('tz_portfolio-style', 'tz_portfolio-template', 'tz_portfolio_plus-template')), $option );
 
         $table  = Table::getInstance('ExtensionsTable','TemPlaza\Component\TZ_Portfolio\Administrator\Table\\');
 

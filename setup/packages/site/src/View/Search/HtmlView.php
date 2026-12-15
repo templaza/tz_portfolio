@@ -26,6 +26,7 @@ namespace TemPlaza\Component\TZ_Portfolio\Site\View\Search;
 // No direct access.
 defined('_JEXEC') or die;
 
+use TemPlaza\Component\TZ_Portfolio\Site\View\StyleTemplatePathTrait;
 use Joomla\CMS\Categories\Categories;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\LanguageHelper;
@@ -59,6 +60,8 @@ use TemPlaza\Component\TZ_Portfolio\Site\Helper\TagHelper;
  */
 class HtmlView extends BaseHtmlView
 {
+    use StyleTemplatePathTrait;
+
     protected $state            = null;
     protected $item             = null;
     protected $items            = null;
