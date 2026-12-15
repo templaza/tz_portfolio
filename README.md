@@ -105,6 +105,7 @@ Pushing a version tag such as `v5.0.0` also attaches the package to a draft GitH
 Bug reports, ideas and pull requests are welcome.
 
 - Report bugs and request features in [Issues](https://github.com/templaza/tz_portfolio/issues/new/choose).
+- Found a security issue? Please do not open a public issue. Follow the [Security Policy](SECURITY.md) instead.
 - Ask questions and share your work in [Discussions](https://github.com/templaza/tz_portfolio/discussions).
 - For pull requests, base your branch on `main`, keep one topic per pull request, and make sure CI passes.
 - Help translate TZ Portfolio on [Transifex](https://www.transifex.com/templaza-com/tz-portfolio).
