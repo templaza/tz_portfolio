@@ -134,7 +134,7 @@ class TZ_PortfolioInstaller extends Installer
             && in_array($platformMajor, static::$compatibleMajors[$compMajor], true);
     }
 
-    public function install($path = null): false
+    public function install($path = null): bool
     {
         if ($path && is_dir($path))
         {

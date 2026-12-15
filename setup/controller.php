@@ -24,6 +24,7 @@
 // no direct access
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\Filesystem\Folder;
 use Joomla\CMS\MVC\Controller\BaseController;
 
@@ -32,9 +33,16 @@ class TZ_PortfolioSetupController extends BaseController {
     protected $default_view = 'dashboard';
 
     public function completed(){
+        $removed    = true;
         if(is_dir(COM_TZ_PORTFOLIO_SETUP_PATH)){
-            Folder::delete(COM_TZ_PORTFOLIO_SETUP_PATH);
-            return true;
+            $removed    = Folder::delete(COM_TZ_PORTFOLIO_SETUP_PATH);
         }
+
+        // The setup files are gone now: answer and stop here, instead of going on
+        // to render the wizard from the files that were just removed.
+        header('Content-type: application/json; charset=utf-8');
+        echo json_encode(array('state' => (bool) $removed));
+
+        Factory::getApplication() -> close();
     }
 }

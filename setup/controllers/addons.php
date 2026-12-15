@@ -235,17 +235,7 @@ class TZ_PortfolioSetupControllerAddons extends TZ_PortfolioSetupControllerLegac
 
         $addons = array();
 
-        $addonsProtect = array(
-            'plg_user_profile',
-            'plg_content_vote',
-            'plg_mediatype_image',
-            'plg_extrafields_text',
-            'plg_extrafields_radio',
-            'plg_extrafields_textarea',
-            'plg_extrafields_checkboxes',
-            'plg_extrafields_dropdownlist',
-            'plg_extrafields_multipleselect'
-        );
+        $addonsProtect = COM_TZ_PORTFOLIO_SETUP_CORE_ADDONS;
 
         foreach ($groups as $group) {
             $groupTitle = basename($group);

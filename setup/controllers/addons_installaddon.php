@@ -24,7 +24,9 @@
 // no direct access
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
+use Joomla\Database\DatabaseInterface;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\TZ_PortfolioInstaller;
 
@@ -45,10 +47,35 @@ class TZ_PortfolioSetupControllerAddons_InstallAddon extends TZ_PortfolioSetupCo
 		// Try to install the plugin now
 		$state = $this->installAddon($element, $group, $absolutePath);
 
+		// Add-ons of the core package cannot be uninstalled, like the image add-on.
+		if (in_array('plg_' . $group . '_' . $element, COM_TZ_PORTFOLIO_SETUP_CORE_ADDONS, true)) {
+			$this->protectAddon($element, $group);
+		}
+
         AddonHelper::loadLanguage($element, $group);
 
 		$this->setInfo(Text::sprintf('Add-on %1$s installed on the site',Text::_('PLG_'.$group.'_'.$element)), true);
 		return $this->output();
+	}
+
+	/**
+	 * Mark an installed add-on as protected.
+	 */
+	protected function protectAddon($element, $group)
+	{
+		$db    = Factory::getContainer()->get(DatabaseInterface::class);
+		$type  = 'tz_portfolio-addon';
+		$query = $db->getQuery(true)
+			->update($db->quoteName('#__tz_portfolio_extensions'))
+			->set($db->quoteName('protected') . ' = 1')
+			->where($db->quoteName('type') . ' = :type')
+			->where($db->quoteName('folder') . ' = :folder')
+			->where($db->quoteName('element') . ' = :element')
+			->bind(':type', $type)
+			->bind(':folder', $group)
+			->bind(':element', $element);
+
+		$db->setQuery($query)->execute();
 	}
 
 	/**

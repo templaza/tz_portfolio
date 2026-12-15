@@ -84,3 +84,23 @@ if(!defined('COM_TZ_PORTFOLIO_SETUP_TOKEN_KEY')) {
     $params = ComponentHelper::getParams('com_tz_portfolio');
     define('COM_TZ_PORTFOLIO_SETUP_TOKEN_KEY', $input -> get('token_key')?$input -> get('token_key'):$params->get('token_key', ''));
 }
+
+// Add-ons that are part of the core package: the setup wizard always installs
+// them and marks them protected, so they cannot be uninstalled.
+if(!defined('COM_TZ_PORTFOLIO_SETUP_CORE_ADDONS')) {
+    define('COM_TZ_PORTFOLIO_SETUP_CORE_ADDONS', array(
+        'plg_user_profile',
+        'plg_content_vote',
+        'plg_mediatype_image',
+        'plg_mediatype_audio',
+        'plg_mediatype_image_gallery',
+        'plg_mediatype_quote',
+        'plg_mediatype_video',
+        'plg_extrafields_text',
+        'plg_extrafields_radio',
+        'plg_extrafields_textarea',
+        'plg_extrafields_checkboxes',
+        'plg_extrafields_dropdownlist',
+        'plg_extrafields_multipleselect'
+    ));
+}

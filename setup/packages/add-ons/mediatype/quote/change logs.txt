@@ -1,0 +1,10 @@
+Change logs:
+
+## Quote Addon version 1.0.2:
+
+    - Compatible with Joomla 4 - Joomla 5
+    - Supported TZ Portfolio v4
+
+## Quote Addon version 1.0.1:
+
+1. Supported for module TZ Portfolio Plus Portfolio of core.
