@@ -62,4 +62,35 @@ class MigrateController extends BaseController
 
         return true;
     }
+
+    /**
+     * Switch the site menu items of TZ Portfolio+ to TZ Portfolio.
+     */
+    public function menus()
+    {
+        $this -> checkToken();
+
+        $app    = $this -> app;
+
+        if (!$app -> getIdentity() -> authorise('core.admin', 'com_tz_portfolio')
+            || !$app -> getIdentity() -> authorise('core.edit', 'com_menus')) {
+            throw new \Exception(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+        }
+
+        $this -> setRedirect(Route::_('index.php?option=com_tz_portfolio&view=migrate', false));
+
+        /** @var \TemPlaza\Component\TZ_Portfolio\Administrator\Model\MigrateModel $model */
+        $model  = $this -> getModel('Migrate', 'Administrator', array('ignore_request' => true));
+
+        try {
+            $report = $model -> migrateMenuItems();
+
+            $app -> setUserState('com_tz_portfolio.migrate.report', $report);
+            $this -> setMessage(Text::_('COM_TZ_PORTFOLIO_MIGRATE_MENUS_SUCCESS'));
+        } catch (\Throwable $e) {
+            $this -> setMessage(Text::sprintf('COM_TZ_PORTFOLIO_MIGRATE_ERROR', $e -> getMessage()), 'error');
+        }
+
+        return true;
+    }
 }

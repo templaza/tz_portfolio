@@ -118,6 +118,15 @@ use Joomla\CMS\Router\Route;
                         <?php endforeach; ?>
                     </tbody>
                 </table>
+
+                <?php if ($this -> hasTargetData) : ?>
+                    <form action="<?php echo Route::_('index.php?option=com_tz_portfolio&task=migrate.menus'); ?>" method="post"
+                          class="mt-3" onsubmit="return confirm(<?php echo $this -> escape(json_encode(Text::_('COM_TZ_PORTFOLIO_MIGRATE_MENUS_CONFIRM'))); ?>);">
+                        <p class="text-muted"><?php echo Text::_('COM_TZ_PORTFOLIO_MIGRATE_MENUS_BUTTON_DESC'); ?></p>
+                        <button type="submit" class="btn btn-primary"><?php echo Text::_('COM_TZ_PORTFOLIO_MIGRATE_MENUS_BUTTON'); ?></button>
+                        <?php echo HTMLHelper::_('form.token'); ?>
+                    </form>
+                <?php endif; ?>
             <?php endif; ?>
         </div>
     </div>
