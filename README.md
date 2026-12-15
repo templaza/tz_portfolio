@@ -31,6 +31,17 @@ FanPage: https://www.facebook.com/templaza
  
  _For more examples, please refer to the [Documentation](http://tzportfolio.com/document.html)_
 
+## Automatic tests and builds
+
+Every push runs the [CI workflow](.github/workflows/ci.yml): it checks the PHP, XML and JSON files,
+builds the installable package, installs it on the newest Joomla 5 and Joomla 6 (running the setup
+wizard with sample data, then once more over itself) and opens the main administrator and site pages.
+When everything passes, the package `com_tz_portfolio_v<version>.zip` can be downloaded from the
+*Artifacts* section of the run on the [Actions](https://github.com/templaza/tz_portfolio/actions/workflows/ci.yml) page.
+Pushing a version tag such as `v5.0.0` also attaches the package to a draft GitHub Release.
+
+To build the package yourself: `bash build/package.sh` (writes `dist/com_tz_portfolio_v<version>.zip`).
+
 ## Changelogs:
 
 Go read the entire changelog at [this link](https://github.com/templaza/tz_portfolio-v4/blob/main/CHANGELOG.md).

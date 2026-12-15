@@ -1,0 +1,9 @@
+{
+  "name": "tz-portfolio-ci",
+  "private": true,
+  "description": "Browser checks run by .github/workflows/ci.yml",
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

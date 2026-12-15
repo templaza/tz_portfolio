@@ -22,3 +22,7 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+
+# Build output and CI helpers
+/dist/
+build/ci/node_modules/
