@@ -291,6 +291,36 @@ jobs:
           grep -vE 'Accepted$|Closing$|\[[23][0-9][0-9]\]: |PHP (Warning|Deprecated|Notice)|Failed to poll event' "$log" | tail -n 60 || true
           if grep -E 'PHP (Fatal|Parse) error' "$log"; then exit 1; fi
 
+      - name: Diagnose a page that got no answer
+        if: failure()
+        working-directory: ${{ env.SITE }}
+        run: |
+          # Replays the site pages through the PHP command line: a crash of PHP
+          # itself shows up as an exit code of 128 or more, with a backtrace.
+          sudo apt-get install -y -qq gdb > /dev/null 2>&1 || true
+          php -i | grep -E '^zend\.(max_allowed|reserved)_stack_size|^pcre\.jit|^opcache\.(enable_cli|jit) ' || true
+          echo "ulimit -s: $(ulimit -s)"
+          request() { php "$@" "$GITHUB_WORKSPACE/build/ci/request.php" . "$uri" > "$RUNNER_TEMP/page.html" 2> "$RUNNER_TEMP/page.err"; }
+          for uri in "/index.php?option=com_tz_portfolio&view=portfolio" "/index.php/component/tz_portfolio/portfolio"; do
+            echo "::group::$uri"
+            code=0; request || code=$?
+            echo "exit code $code, $(wc -c < "$RUNNER_TEMP/page.html") bytes of page"
+            tail -c 2000 "$RUNNER_TEMP/page.err"
+            grep -oE 'Maximum call stack size[^<]{0,200}|Allowed memory size[^<]{0,200}' "$RUNNER_TEMP/page.html" | head -n 3 || true
+            if [ "$code" -ge 128 ]; then
+              code=0; (ulimit -s unlimited; request) || code=$?
+              echo "with an unlimited stack: exit code $code"
+              code=0; request -d zend.max_allowed_stack_size=8M || code=$?
+              echo "with zend.max_allowed_stack_size=8M: exit code $code"
+              grep -oE 'Maximum call stack size[^<]{0,300}' "$RUNNER_TEMP/page.html" | head -n 3 || true
+              tr '<' '\n' < "$RUNNER_TEMP/page.html" | grep -E '\.php:[0-9]+|\.php\([0-9]+\)' | sed 's/^[^>]*>//' | head -n 40 || true
+              gdb -q -batch -ex run -ex 'bt 40' --args php "$GITHUB_WORKSPACE/build/ci/request.php" . "$uri" 2>&1 \
+                | grep -vE '^\[(New|Thread|Inferior)' | grep -v '^<' | tail -n 60 || true
+            fi
+            echo "::endgroup::"
+          done
+          sudo dmesg 2>/dev/null | grep -iE 'segfault|traps:' | tail -n 5 || true
+
       - name: Upload logs
         if: failure()
         uses: actions/upload-artifact@v7
