@@ -1,0 +1,135 @@
+/* TZ Portfolio - Carousel module */
+.tp-mod-carousel {
+    --tp-carousel-items: 1;
+    --tp-carousel-gap: 0px;
+    --tp-carousel-padding: 0px;
+    position: relative;
+}
+.tp-mod-carousel__track {
+    display: flex;
+    gap: var(--tp-carousel-gap);
+    padding-inline: var(--tp-carousel-padding);
+    scroll-padding-inline: var(--tp-carousel-padding);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    transition: height .3s;
+}
+.tp-mod-carousel__track::-webkit-scrollbar {
+    display: none;
+}
+.tp-mod-carousel--no-touch .tp-mod-carousel__track {
+    overflow-x: hidden;
+}
+.tp-mod-carousel__track--dragging {
+    cursor: grabbing;
+    user-select: none;
+}
+.tp-mod-carousel__item {
+    flex: 0 0 calc((100% - var(--tp-carousel-padding) * 2 - var(--tp-carousel-gap) * (var(--tp-carousel-items) - 1)) / var(--tp-carousel-items));
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 15px;
+    border: 1px solid var(--tp-border, #f4f4f4);
+    scroll-snap-align: start;
+}
+.tp-mod-carousel--center .tp-mod-carousel__item {
+    scroll-snap-align: center;
+}
+.tp-mod-carousel--auto-width .tp-mod-carousel__item {
+    flex-basis: auto;
+}
+.tp-mod-carousel--auto-height .tp-mod-carousel__track {
+    align-items: flex-start;
+}
+.tp-mod-carousel__media img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+.tp-mod-carousel__title {
+    margin: .75rem 0 0;
+}
+.tp-mod-carousel__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin-top: .5rem;
+    font-size: 85%;
+    color: var(--tp-muted, #6c757d);
+}
+.tp-mod-carousel__introtext,
+.tp-mod-carousel__readmore,
+.tp-mod-carousel .tp-extrafield__list {
+    margin-top: 15px;
+}
+.tp-mod-carousel .tp-extrafield__item {
+    display: flex;
+    gap: 1rem;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--tp-border, #ebebeb);
+}
+.tp-mod-carousel .tp-extrafield__item:last-child {
+    border-bottom: 0;
+}
+.tp-mod-carousel .tp-extrafield__label {
+    flex: 0 0 30%;
+    font-weight: bold;
+}
+
+/* Navigation */
+.tp-mod-carousel__nav {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    margin-top: 10px;
+}
+.tp-mod-carousel__prev,
+.tp-mod-carousel__next,
+.tp-mod-carousel__dot {
+    border: 0;
+    cursor: pointer;
+}
+.tp-mod-carousel__prev,
+.tp-mod-carousel__next {
+    min-width: 2.25rem;
+    padding: .25rem .75rem;
+    border-radius: 3px;
+    background: #d6d6d6;
+    color: #fff;
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+.tp-mod-carousel__prev:hover,
+.tp-mod-carousel__next:hover {
+    background: var(--tp-accent, #869791);
+}
+.tp-mod-carousel__prev:disabled,
+.tp-mod-carousel__next:disabled {
+    opacity: .5;
+    cursor: default;
+}
+.tp-mod-carousel__dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .25rem;
+    margin-top: 10px;
+}
+.tp-mod-carousel__dot {
+    width: 10px;
+    height: 10px;
+    margin: 5px;
+    padding: 0;
+    border-radius: 50%;
+    background: #d6d6d6;
+}
+.tp-mod-carousel__dot.tp-active,
+.tp-mod-carousel__dot:hover {
+    background: var(--tp-accent, #869791);
+}
+.tp-mod-carousel__action {
+    margin-top: 1rem;
+    text-align: center;
+}

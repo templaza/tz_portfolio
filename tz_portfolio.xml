@@ -62,6 +62,11 @@
         <module module="mod_tz_portfolio_categories" client="site" />
         <module module="mod_tz_portfolio_tags" client="site" />
         <module module="mod_tz_portfolio_filter" client="site" />
+        <module module="mod_tz_portfolio_articles" client="site" />
+        <module module="mod_tz_portfolio_carousel" client="site" />
+        <module module="mod_tz_portfolio_flex_grid" client="site" />
+        <module module="mod_tz_portfolio_infinite_carousel" client="site" />
+        <module module="mod_tz_portfolio_single_article" client="site" />
     </modules>
 
     <plugins>

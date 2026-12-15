@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>mod_tz_portfolio_articles</name>
+    <author>TZ Portfolio</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2011-2026 TemPlaza. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://www.tzportfolio.com</authorUrl>
+    <version>5.0.0</version>
+    <description>MOD_TZ_PORTFOLIO_ARTICLES_XML_DESCRIPTION</description>
+    <namespace path="src">TemPlaza\Component\TZ_Portfolio\Module\Articles</namespace>
+    <files>
+        <folder module="mod_tz_portfolio_articles">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <media destination="mod_tz_portfolio_articles" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
+    </media>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/mod_tz_portfolio_articles.ini</language>
+        <language tag="en-GB">en-GB/mod_tz_portfolio_articles.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic" addfieldprefix="TemPlaza\Component\TZ_Portfolio\Administrator\Field">
+                <field type="tzcategory" name="catid" multiple="true" hint="JOPTION_ALL_CATEGORIES" label="JCATEGORY"/>
+                <field type="mediatypes" name="media_types" multiple="true" hint="MOD_TZ_PORTFOLIO_ARTICLES_ALL_MEDIA_TYPES" label="MOD_TZ_PORTFOLIO_ARTICLES_MEDIA_TYPES_LABEL">
+                    <option value="none">MOD_TZ_PORTFOLIO_ARTICLES_NO_MEDIA</option>
+                </field>
+                <field type="stylelayout" name="template_id" default="0" label="MOD_TZ_PORTFOLIO_ARTICLES_STYLE_LAYOUT_LABEL">
+                    <option value="0">JOPTION_USE_DEFAULT</option>
+                </field>
+                <field type="number" name="article_limit" default="5" min="1" filter="integer" label="MOD_TZ_PORTFOLIO_ARTICLES_ARTICLE_LIMIT_LABEL"/>
+                <field type="list" name="orderby_sec" default="rdate" label="JGLOBAL_ARTICLE_ORDER_LABEL">
+                    <option value="rdate">JGLOBAL_MOST_RECENT_FIRST</option>
+                    <option value="date">JGLOBAL_OLDEST_FIRST</option>
+                    <option value="alpha">JGLOBAL_TITLE_ALPHABETICAL</option>
+                    <option value="ralpha">JGLOBAL_TITLE_REVERSE_ALPHABETICAL</option>
+                    <option value="author">JGLOBAL_AUTHOR_ALPHABETICAL</option>
+                    <option value="rauthor">JGLOBAL_AUTHOR_REVERSE_ALPHABETICAL</option>
+                    <option value="hits">JGLOBAL_MOST_HITS</option>
+                    <option value="rhits">JGLOBAL_LEAST_HITS</option>
+                    <option value="order">JGLOBAL_ORDERING</option>
+                    <option value="rorder">JGLOBAL_REVERSE_ORDERING</option>
+                    <option value="priority">MOD_TZ_PORTFOLIO_ARTICLES_PRIORITY_ORDER</option>
+                    <option value="rpriority">MOD_TZ_PORTFOLIO_ARTICLES_PRIORITY_REVERSE_ORDER</option>
+                    <option value="random">JGLOBAL_RANDOM_ORDER</option>
+                </field>
+                <field type="list" name="show_featured" default="1" description="MOD_TZ_PORTFOLIO_ARTICLES_FEATURED_DESC" label="MOD_TZ_PORTFOLIO_ARTICLES_FEATURED_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                    <option value="2">MOD_TZ_PORTFOLIO_ARTICLES_ONLY_FEATURED</option>
+                </field>
+                <field type="radio" name="show_noauth" default="0" class="switcher" layout="joomla.form.field.radio.switcher" description="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_UNAUTHORISED_DESC" label="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_UNAUTHORISED_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="show_title" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_TITLE_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_media" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_MEDIA_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_introtext" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_INTROTEXT_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="number" name="introtext_limit" showon="show_introtext:1" min="0" filter="integer" description="MOD_TZ_PORTFOLIO_ARTICLES_INTROTEXT_LIMIT_DESC" label="MOD_TZ_PORTFOLIO_ARTICLES_INTROTEXT_LIMIT_LABEL"/>
+                <field type="radio" name="show_created_date" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_CREATED_DATE_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_hit" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_HIT_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_author" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_AUTHOR_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_category" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_CATEGORY_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_tag" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_TAG_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_readmore" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_READMORE_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="text" name="readmore_text" default="Read more" showon="show_readmore:1" label="MOD_TZ_PORTFOLIO_ARTICLES_READMORE_TEXT_LABEL"/>
+                <field type="radio" name="show_view_all" default="0" class="switcher" layout="joomla.form.field.radio.switcher" description="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_VIEW_ALL_DESC" label="MOD_TZ_PORTFOLIO_ARTICLES_SHOW_VIEW_ALL_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="url" name="view_all_link" showon="show_view_all:1" filter="url" label="MOD_TZ_PORTFOLIO_ARTICLES_VIEW_ALL_LINK_LABEL"/>
+                <field type="text" name="view_all_text" default="View All Portfolios" showon="show_view_all:1" label="MOD_TZ_PORTFOLIO_ARTICLES_VIEW_ALL_TEXT_LABEL"/>
+                <field type="list" name="view_all_target" showon="show_view_all:1" label="MOD_TZ_PORTFOLIO_ARTICLES_VIEW_ALL_TARGET_LABEL">
+                    <option value="">MOD_TZ_PORTFOLIO_ARTICLES_VIEW_ALL_PARENT_WINDOW</option>
+                    <option value="_blank">MOD_TZ_PORTFOLIO_ARTICLES_VIEW_ALL_NEW_WINDOW</option>
+                </field>
+                <field type="menuitem" name="usermenuitem" default="auto" label="MOD_TZ_PORTFOLIO_ARTICLES_MENU_ITEM_AUTHOR_LABEL">
+                    <option value="auto">JGLOBAL_AUTO</option>
+                </field>
+                <field type="menuitem" name="tagmenuitem" default="auto" label="MOD_TZ_PORTFOLIO_ARTICLES_MENU_ITEM_TAG_LABEL">
+                    <option value="auto">JGLOBAL_AUTO</option>
+                </field>
+                <field type="radio" name="load_style" default="0" class="switcher" layout="joomla.form.field.radio.switcher" description="MOD_TZ_PORTFOLIO_ARTICLES_LOAD_STYLE_DESC" label="MOD_TZ_PORTFOLIO_ARTICLES_LOAD_STYLE_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+
+            <fieldset name="advanced">
+                <field type="modulelayout" name="layout" class="form-select" label="JFIELD_ALT_LAYOUT_LABEL"/>
+                <field type="textarea" name="moduleclass_sfx" rows="3" validate="CssIdentifier" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"/>
+                <field type="list" name="cache" default="1" label="COM_MODULES_FIELD_CACHING_LABEL">
+                    <option value="1">JGLOBAL_USE_GLOBAL</option>
+                    <option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+                </field>
+                <field type="number" name="cache_time" default="900" filter="integer" label="COM_MODULES_FIELD_CACHE_TIME_LABEL"/>
+                <field type="hidden" name="cachemode" default="static">
+                    <option value="static"></option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

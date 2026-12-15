@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "mod_tz_portfolio_infinite_carousel",
+  "version": "5.0.0",
+  "description": "TZ Portfolio - Infinite Carousel module",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "mod_tz_portfolio_infinite_carousel",
+      "type": "style",
+      "uri": "mod_tz_portfolio_infinite_carousel/infinite-carousel.css"
+    },
+    {
+      "name": "mod_tz_portfolio_infinite_carousel",
+      "type": "script",
+      "uri": "mod_tz_portfolio_infinite_carousel/infinite-carousel.js",
+      "attributes": {
+        "defer": true
+      }
+    }
+  ]
+}

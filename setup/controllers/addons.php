@@ -112,7 +112,12 @@ class TZ_PortfolioSetupControllerAddons extends TZ_PortfolioSetupControllerLegac
             'mod_tz_portfolio_tags',
             'mod_tz_portfolio_filter',
             'mod_tz_portfolio_categories',
-            'mod_tz_portfolio_articles_archive'
+            'mod_tz_portfolio_articles_archive',
+            'mod_tz_portfolio_articles',
+            'mod_tz_portfolio_carousel',
+            'mod_tz_portfolio_flex_grid',
+            'mod_tz_portfolio_infinite_carousel',
+            'mod_tz_portfolio_single_article'
         );
 
         foreach ($items as $item) {

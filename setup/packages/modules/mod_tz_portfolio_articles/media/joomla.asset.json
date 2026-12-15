@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "mod_tz_portfolio_articles",
+  "version": "5.0.0",
+  "description": "TZ Portfolio - Articles module",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "mod_tz_portfolio_articles",
+      "type": "style",
+      "uri": "mod_tz_portfolio_articles/style.css"
+    }
+  ]
+}

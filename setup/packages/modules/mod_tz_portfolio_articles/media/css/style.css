@@ -1,0 +1,42 @@
+/* TZ Portfolio - Articles module */
+.tp-mod-articles__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.tp-mod-articles__item {
+    display: flow-root;
+    margin-bottom: 2em;
+}
+.tp-mod-articles__item:last-child {
+    margin-bottom: 0;
+}
+.tp-mod-articles__media {
+    margin-bottom: 1rem;
+}
+.tp-mod-articles__media img {
+    max-width: 100%;
+    height: auto;
+}
+.tp-mod-articles__title {
+    margin: 0;
+}
+.tp-mod-articles__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin-top: .625rem;
+    font-size: 85%;
+    color: var(--tp-muted, #6c757d);
+}
+.tp-mod-articles__meta .fa-solid,
+.tp-mod-articles__meta .fa-regular {
+    margin-inline-end: .25em;
+}
+.tp-mod-articles__introtext {
+    margin-top: .625rem;
+}
+.tp-mod-articles__action {
+    margin-top: 1rem;
+    text-align: center;
+}
