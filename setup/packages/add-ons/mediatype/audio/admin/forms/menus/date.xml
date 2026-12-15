@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="params">
+        <fieldset addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field" name="basic">
+            <field type="spacer" hr="true"/>
+            <field type="spacer" name="spacer_audio_feed_name"
+                   class="alert alert-warning btn-block"
+                   label="PLG_MEDIATYPE_AUDIO_FEED_OPTIONS_LABEL"/>
+            <field type="list" name="mt_audio_show_feed_image"
+                   label="PLG_MEDIATYPE_AUDIO_SHOW_FEED_THUMBNAIL_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="0">JHIDE</option>
+                <option value="1">JSHOW</option>
+            </field>
+            <field type="tzimagesizelist" name="mt_audio_feed_size"
+                   addon="audio"
+                   addon_group="mediatype"
+                   param_name="audio_thumbnail_size"
+                   param_text="title"
+                   param_value="image_name_prefix"
+                   label="PLG_MEDIATYPE_AUDIO_FEED_SIZE_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="o">PLG_MEDIATYPE_AUDIO_ORIGINAL</option>
+            </field>
+        </fieldset>
+        <fieldset addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field" name="articles">
+            <field type="spacer" name="spacer_audio_article_category_listing_name"
+                   class="alert alert-warning btn-block"
+                   label="PLG_MEDIATYPE_AUDIO_OPTIONS_LABEL"/>
+            <field type="list" name="mt_audio_switcher"
+                   label="PLG_MEDIATYPE_AUDIO_SWITCHER_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="thumbnail">PLG_MEDIATYPE_AUDIO_THUMBNAIL_LABEL</option>
+                <option value="audio">PLG_MEDIATYPE_AUDIO_TITLE</option>
+            </field>
+            <field type="tzimagesizelist" addon="audio"
+                   addon_group="mediatype"
+                   param_name="audio_thumbnail_size"
+                   param_text="title"
+                   param_value="image_name_prefix"
+                   name="mt_audio_thumbnail_size"
+                   label="PLG_MEDIATYPE_AUDIO_SIZE_LABEL">
+                <option value="">JGLOBAL_USE_GLOBAL</option>
+                <option value="o">PLG_MEDIATYPE_AUDIO_ORIGINAL</option>
+            </field>
+            <field type="text" name="mt_cat_audio_soundcloud_width"
+                   label="PLG_MEDIATYPE_AUDIO_SOUNDCLOUD_WIDTH_LABEL"/>
+            <field type="text" name="mt_cat_audio_soundcloud_height"
+                   label="PLG_MEDIATYPE_AUDIO_SOUNDCLOUD_HEIGHT_LABEL"/>
+            <field type="spacer" hr="true"/>
+        </fieldset>
+    </fields>
+</form>

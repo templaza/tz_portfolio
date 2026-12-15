@@ -241,8 +241,8 @@ jobs:
           for m in mod_tz_portfolio mod_tz_portfolio_articles_archive mod_tz_portfolio_categories mod_tz_portfolio_filter mod_tz_portfolio_tags; do
             expect "SELECT COUNT(*) FROM ${DB_PREFIX}extensions WHERE type='module' AND element='$m'" 1 "module $m"
           done
-          for a in content/vote extrafields/checkboxes extrafields/dropdownlist extrafields/multipleselect extrafields/radio extrafields/text extrafields/textarea mediatype/image user/profile; do
-            expect "SELECT COUNT(*) FROM ${DB_PREFIX}tz_portfolio_extensions WHERE type='tz_portfolio-addon' AND folder='${a%%/*}' AND element='${a##*/}'" 1 "add-on $a"
+          for a in content/vote extrafields/checkboxes extrafields/dropdownlist extrafields/multipleselect extrafields/radio extrafields/text extrafields/textarea mediatype/audio mediatype/image mediatype/image_gallery mediatype/quote mediatype/video user/profile; do
+            expect "SELECT COUNT(*) FROM ${DB_PREFIX}tz_portfolio_extensions WHERE type='tz_portfolio-addon' AND folder='${a%%/*}' AND element='${a##*/}' AND published=1 AND protected=1" 1 "add-on $a (published, protected)"
           done
           expect "SELECT COUNT(*) FROM ${DB_PREFIX}tz_portfolio_extensions WHERE type='tz_portfolio-style' AND element='system'" 1 "style system"
           expect "SELECT COUNT(*) > 0 FROM ${DB_PREFIX}tz_portfolio_content" 1 "sample articles"

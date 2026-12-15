@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="4.1" type="tz_portfolio-addon" group="mediatype" method="upgrade">
+    <name>plg_mediatype_quote</name>
+    <author>DuongTVTemPlaza</author>
+    <creationDate>October 06th 2015</creationDate>
+    <copyright>Copyright (C) 2015-2018 TemPlaza. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>www.templaza.com/</authorUrl>
+    <version>1.1.0</version>
+    <description>PLG_MEDIATYPE_QUOTE_XML_DESCRIPTION</description>
+
+    <tpTargetPlatforms>
+        <tpTargetPlatform name="com_tz_portfolio" version="4.*"/>
+    </tpTargetPlatforms>
+
+    <namespace path="src/">TemPlaza\Component\TZ_Portfolio\AddOn\Mediatype\Quote</namespace>
+    <files>
+        <folder addon="quote">services</folder>
+        <folder>admin</folder>
+        <folder>css</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <filename>index.html</filename>
+    </files>
+
+    <config>
+        <fields name="params" addfieldprefix="\TemPlaza\Component\TZ_Portfolio\Administrator\Field">
+        </fields>
+    </config>
+</extension>
