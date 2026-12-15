@@ -143,6 +143,7 @@ use Joomla\CMS\Router\Route;
                         <tr>
                             <th scope="col"><?php echo Text::_('JGLOBAL_TITLE'); ?></th>
                             <th scope="col"><?php echo Text::_('COM_TZ_PORTFOLIO_MIGRATE_MODULE'); ?></th>
+                            <th scope="col"><?php echo Text::_('COM_TZ_PORTFOLIO_MIGRATE_REPLACE_WITH'); ?></th>
                             <th scope="col"><?php echo Text::_('COM_TZ_PORTFOLIO_MIGRATE_POSITION'); ?></th>
                             <th scope="col"><?php echo Text::_('JSTATUS'); ?></th>
                         </tr>
@@ -155,6 +156,10 @@ use Joomla\CMS\Router\Route;
                                         echo $this -> escape($module -> title); ?></a>
                                 </th>
                                 <td><?php echo $this -> escape($module -> module); ?></td>
+                                <td><?php echo $this -> escape($module -> replacement);
+                                    if (!$module -> replacement_installed) : ?>
+                                        <span class="badge bg-warning text-dark"><?php echo Text::_('COM_TZ_PORTFOLIO_MIGRATE_NOT_INSTALLED'); ?></span>
+                                    <?php endif; ?></td>
                                 <td><?php echo $this -> escape($module -> position); ?></td>
                                 <td><?php echo Text::_((int) $module -> published ? 'JPUBLISHED' : 'JUNPUBLISHED'); ?></td>
                             </tr>
