@@ -41,8 +41,11 @@ class GalleryHelper
 
     public const IMAGE_TYPES    = array('bmp', 'gif', 'jpg', 'jpeg', 'png', 'webp');
 
-    /** Images imported from TZ Portfolio Plus keep their full path below this folder. */
-    protected const LEGACY_PATH = '#^media/tz_portfolio_plus/article/cache/[A-Za-z0-9._/-]+$#D';
+    /**
+     * Images imported from TZ Portfolio Plus keep their full path below this folder: the TZ Portfolio+
+     * one, or the TZ Portfolio one the Migrate view copies it to and rewrites the paths for.
+     */
+    protected const LEGACY_PATH = '#^media/(tz_portfolio_plus|com_tz_portfolio)/article/cache/[A-Za-z0-9._/-]+$#D';
 
     /**
      * A size is part of a file name: letters, numbers, dash and underscore only. "o" is the original image.

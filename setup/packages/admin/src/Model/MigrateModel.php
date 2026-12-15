@@ -472,14 +472,15 @@ class MigrateModel extends BaseDatabaseModel
     }
 
     /**
-     * Point the copied rows to images/com_tz_portfolio and media/com_tz_portfolio (copied in copyFolders()).
+     * Point the copied rows to images/tz_portfolio and media/com_tz_portfolio (copied in copyFolders()),
+     * the folders TZ Portfolio uses (COM_TZ_PORTFOLIO_IMAGES_BASE and COM_TZ_PORTFOLIO_MEDIA_BASE).
      */
     protected function rewritePaths()
     {
         $db     = $this -> getDatabase();
         $pairs  = array(
-            'images/tz_portfolio_plus/'     => 'images/com_tz_portfolio/',
-            'images\\/tz_portfolio_plus\\/' => 'images\\/com_tz_portfolio\\/',
+            'images/tz_portfolio_plus/'     => 'images/tz_portfolio/',
+            'images\\/tz_portfolio_plus\\/' => 'images\\/tz_portfolio\\/',
             'media/tz_portfolio_plus/'      => 'media/com_tz_portfolio/',
             'media\\/tz_portfolio_plus\\/'  => 'media\\/com_tz_portfolio\\/',
         );
@@ -718,7 +719,7 @@ class MigrateModel extends BaseDatabaseModel
     protected function copyFolders(array &$report)
     {
         $folders    = array(
-            'images/tz_portfolio_plus'              => 'images/com_tz_portfolio',
+            'images/tz_portfolio_plus'              => COM_TZ_PORTFOLIO_IMAGES_BASE,
             'media/tz_portfolio_plus/article/cache' => 'media/com_tz_portfolio/article/cache',
         );
 

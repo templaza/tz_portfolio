@@ -44,7 +44,7 @@ class AudioHelper
         $path   = is_scalar($path) ? trim(str_replace('\\', '/', (string) $path)) : '';
 
         if($path === '' || strpos($path, '..') !== false
-            || !preg_match('#^(images/tz_portfolio|media/tz_portfolio_plus/article/cache)/[A-Za-z0-9_\-./]+$#', $path)){
+            || !preg_match('#^(images/tz_portfolio|media/(tz_portfolio_plus|com_tz_portfolio)/article/cache)/[A-Za-z0-9_\-./]+$#', $path)){
             return '';
         }
 
