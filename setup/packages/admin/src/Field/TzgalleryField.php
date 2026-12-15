@@ -147,7 +147,7 @@ var GalleryContent = window.GalleryContent || {};
                                     $title     =   htmlspecialchars(isset($this->value->gallery_image_title[$i]) ? (string) $this->value->gallery_image_title[$i] : '', ENT_QUOTES, 'UTF-8');
                                     ?>
                                     <li class="media" data-name="<?php echo $image; ?>" data-source="server">
-                                        <img class="mr-3 mb-2 preview-img" src="<?php echo Uri::root().'/images/tz_portfolio_plus/gallery/'.$input->getInt('id').'/'.$image; ?>" alt="Generic placeholder image">
+                                        <img class="mr-3 mb-2 preview-img" src="<?php echo Uri::root().'/'.COM_TZ_PORTFOLIO_IMAGES_BASE.'/gallery/'.$input->getInt('id').'/'.$image; ?>" alt="Generic placeholder image">
                                         <div class="media-body mb-1">
                                             <p class="mb-2">
                                                 <strong class="filename"><?php echo $image; ?></strong> - Status: <span class="status text-success">Available</span> - <em class="grid_featured"><input type="radio" name="<?php echo $this->name; ?>[image_featured]" class="grid_image_featured" value="<?php echo $image; ?>"<?php if (isset($this->value->image_featured) && $this->value->image_featured == $image) echo ' checked="checked"'; ?> /> <?php echo Text::_('JFEATURED'); ?></em> - <a href="#" class="delete_grid_image"><?php echo Text::_('JACTION_DELETE'); ?></a>
