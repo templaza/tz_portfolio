@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>mod_tz_portfolio_carousel</name>
+    <author>TZ Portfolio</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2011-2026 TemPlaza. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://www.tzportfolio.com</authorUrl>
+    <version>5.0.0</version>
+    <description>MOD_TZ_PORTFOLIO_CAROUSEL_XML_DESCRIPTION</description>
+    <namespace path="src">TemPlaza\Component\TZ_Portfolio\Module\Carousel</namespace>
+    <files>
+        <folder module="mod_tz_portfolio_carousel">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <media destination="mod_tz_portfolio_carousel" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/mod_tz_portfolio_carousel.ini</language>
+        <language tag="en-GB">en-GB/mod_tz_portfolio_carousel.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic" addfieldprefix="TemPlaza\Component\TZ_Portfolio\Administrator\Field">
+                <field type="tzcategory" name="catid" multiple="true" hint="JOPTION_ALL_CATEGORIES" label="JCATEGORY"/>
+                <field type="mediatypes" name="media_types" multiple="true" hint="MOD_TZ_PORTFOLIO_CAROUSEL_ALL_MEDIA_TYPES" label="MOD_TZ_PORTFOLIO_CAROUSEL_MEDIA_TYPES_LABEL">
+                    <option value="none">MOD_TZ_PORTFOLIO_CAROUSEL_NO_MEDIA</option>
+                </field>
+                <field type="stylelayout" name="template_id" default="0" label="MOD_TZ_PORTFOLIO_CAROUSEL_STYLE_LAYOUT_LABEL">
+                    <option value="0">JOPTION_USE_DEFAULT</option>
+                </field>
+                <field type="number" name="article_limit" default="5" min="1" filter="integer" label="MOD_TZ_PORTFOLIO_CAROUSEL_ARTICLE_LIMIT_LABEL"/>
+                <field type="list" name="orderby_sec" default="rdate" label="JGLOBAL_ARTICLE_ORDER_LABEL">
+                    <option value="rdate">JGLOBAL_MOST_RECENT_FIRST</option>
+                    <option value="date">JGLOBAL_OLDEST_FIRST</option>
+                    <option value="alpha">JGLOBAL_TITLE_ALPHABETICAL</option>
+                    <option value="ralpha">JGLOBAL_TITLE_REVERSE_ALPHABETICAL</option>
+                    <option value="author">JGLOBAL_AUTHOR_ALPHABETICAL</option>
+                    <option value="rauthor">JGLOBAL_AUTHOR_REVERSE_ALPHABETICAL</option>
+                    <option value="hits">JGLOBAL_MOST_HITS</option>
+                    <option value="rhits">JGLOBAL_LEAST_HITS</option>
+                    <option value="order">JGLOBAL_ORDERING</option>
+                </field>
+                <field type="radio" name="show_title" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_TITLE_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_introtext" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_INTROTEXT_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="number" name="introtext_limit" showon="show_introtext:1" min="0" filter="integer" description="MOD_TZ_PORTFOLIO_CAROUSEL_INTROTEXT_LIMIT_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_INTROTEXT_LIMIT_LABEL"/>
+                <field type="radio" name="show_created_date" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_CREATED_DATE_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_modified_date" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_MODIFIED_DATE_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_publish_date" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_PUBLISH_DATE_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_hit" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_HIT_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_author" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_AUTHOR_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_category_main" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_CATEGORY_MAIN_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_category_sec" default="1" class="switcher" layout="joomla.form.field.radio.switcher" showon="show_category_main:1" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_CATEGORY_SEC_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_tag" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_TAG_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_readmore" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_READMORE_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="show_noauth" default="0" class="switcher" layout="joomla.form.field.radio.switcher" description="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_UNAUTHORISED_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_UNAUTHORISED_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="show_view_all" default="0" class="switcher" layout="joomla.form.field.radio.switcher" description="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_VIEW_ALL_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_VIEW_ALL_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="url" name="view_all_link" showon="show_view_all:1" filter="url" label="MOD_TZ_PORTFOLIO_CAROUSEL_VIEW_ALL_LINK_LABEL"/>
+                <field type="text" name="view_all_text" default="View All Portfolios" showon="show_view_all:1" label="MOD_TZ_PORTFOLIO_CAROUSEL_VIEW_ALL_TEXT_LABEL"/>
+                <field type="list" name="view_all_target" showon="show_view_all:1" label="MOD_TZ_PORTFOLIO_CAROUSEL_VIEW_ALL_TARGET_LABEL">
+                    <option value="">MOD_TZ_PORTFOLIO_CAROUSEL_VIEW_ALL_PARENT_WINDOW</option>
+                    <option value="_blank">MOD_TZ_PORTFOLIO_CAROUSEL_VIEW_ALL_NEW_WINDOW</option>
+                </field>
+                <field type="menuitem" name="usermenuitem" default="auto" label="MOD_TZ_PORTFOLIO_CAROUSEL_MENU_ITEM_AUTHOR_LABEL">
+                    <option value="auto">JGLOBAL_AUTO</option>
+                </field>
+                <field type="menuitem" name="tagmenuitem" default="auto" label="MOD_TZ_PORTFOLIO_CAROUSEL_MENU_ITEM_TAG_LABEL">
+                    <option value="auto">JGLOBAL_AUTO</option>
+                </field>
+            </fieldset>
+
+            <fieldset name="carousel_options" label="MOD_TZ_PORTFOLIO_CAROUSEL_OPTIONS_FIELDSET_LABEL" addfieldprefix="TemPlaza\Component\TZ_Portfolio\Administrator\Field">
+                <field type="radio" name="cr_loop" default="0" class="switcher" layout="joomla.form.field.radio.switcher" description="MOD_TZ_PORTFOLIO_CAROUSEL_LOOP_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_LOOP_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="cr_autoplay" default="0" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_AUTOPLAY_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="number" name="cr_autoplayTimeout" default="5000" min="1000" step="500" filter="integer" showon="cr_autoplay:1" description="MOD_TZ_PORTFOLIO_CAROUSEL_AUTOPLAY_TIMEOUT_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_AUTOPLAY_TIMEOUT_LABEL"/>
+                <field type="radio" name="cr_autoplayHoverPause" default="0" class="switcher" layout="joomla.form.field.radio.switcher" showon="cr_autoplay:1" label="MOD_TZ_PORTFOLIO_CAROUSEL_AUTOPLAY_HOVER_PAUSE_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="cr_mouseDrag" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_MOUSE_DRAG_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="cr_touchDrag" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_TOUCH_DRAG_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="cr_nav" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_NAVIGATION_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="number" name="cr_slideBy" default="1" min="1" filter="integer" description="MOD_TZ_PORTFOLIO_CAROUSEL_SLIDEBY_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_SLIDEBY_LABEL"/>
+                <field type="text" name="cr_prev_text" default="‹" showon="cr_nav:1" label="MOD_TZ_PORTFOLIO_CAROUSEL_PREV_TEXT_LABEL"/>
+                <field type="text" name="cr_next_text" default="›" showon="cr_nav:1" label="MOD_TZ_PORTFOLIO_CAROUSEL_NEXT_TEXT_LABEL"/>
+                <field type="radio" name="cr_dots" default="1" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_SHOW_DOTS_LABEL">
+                    <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
+                </field>
+                <field type="radio" name="cr_center" default="0" class="switcher" layout="joomla.form.field.radio.switcher" description="MOD_TZ_PORTFOLIO_CAROUSEL_CENTER_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_CENTER_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="cr_autoWidth" default="0" class="switcher" layout="joomla.form.field.radio.switcher" description="MOD_TZ_PORTFOLIO_CAROUSEL_AUTO_WIDTH_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_AUTO_WIDTH_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="cr_autoHeight" default="0" class="switcher" layout="joomla.form.field.radio.switcher" description="MOD_TZ_PORTFOLIO_CAROUSEL_AUTO_HEIGHT_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_AUTO_HEIGHT_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="radio" name="cr_rtl" default="0" class="switcher" layout="joomla.form.field.radio.switcher" label="MOD_TZ_PORTFOLIO_CAROUSEL_RTL_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field type="number" name="cr_items" default="1" min="1" filter="integer" description="MOD_TZ_PORTFOLIO_CAROUSEL_ITEMS_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_ITEMS_LABEL"/>
+                <field type="number" name="cr_margin" default="0" min="0" filter="integer" description="MOD_TZ_PORTFOLIO_CAROUSEL_MARGIN_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_MARGIN_LABEL"/>
+                <field type="number" name="cr_stagePadding" default="0" min="0" filter="integer" description="MOD_TZ_PORTFOLIO_CAROUSEL_STAGE_PADDING_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_STAGE_PADDING_LABEL"/>
+                <field type="number" name="cr_smartSpeed" default="250" min="0" filter="integer" description="MOD_TZ_PORTFOLIO_CAROUSEL_SPEED_DESC" label="MOD_TZ_PORTFOLIO_CAROUSEL_SPEED_LABEL"/>
+                <field type="tzmultiplefield" name="cr_responsive" default='{"width":992,"item":3},{"width":768,"item":2},{"width":0,"item":1}' label="MOD_TZ_PORTFOLIO_CAROUSEL_RESPONSIVE_LABEL" description="MOD_TZ_PORTFOLIO_CAROUSEL_RESPONSIVE_DESC">
+                    <field type="number" name="width" min="0" field_required="true" table_required="true" label="MOD_TZ_PORTFOLIO_CAROUSEL_WIDTH_LABEL"/>
+                    <field type="number" name="item" min="1" field_required="true" table_required="true" label="MOD_TZ_PORTFOLIO_CAROUSEL_ITEM_LABEL"/>
+                </field>
+            </fieldset>
+
+            <fieldset name="advanced">
+                <field type="modulelayout" name="layout" class="form-select" label="JFIELD_ALT_LAYOUT_LABEL"/>
+                <field type="textarea" name="moduleclass_sfx" rows="3" validate="CssIdentifier" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"/>
+                <field type="list" name="cache" default="1" label="COM_MODULES_FIELD_CACHING_LABEL">
+                    <option value="1">JGLOBAL_USE_GLOBAL</option>
+                    <option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+                </field>
+                <field type="number" name="cache_time" default="900" filter="integer" label="COM_MODULES_FIELD_CACHE_TIME_LABEL"/>
+                <field type="hidden" name="cachemode" default="itemid">
+                    <option value="itemid"></option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>mod_tz_portfolio_single_article</name>
+    <author>TZ Portfolio</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2011-2026 TemPlaza. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://www.tzportfolio.com</authorUrl>
+    <version>5.0.0</version>
+    <description>MOD_TZ_PORTFOLIO_SINGLE_ARTICLE_XML_DESCRIPTION</description>
+    <namespace path="src">TemPlaza\Component\TZ_Portfolio\Module\SingleArticle</namespace>
+    <files>
+        <folder module="mod_tz_portfolio_single_article">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/mod_tz_portfolio_single_article.ini</language>
+        <language tag="en-GB">en-GB/mod_tz_portfolio_single_article.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic" addfieldprefix="TemPlaza\Component\TZ_Portfolio\Administrator\Field">
+                <field type="modal_article" name="article_id" required="true" description="MOD_TZ_PORTFOLIO_SINGLE_ARTICLE_ARTICLE_DESC" label="MOD_TZ_PORTFOLIO_SINGLE_ARTICLE_ARTICLE_LABEL"/>
+                <field type="stylelayout" name="template_id" default="0" description="MOD_TZ_PORTFOLIO_SINGLE_ARTICLE_STYLE_LAYOUT_DESC" label="MOD_TZ_PORTFOLIO_SINGLE_ARTICLE_STYLE_LAYOUT_LABEL">
+                    <option value="0">JOPTION_USE_DEFAULT</option>
+                </field>
+                <field type="note" name="single_article_note" description="MOD_TZ_PORTFOLIO_SINGLE_ARTICLE_NOTE_DESC" class="alert alert-info"/>
+            </fieldset>
+
+            <fieldset name="advanced">
+                <field type="modulelayout" name="layout" class="form-select" label="JFIELD_ALT_LAYOUT_LABEL"/>
+                <field type="textarea" name="moduleclass_sfx" rows="3" validate="CssIdentifier" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"/>
+                <field type="list" name="cache" default="1" label="COM_MODULES_FIELD_CACHING_LABEL">
+                    <option value="1">JGLOBAL_USE_GLOBAL</option>
+                    <option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+                </field>
+                <field type="number" name="cache_time" default="900" filter="integer" label="COM_MODULES_FIELD_CACHE_TIME_LABEL"/>
+                <field type="hidden" name="cachemode" default="itemid">
+                    <option value="itemid"></option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

@@ -1,0 +1,180 @@
+/* TZ Portfolio - Flex Grid module */
+.tp-mod-flex-grid__items {
+    padding: 5px;
+}
+.tp-mod-flex-grid--vertical-masonry .tp-mod-flex-grid__items {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    max-height: 100%;
+}
+@media (min-width: 992px) {
+    .tp-mod-flex-grid--vertical-masonry .tp-mod-flex-grid__items {
+        max-height: var(--tp-flex-masonry-height, 1000px);
+    }
+}
+.tp-mod-flex-grid--vertical-masonry .tp-mod-flex-grid__item {
+    height: var(--tp-flex-item-height, 400px);
+}
+.tp-mod-flex-grid__break {
+    display: none;
+}
+@media (min-width: 992px) {
+    .tp-mod-flex-grid--vertical-masonry .tp-mod-flex-grid__items {
+        max-height: none;
+    }
+    .tp-mod-flex-grid--vertical-masonry .tp-mod-flex-grid__item {
+        flex: 0 0 auto;
+        width: calc(100% / var(--tp-flex-columns, 3) - 10px);
+    }
+    .tp-mod-flex-grid--vertical-masonry .tp-mod-flex-grid__break {
+        display: block;
+        flex-basis: 100%;
+        width: 0;
+        margin: 0;
+    }
+}
+@media (max-width: 991px) {
+    .tp-mod-flex-grid--vertical-masonry .tp-mod-flex-grid__item {
+        order: 0 !important;
+    }
+}
+.tp-mod-flex-grid--horizontal-masonry .tp-mod-flex-grid__items {
+    display: flex;
+    flex-wrap: wrap;
+}
+.tp-mod-flex-grid--horizontal-masonry .tp-mod-flex-grid__item {
+    width: var(--tp-flex-item-width, 400px);
+    height: var(--tp-flex-row-height, 250px);
+}
+@media (max-width: 767px) {
+    .tp-mod-flex-grid--horizontal-masonry .tp-mod-flex-grid__item {
+        width: 320px;
+        max-width: 100%;
+    }
+}
+.tp-mod-flex-grid--grid .tp-mod-flex-grid__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--tp-flex-width, 400px), 1fr));
+    grid-auto-rows: minmax(var(--tp-flex-height, 250px), calc(var(--tp-flex-height, 250px) * 1.2));
+    grid-auto-flow: dense;
+}
+
+/* Filter */
+.tp-mod-flex-grid__filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .25rem;
+    margin-bottom: 1rem;
+}
+.tp-mod-flex-grid__filter-button {
+    padding: .25rem .5rem;
+    border: 1px solid #6c757d;
+    border-radius: .2rem;
+    background: transparent;
+    color: #6c757d;
+    font-size: .875rem;
+    cursor: pointer;
+}
+.tp-mod-flex-grid__filter-button:hover,
+.tp-mod-flex-grid__filter-button.tp-active {
+    background: #6c757d;
+    color: #fff;
+}
+
+/* Items */
+.tp-mod-flex-grid__item {
+    position: relative;
+    flex: 1 0 auto;
+    margin: 5px;
+    overflow: hidden;
+    background: #ec985a;
+    color: #fff;
+    text-align: center;
+    transition: all .5s;
+}
+.tp-mod-flex-grid__item a {
+    color: #fff;
+}
+.tp-mod-flex-grid__item:hover:not(.tp-mod-flex-grid__item--faded) .tp-mod-flex-grid__media {
+    transform: scale(1.2);
+}
+.tp-mod-flex-grid__item--faded {
+    transform: scale(.8);
+    opacity: .1;
+}
+.tp-mod-flex-grid__item--faded:hover .tp-mod-flex-grid__media {
+    z-index: 3;
+}
+.tp-mod-flex-grid__content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, .3);
+}
+.tp-mod-flex-grid__media {
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+    transition: all .5s;
+}
+.tp-mod-flex-grid__media > div,
+.tp-mod-flex-grid__media a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.tp-mod-flex-grid__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.tp-mod-flex-grid__media--cover > * {
+    visibility: hidden;
+}
+.tp-mod-flex-grid__lightbox {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 36px;
+    cursor: pointer;
+}
+.tp-mod-flex-grid__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .25rem 1rem;
+    width: 100%;
+    font-size: 85%;
+}
+.tp-mod-flex-grid__action {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+/* Hover effect "Arum": a white box slides up */
+.tp-mod-flex-grid--arum .tp-mod-flex-grid__content {
+    inset: 10px;
+    background-color: #fff;
+    color: #000;
+    transform: translateY(200%);
+    transition: transform .5s, bottom .5s;
+    transition-timing-function: cubic-bezier(.25, .46, .45, .94);
+}
+.tp-mod-flex-grid--arum .tp-mod-flex-grid__content a,
+.tp-mod-flex-grid--arum .tp-mod-flex-grid__lightbox {
+    color: #000;
+}
+.tp-mod-flex-grid--arum .tp-mod-flex-grid__item:hover .tp-mod-flex-grid__content,
+.tp-mod-flex-grid--arum .tp-mod-flex-grid__item:focus-within .tp-mod-flex-grid__content {
+    transform: translateY(0);
+}

@@ -1,0 +1,73 @@
+/* TZ Portfolio - Infinite Carousel module */
+.tp-mod-infinite__rows {
+    position: relative;
+}
+.tp-mod-infinite__row {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    --tp-gap: 30px;
+}
+.tp-mod-infinite__item {
+    position: relative;
+    height: var(--tp-infinite-height, 450px);
+    overflow: hidden;
+    color: #fff;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s, visibility 0s linear 1s;
+}
+.tp-mod-infinite__row.tp-active .tp-mod-infinite__item {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1s;
+}
+.tp-mod-infinite__item a {
+    color: #fff;
+}
+.tp-mod-infinite__content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, .3);
+}
+.tp-mod-infinite__media,
+.tp-mod-infinite__media > div,
+.tp-mod-infinite__media a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.tp-mod-infinite__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.tp-mod-infinite__lightbox {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 36px;
+    cursor: pointer;
+}
+.tp-mod-infinite__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .25rem 1rem;
+    width: 100%;
+    font-size: 85%;
+}
+.tp-mod-infinite__action {
+    margin-top: 2rem;
+    text-align: center;
+}

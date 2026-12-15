@@ -1,0 +1,22 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "mod_tz_portfolio_flex_grid",
+  "version": "5.0.0",
+  "description": "TZ Portfolio - Flex Grid module",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "mod_tz_portfolio_flex_grid",
+      "type": "style",
+      "uri": "mod_tz_portfolio_flex_grid/flex-grid.css"
+    },
+    {
+      "name": "mod_tz_portfolio_flex_grid",
+      "type": "script",
+      "uri": "mod_tz_portfolio_flex_grid/flex-grid.js",
+      "attributes": {
+        "defer": true
+      }
+    }
+  ]
+}
