@@ -250,6 +250,18 @@ class ModuleHelper extends JoomlaModuleHelper{
             }
         }
 
+        // Layout the module brings for the add-on: modules/<module>/tmpl/ado_<group>_<name>/<layout>.php
+        $mPath  = JPATH_SITE . '/modules/' . $module . '/tmpl/ado_' . $group . '_' . $name . '/' . $cfglayout . '.php';
+        if(file_exists($mPath)){
+            return $mPath;
+        }
+
+        // Other TZ Portfolio modules use the layout the add-on has for mod_tz_portfolio, so a module shows
+        // the media and add-ons of its articles without a copy of every add-on layout.
+        if($module !== 'mod_tz_portfolio' && strpos($module, 'mod_tz_portfolio_') === 0){
+            return self::getAddOnModuleLayout($group, $name, 'mod_tz_portfolio', 'default', $folder, $modParams);
+        }
+
 
         $tplParams  = $tpTemplate->params;
 

@@ -66,6 +66,13 @@ class MigrateModel extends BaseDatabaseModel
     protected const OBSOLETE_OPTIONS = array('enable_bootstrap', 'bootstrapversion', 'enable_bootstrap_js',
         'layout_type', 'tz_column_width', 'show_layout');
 
+    /** Modules of TZ Portfolio+ whose TZ Portfolio module is not named mod_tz_portfolio_<the same name> */
+    protected const PLUS_MODULES = array(
+        'mod_tz_portfolio_plus_portfolio'   => 'mod_tz_portfolio',
+        'mod_tz_flex_grid'                  => 'mod_tz_portfolio_flex_grid',
+        'mod_tz_infinite_carousel'          => 'mod_tz_portfolio_infinite_carousel',
+    );
+
     protected const PLUS = 'com_tz_portfolio_plus';
     protected const TP   = 'com_tz_portfolio';
 
@@ -248,7 +255,8 @@ class MigrateModel extends BaseDatabaseModel
     }
 
     /**
-     * @return  array  Site modules of TZ Portfolio+.
+     * @return  array  Site modules of TZ Portfolio+, each with the TZ Portfolio module that replaces it
+     *                 ("replacement") and whether that module is installed ("replacement_installed").
      */
     public function getModules()
     {
@@ -258,12 +266,39 @@ class MigrateModel extends BaseDatabaseModel
             -> from($db -> quoteName('#__modules'))
             -> where($db -> quoteName('client_id') . ' = 0')
             -> where($db -> quoteName('published') . ' IN (0, 1)')
-            -> where($db -> quoteName('module') . ' LIKE ' . $db -> quote('mod\_tz\_portfolio\_plus%'))
+            -> where('(' . $db -> quoteName('module') . ' LIKE ' . $db -> quote('mod\_tz\_portfolio\_plus%')
+                . ' OR ' . $db -> quoteName('module') . ' IN (' . implode(',', $db -> quote(array_keys(self::PLUS_MODULES))) . '))')
             -> order($db -> quoteName(array('position', 'ordering')));
 
         $db -> setQuery($query);
+        $modules    = $db -> loadObjectList();
 
-        return $db -> loadObjectList();
+        if (!$modules) {
+            return array();
+        }
+
+        $db -> setQuery($db -> getQuery(true)
+            -> select($db -> quoteName('element'))
+            -> from($db -> quoteName('#__extensions'))
+            -> where($db -> quoteName('type') . ' = ' . $db -> quote('module'))
+            -> where($db -> quoteName('client_id') . ' = 0')
+            -> where($db -> quoteName('element') . ' LIKE ' . $db -> quote('mod\_tz\_portfolio%')));
+        $installed  = $db -> loadColumn();
+
+        foreach ($modules as $module) {
+            $name   = $module -> module;
+
+            if (isset(self::PLUS_MODULES[$name])) {
+                $name   = self::PLUS_MODULES[$name];
+            } else {
+                $name   = 'mod_tz_portfolio_' . substr($name, strlen('mod_tz_portfolio_plus_'));
+            }
+
+            $module -> replacement              = $name;
+            $module -> replacement_installed    = in_array($name, $installed, true);
+        }
+
+        return $modules;
     }
 
     /**

@@ -487,7 +487,17 @@ class AddOn extends CMSPlugin implements
                 $base . '/module/' . $module_name
             );
 
-            if($modPath = Path::find($tplFolders, $module_name.'.xml')){
+            $modPath = Path::find($tplFolders, $module_name.'.xml');
+
+            // Other TZ Portfolio modules that list articles get the add-on's options for mod_tz_portfolio when they
+            // have no form of their own: the options of the layout they use (see ModuleHelper::getAddOnModuleLayout).
+            if(!$modPath && !file_exists($mAddonBasePath) && strpos($module_name, 'mod_tz_portfolio_') === 0
+                && !in_array($module_name, array('mod_tz_portfolio_articles_archive', 'mod_tz_portfolio_categories',
+                    'mod_tz_portfolio_filter', 'mod_tz_portfolio_tags'))){
+                $modPath = Path::find($tplFolders, 'mod_tz_portfolio.xml');
+            }
+
+            if($modPath){
                 $form -> loadFile($modPath, true);
             }
 
