@@ -30,6 +30,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Table\Asset;
 use Joomla\Filesystem\Folder;
+use Joomla\Database\ParameterType;
 use Joomla\Registry\Registry;
 
 /**
@@ -153,6 +154,97 @@ class MigrateModel extends BaseDatabaseModel
         }
 
         return $items;
+    }
+
+    /**
+     * Switch the site menu items of TZ Portfolio+ to the same view of TZ Portfolio. The ids of the menu items
+     * stay, so the Itemid in links and the home page keep working. Items whose view TZ Portfolio does not have
+     * are left as they are.
+     *
+     * @return  array  Report, one translated line per entry.
+     */
+    public function migrateMenuItems()
+    {
+        $db     = $this -> getDatabase();
+        $report = array();
+
+        $db -> setQuery($db -> getQuery(true)
+            -> select($db -> quoteName('extension_id'))
+            -> from($db -> quoteName('#__extensions'))
+            -> where($db -> quoteName('type') . ' = ' . $db -> quote('component'))
+            -> where($db -> quoteName('element') . ' = ' . $db -> quote(self::TP)));
+        $componentId    = (int) $db -> loadResult();
+
+        if (!$componentId) {
+            throw new \RuntimeException(Text::_('COM_TZ_PORTFOLIO_MIGRATE_MENUS_NO_COMPONENT'));
+        }
+
+        $query  = $db -> getQuery(true)
+            -> select($db -> quoteName(array('id', 'title', 'link', 'params', 'published')))
+            -> from($db -> quoteName('#__menu'))
+            -> where($db -> quoteName('client_id') . ' = 0')
+            -> where($db -> quoteName('link') . ' LIKE ' . $db -> quote('index.php?option=com\_tz\_portfolio\_plus%'));
+
+        $db -> setQuery($query);
+        $items  = $db -> loadObjectList();
+        $done   = 0;
+
+        foreach ($items as $item) {
+            parse_str((string) parse_url($item -> link, PHP_URL_QUERY), $vars);
+            $view   = isset($vars['view']) ? preg_replace('/[^a-z_]/', '', strtolower((string) $vars['view'])) : '';
+
+            if ($view === '' || !is_dir(JPATH_SITE . '/components/' . self::TP . '/tmpl/' . $view)) {
+                // Trashed items are not listed on the page, so they are not reported either
+                if ((int) $item -> published >= 0) {
+                    $report[]   = Text::sprintf('COM_TZ_PORTFOLIO_MIGRATE_MENUS_REPORT_SKIPPED', $item -> title, $view);
+                }
+                continue;
+            }
+
+            $link   = preg_replace('/([?&])option=com_tz_portfolio_plus(?=&|$)/', '$1option=' . self::TP,
+                $item -> link, 1);
+
+            // Masonry of TZ Portfolio+ (Isotope) to the masonry of TZ Portfolio, as for the options
+            $params = new Registry($item -> params);
+
+            if ($params -> exists('layout_type')) {
+                $masonry    = $params -> get('layout_type') === 'masonry';
+                $params -> set('enable_masonry', $masonry ? 1 : 0);
+
+                if ($masonry) {
+                    $params -> set('masonry_layout', 'pack');
+                }
+            }
+
+            foreach (self::OBSOLETE_OPTIONS as $key) {
+                $params -> remove($key);
+            }
+
+            $json   = $params -> toString();
+            $id     = (int) $item -> id;
+
+            $db -> setQuery($db -> getQuery(true)
+                -> update($db -> quoteName('#__menu'))
+                -> set($db -> quoteName('link') . ' = :link')
+                -> set($db -> quoteName('component_id') . ' = :component')
+                -> set($db -> quoteName('params') . ' = :params')
+                -> where($db -> quoteName('id') . ' = :id')
+                -> bind(':link', $link)
+                -> bind(':component', $componentId, ParameterType::INTEGER)
+                -> bind(':params', $json)
+                -> bind(':id', $id, ParameterType::INTEGER));
+            $db -> execute();
+
+            $done++;
+        }
+
+        array_unshift($report, Text::sprintf('COM_TZ_PORTFOLIO_MIGRATE_MENUS_REPORT', $done));
+
+        // The menus are cached
+        $this -> cleanCache('com_menus');
+        $this -> cleanCache('mod_menu');
+
+        return $report;
     }
 
     /**

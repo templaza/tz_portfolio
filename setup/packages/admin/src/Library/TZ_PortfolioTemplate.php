@@ -266,7 +266,7 @@ class TZ_PortfolioTemplate {
         if(!$table -> load($id)){
             return false;
         }
-        if($db = $table -> getDatabase()){
+        if($db = Factory::getContainer() -> get(DatabaseInterface::class)){
             $query  = $db -> getQuery(true);
             $query -> select('*')
                 -> from($db -> quoteName('#__tz_portfolio_templates'))
@@ -344,7 +344,8 @@ class TZ_PortfolioTemplate {
             return false;
         }
 
-        $data   = $table -> getDatabase() -> loadObject();
+        // The query of load() above, on the same database object
+        $data   = Factory::getContainer() -> get(DatabaseInterface::class) -> loadObject();
         if(isset($data -> manifest_cache) && $data -> manifest_cache && is_string($data -> manifest_cache)){
             $data -> manifest_cache    = json_decode($data -> manifest_cache);
         }
