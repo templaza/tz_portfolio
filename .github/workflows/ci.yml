@@ -311,15 +311,27 @@ jobs:
           for uri in "${uris[@]}"; do ask "$SITE_URL$uri"; done
           echo "::endgroup::"
 
-          echo "::group::Single server under gdb"
-          gdb -q -batch -ex run -ex 'bt 50' --args php -S 127.0.0.1:8081 -t . > "$RUNNER_TEMP/gdb.txt" 2>&1 &
-          for i in $(seq 1 20); do curl -fs -o /dev/null "http://127.0.0.1:8081/" && break; sleep 1; done
-          for uri in "${uris[@]}"; do ask "http://127.0.0.1:8081$uri"; done
-          sleep 2
-          pkill -f 'php -S 127.0.0.1:8081' || true
-          sleep 1
-          grep -vE '^\[(New|Thread|Inferior|Detaching)|Accepted$|Closing$|\]: (GET|POST)' "$RUNNER_TEMP/gdb.txt" | tail -n 80 || true
+          echo "::group::PHP settings"
+          php -v
+          php -i | grep -E '^opcache\.(enable|enable_cli|jit|jit_buffer_size|optimization_level|validate_timestamps) ' || true
+          php -r 'var_dump(ini_get("opcache.jit"), ini_get("opcache.jit_buffer_size"));' || true
           echo "::endgroup::"
+
+          port=8081
+          for variant in "as configured|" "without opcache|-d opcache.enable=0" "opcache without JIT|-d opcache.jit=disable" "opcache, JIT off by buffer|-d opcache.jit_buffer_size=0"; do
+            label="${variant%%|*}"; opts="${variant#*|}"
+            echo "::group::Single server under gdb: $label"
+            # shellcheck disable=SC2086
+            gdb -q -batch -ex run -ex 'bt 30' --args php $opts -S "127.0.0.1:$port" -t . > "$RUNNER_TEMP/gdb.txt" 2>&1 &
+            for i in $(seq 1 20); do curl -fs -o /dev/null "http://127.0.0.1:$port/" && break; sleep 1; done
+            for uri in "${uris[@]}" "${uris[1]}" "${uris[1]}"; do ask "http://127.0.0.1:$port$uri"; done
+            sleep 2
+            pkill -f "php .*-S 127.0.0.1:$port" || true
+            sleep 1
+            grep -E 'SIGSEGV|^#[0-9]' "$RUNNER_TEMP/gdb.txt" | head -n 12 || echo "no crash"
+            echo "::endgroup::"
+            port=$((port + 1))
+          done
 
           echo "::group::PHP command line"
           for uri in "${uris[@]}"; do
