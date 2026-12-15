@@ -30,6 +30,7 @@ use Joomla\CMS\Factory;
 use Joomla\Filesystem\Folder;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Event\DispatcherInterface;
+use Joomla\Event\Priority;
 use Joomla\Filesystem\Path;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
 
@@ -49,6 +50,51 @@ class TZ_Portfolio extends CMSPlugin {
             require_once JPATH_ADMINISTRATOR.'/components/com_tz_portfolio/includes/defines.php';
         }
         parent::__construct($subject,$config);
+
+        // After every other onAfterRoute, so after TZ Portfolio+ has loaded its add-ons
+        if ($subject instanceof DispatcherInterface) {
+            $subject -> addListener('onAfterRoute', array($this, 'detachPlusAddons'), Priority::MIN);
+        }
+    }
+
+    /**
+     * On TZ Portfolio pages, stop the add-ons of TZ Portfolio+ from answering the events of TZ Portfolio.
+     *
+     * While TZ Portfolio+ is installed (e.g. after a migration), its system plugin loads its add-ons on every
+     * page. They listen to the same events (onContentDisplayMediaType...), so each item showed its image,
+     * vote... twice: once from the TZ Portfolio add-on and once from the TZ Portfolio+ add-on.
+     */
+    public function detachPlusAddons()
+    {
+        $app    = Factory::getApplication();
+
+        if (!class_exists('TZ_Portfolio_PlusPlugin', false) || !$app -> isClient('site')
+            || $app -> input -> getCmd('option') !== 'com_tz_portfolio') {
+            return;
+        }
+
+        $dispatcher = $this -> getDispatcher();
+
+        foreach ($dispatcher -> getListeners() as $event => $listeners) {
+            // Being dispatched now, and the add-ons of TZ Portfolio+ do not use it
+            if ($event === 'onAfterRoute') {
+                continue;
+            }
+
+            foreach ($listeners as $listener) {
+                $owner  = null;
+
+                if ($listener instanceof \Closure) {
+                    $owner  = (new \ReflectionFunction($listener)) -> getClosureThis();
+                } elseif (is_array($listener) && isset($listener[0]) && is_object($listener[0])) {
+                    $owner  = $listener[0];
+                }
+
+                if ($owner instanceof \TZ_Portfolio_PlusPlugin) {
+                    $dispatcher -> removeListener($event, $listener);
+                }
+            }
+        }
     }
 
     public function onAfterRoute(){
