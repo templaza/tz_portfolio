@@ -26,3 +26,4 @@ coverage
 # Build output and CI helpers
 /dist/
 build/ci/node_modules/
+/joomla-site/

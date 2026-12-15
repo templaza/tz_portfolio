@@ -137,7 +137,8 @@ jobs:
           --health-timeout=5s
           --health-retries=20
     env:
-      SITE: ${{ github.workspace }}/../site
+      # Inside the workspace: upload-artifact refuses paths with "..".
+      SITE: ${{ github.workspace }}/joomla-site
       SITE_URL: http://127.0.0.1:8080
       DB_PREFIX: jos_
       # Throwaway account of the test site, which only lives during this job.
@@ -280,7 +281,11 @@ jobs:
         run: |
           log="$RUNNER_TEMP/php-server.log"
           test -f "$log" || exit 0
-          grep -E 'PHP (Warning|Deprecated|Notice)' "$log" | sed 's/^\[[^]]*\] //' | sort | uniq -c | sort -rn | head -n 30 || true
+          echo "PHP warnings, by number of times:"
+          grep -E 'PHP (Warning|Deprecated|Notice)' "$log" | sed -E 's/^(\[[^]]*\] )+//' | sort | uniq -c | sort -rn | head -n 30 || true
+          echo
+          echo "Other server messages (requests answered 2xx/3xx left out):"
+          grep -vE 'Accepted$|Closing$|\[[23][0-9][0-9]\]: |PHP (Warning|Deprecated|Notice)|Failed to poll event' "$log" | tail -n 60 || true
           if grep -E 'PHP (Fatal|Parse) error' "$log"; then exit 1; fi
 
       - name: Upload logs
