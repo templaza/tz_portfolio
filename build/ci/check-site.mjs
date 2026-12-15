@@ -87,7 +87,18 @@ async function inspect(page, label) {
 
 async function open(page, state, url, label) {
   state.label = label;
-  const response = await page.goto(url, { waitUntil: 'load' });
+  let response;
+  try {
+    response = await page.goto(url, { waitUntil: 'load' });
+  } catch (error) {
+    // A connection the server closed without an answer is tried once more. If
+    // PHP itself crashed, the second try fails too and the error is reported.
+    if (!/ERR_EMPTY_RESPONSE|ERR_CONNECTION_RESET|ERR_CONNECTION_CLOSED/.test(error.message)) {
+      throw error;
+    }
+    warn(`${label}: no answer from the server (${error.message.split('\n')[0]}), trying once more`);
+    response = await page.goto(url, { waitUntil: 'load' });
+  }
   const status = response ? response.status() : 0;
   if (status >= 400 && status < 500) {
     fail(`${label}: HTTP ${status} for ${url}`);

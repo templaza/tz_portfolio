@@ -214,6 +214,9 @@ jobs:
         run: |
           # The built-in server cannot work out the administrator URL by itself.
           php cli/joomla.php config:set live_site="$SITE_URL"
+          # Several workers, so a slow background request (update checks, news feed) does not
+          # hold up the next page. This mode now and then drops a connection; check-site.mjs
+          # tries such a page once more and reports it as a warning.
           PHP_CLI_SERVER_WORKERS=4 nohup php -S 127.0.0.1:8080 -t . > "$RUNNER_TEMP/php-server.log" 2>&1 &
           for i in $(seq 1 20); do curl -fs -o /dev/null "$SITE_URL/" && break; sleep 1; done
 
