@@ -123,7 +123,7 @@
     line-height: 1.5;
 
     &::before {
-      font-family: "Font Awesome 6 Free";
+      font-family: $tp-icon-font;
       font-weight: 900;
       font-size: .875em;
       line-height: 1;
@@ -224,17 +224,19 @@
     p {
       margin-bottom: 0;
     }
-    h2, h3, h4, h5, h6 {
+    // Headings written in the editor. Add-on markup that uses a heading tag
+    // (e.g. the Accordion add-on's .accordion-header) keeps its own styles.
+    :is(h2, h3, h4, h5, h6):not(.accordion-header) {
       margin: 2em 0 0 !important;
       color: var(--tp-heading);
       font-weight: 700;
       line-height: 1.25;
       letter-spacing: -.015em;
     }
-    h2 { font-size: 1.75rem; }
-    h3 { font-size: 1.4375rem; }
-    h4 { font-size: 1.1875rem; }
-    h2 + *, h3 + *, h4 + *, h5 + *, h6 + * {
+    h2:not(.accordion-header) { font-size: 1.75rem; }
+    h3:not(.accordion-header) { font-size: 1.4375rem; }
+    h4:not(.accordion-header) { font-size: 1.1875rem; }
+    :is(h2, h3, h4, h5, h6):not(.accordion-header) + * {
       margin-top: .6em;
     }
 
