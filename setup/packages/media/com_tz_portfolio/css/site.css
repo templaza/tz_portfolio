@@ -160,7 +160,7 @@
   line-height: 1.5;
 }
 .tp-item-page .tpp-item-created-by::before, .tp-item-page .tpp-item-category::before, .tp-item-page .tpp-item-parent-category::before, .tp-item-page .tpp-item-hit::before, .tp-item-page .tpp-item-published::before, .tp-item-page .tpp-item-created::before, .tp-item-page .tpp-item-modified::before {
-  font-family: "Font Awesome 6 Free";
+  font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free";
   font-weight: 900;
   font-size: 0.875em;
   line-height: 1;
@@ -344,36 +344,28 @@
 .tp-item-page #tp-portfolio-template-fulltext p {
   margin-bottom: 0;
 }
-.tp-item-page .tpp-item-fulltext h2, .tp-item-page .tpp-item-fulltext h3, .tp-item-page .tpp-item-fulltext h4, .tp-item-page .tpp-item-fulltext h5, .tp-item-page .tpp-item-fulltext h6,
-.tp-item-page #tp-portfolio-template-fulltext h2,
-.tp-item-page #tp-portfolio-template-fulltext h3,
-.tp-item-page #tp-portfolio-template-fulltext h4,
-.tp-item-page #tp-portfolio-template-fulltext h5,
-.tp-item-page #tp-portfolio-template-fulltext h6 {
+.tp-item-page .tpp-item-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header),
+.tp-item-page #tp-portfolio-template-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header) {
   margin: 2em 0 0 !important;
   color: var(--tp-heading);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.015em;
 }
-.tp-item-page .tpp-item-fulltext h2,
-.tp-item-page #tp-portfolio-template-fulltext h2 {
+.tp-item-page .tpp-item-fulltext h2:not(.accordion-header),
+.tp-item-page #tp-portfolio-template-fulltext h2:not(.accordion-header) {
   font-size: 1.75rem;
 }
-.tp-item-page .tpp-item-fulltext h3,
-.tp-item-page #tp-portfolio-template-fulltext h3 {
+.tp-item-page .tpp-item-fulltext h3:not(.accordion-header),
+.tp-item-page #tp-portfolio-template-fulltext h3:not(.accordion-header) {
   font-size: 1.4375rem;
 }
-.tp-item-page .tpp-item-fulltext h4,
-.tp-item-page #tp-portfolio-template-fulltext h4 {
+.tp-item-page .tpp-item-fulltext h4:not(.accordion-header),
+.tp-item-page #tp-portfolio-template-fulltext h4:not(.accordion-header) {
   font-size: 1.1875rem;
 }
-.tp-item-page .tpp-item-fulltext h2 + *, .tp-item-page .tpp-item-fulltext h3 + *, .tp-item-page .tpp-item-fulltext h4 + *, .tp-item-page .tpp-item-fulltext h5 + *, .tp-item-page .tpp-item-fulltext h6 + *,
-.tp-item-page #tp-portfolio-template-fulltext h2 + *,
-.tp-item-page #tp-portfolio-template-fulltext h3 + *,
-.tp-item-page #tp-portfolio-template-fulltext h4 + *,
-.tp-item-page #tp-portfolio-template-fulltext h5 + *,
-.tp-item-page #tp-portfolio-template-fulltext h6 + * {
+.tp-item-page .tpp-item-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header) + *,
+.tp-item-page #tp-portfolio-template-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header) + * {
   margin-top: 0.6em;
 }
 .tp-item-page .tpp-item-fulltext blockquote,
@@ -964,7 +956,7 @@
   border-radius: 12px;
   background: var(--tp-accent-soft);
   color: var(--tp-accent);
-  font-family: "Font Awesome 6 Free";
+  font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free";
   font-size: 1.125rem;
   font-weight: 900;
   line-height: 1;
@@ -1734,7 +1726,7 @@
   height: auto;
   background: none;
   color: var(--tp-muted);
-  font-family: "Font Awesome 6 Free";
+  font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free";
   font-size: 0.75rem;
   font-weight: 900;
   opacity: 1;
@@ -2263,7 +2255,7 @@
   content: "\f078";
   margin-left: auto;
   color: var(--tp-muted);
-  font-family: "Font Awesome 6 Free";
+  font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free";
   font-size: 0.75rem;
   font-weight: 900;
   transition: transform 0.2s ease;

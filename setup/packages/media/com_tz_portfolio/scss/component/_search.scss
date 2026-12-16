@@ -121,7 +121,7 @@
         content: "\f078";
         margin-left: auto;
         color: var(--tp-muted);
-        font-family: "Font Awesome 6 Free";
+        font-family: $tp-icon-font;
         font-size: .75rem;
         font-weight: 900;
         transition: transform .2s ease;

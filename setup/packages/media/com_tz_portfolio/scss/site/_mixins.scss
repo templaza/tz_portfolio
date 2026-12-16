@@ -11,6 +11,11 @@ $tp-meta-selectors: '.tpp-item-created-by, .tpp-item-category, .tpp-item-parent-
 // #{$tp-view-wrappers} { --tp-accent: #e11d48; }
 $tp-view-wrappers: '.tp-item-page, .tp-date-article, .tp-categories, .tp-myarticles-page, .tp-edit-page, .tp-search-page';
 
+// Font of the icon glyphs drawn with ::before/::after. Joomla 5/6 loads
+// Font Awesome 6 ("Font Awesome 6 Free"), Astroid 3.6+ loads Font Awesome 7
+// ("Font Awesome 7 Free"): list both so the icons show with either template.
+$tp-icon-font: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free";
+
 // Extra fields as "label | value" rows (one or more columns, no leader dots).
 // $min: smallest width of a column of rows.
 @mixin tp-extrafields($min: 340px, $font-size: 1rem) {
