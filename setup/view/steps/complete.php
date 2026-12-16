@@ -63,7 +63,7 @@ $xml    = simplexml_load_file(JPATH_ADMINISTRATOR.DIRECTORY_SEPARATOR
         <a class="btn btn-social hasTooltip<?php echo $btn_class; ?>" href="<?php echo (string) $xml -> facebookUrl;?>" target="_blank" title="<?php echo Text::_('COM_TZ_PORTFOLIO_FANPAGE');?>"><i class="fab fa-facebook-f"></i></a>
         <a class="btn btn-social hasTooltip<?php echo $btn_class; ?>" href="<?php echo (string) $xml -> youtubeUrl;?>" target="_blank" title="<?php echo Text::_('COM_TZ_PORTFOLIO_VIDEO_TUTORIALS');?>"><i class="fab fa-youtube"></i></a>
         <a class="btn btn-social hasTooltip<?php echo $btn_class; ?>" href="<?php echo (string) $xml -> jedUrl;?>" target="_blank" title="<?php echo Text::_('COM_TZ_PORTFOLIO_RATE_ON_JED');?>"><i class="fab fa-joomla"></i></a>
-        <a class="btn btn-social hasTooltip<?php echo $btn_class; ?>" href="<?php echo (string) $xml -> transifexUrl;?>" target="_blank" title="<?php echo Text::_('COM_TZ_PORTFOLIO_FIND_HELP_TRANSLATE');?>"><i class="fas fa-globe"></i></a>
+        <a class="btn btn-social hasTooltip<?php echo $btn_class; ?>" href="<?php echo (string) $xml -> discordUrl;?>" target="_blank" rel="noopener" title="<?php echo Text::_('COM_TZ_PORTFOLIO_CHAT_ON_DISCORD');?>"><i class="fab fa-discord"></i></a>
     <?php if(version_compare(JVERSION, '4.0', 'ge')){?>
     </div>
     <?php }?>
