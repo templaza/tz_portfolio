@@ -174,7 +174,8 @@ async function setup(page, state) {
     if (await visible('[data-installation-retry]').count()) {
       throw new Error(`The setup wizard shows "Retry" at ${step}.`);
     }
-    if (step === 'step2' && SAMPLE_DATA) {
+    // The sample data switch is on the Database Configuration step, wherever it sits in the wizard.
+    if (SAMPLE_DATA) {
       const yes = page.locator('#field_sample_data1');
       if ((await yes.count()) && !(await yes.isChecked())) {
         await yes.check({ force: true });
