@@ -228,7 +228,6 @@
     // (the Accordion add-on's .accordion-header, the tz-* classes of other add-ons)
     // keeps its own styles.
     :is(h2, h3, h4, h5, h6):not(.accordion-header, [class*="tz-"]) {
-      margin: 2em 0 0 !important;
       color: var(--tp-heading);
       font-weight: 700;
       line-height: 1.25;

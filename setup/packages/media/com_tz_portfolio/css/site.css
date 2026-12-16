@@ -346,7 +346,6 @@
 }
 .tp-item-page .tpp-item-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header, [class*=tz-]),
 .tp-item-page #tp-portfolio-template-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header, [class*=tz-]) {
-  margin: 2em 0 0 !important;
   color: var(--tp-heading);
   font-weight: 700;
   line-height: 1.25;
