@@ -122,7 +122,9 @@ class AddOnController extends BaseController {
         if ($model = $this->getModel($viewName, '', [
             'base_path' => $this->basePath,
             'addon'     => $this -> addon,
-            'article'     => $this -> article
+            'article'     => $this -> article,
+            // The options of the article and the menu item: they override the add-on options
+            'trigger_params'  => $this -> trigger_params
         ])) {
             // Push the model into the view (as default)
             $view->setModel($model, true);
