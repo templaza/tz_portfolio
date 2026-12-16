@@ -24,99 +24,77 @@
 // No direct access.
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Router\Route;
 
-$adoTotal       = 0;
-$stlTotal       = 0;
-$stlInstTotal   = 0;
-$adoInstTotal   = 0;
-$adosUpdateTotal= 0;
-$stlsUpdateTotal= 0;
+$user       = Factory::getApplication() -> getIdentity();
+$canAddons  = $user -> authorise('core.manage.addon', 'com_tz_portfolio');
+$canStyles  = $user -> authorise('core.manage.template', 'com_tz_portfolio');
 
-$wa = $this -> document -> getWebAssetManager();
-$wa -> addInlineScript('(function($){
+if (!$canAddons && !$canStyles) {
+    return;
+}
+
+if ($canAddons) {
+    $wa = $this -> document -> getWebAssetManager();
+    $wa -> addInlineScript('(function($){
         "use strict";
         $(document).ready(function(){
-           $.ajax({
-               "url": "index.php?option=com_tz_portfolio",
-               "type": "POST",
-               "dataType": "json",
-               "data": {
-                   "task": "dashboard.statistics"
-               },
-               success: function(result){
-                   if(result && result.success && result.data) {
-                       var statistcs = result.data,
-                           tpStatistic  = $(".tp-statistic");
-
-                       tpStatistic.find("[data-addon-total]").html(statistcs.addons.total);
-                       tpStatistic.find("[data-addon-update]").html(statistcs.addons.update);
-                       tpStatistic.find("[data-addon-installed]").html(statistcs.addons.installed);
-
-                       tpStatistic.find("[data-style-total]").html(statistcs.styles.total);
-                       tpStatistic.find("[data-style-update]").html(statistcs.styles.update);
-                       tpStatistic.find("[data-style-installed]").html(statistcs.styles.installed);
-
-                       tpStatistic.find("[data-statistic-checking]").hide();
-                   }
-               }
-           });
+            var $stat = $("[data-tpd-addon-update]");
+            $.ajax({
+                "url": "index.php?option=com_tz_portfolio",
+                "type": "POST",
+                "dataType": "json",
+                "data": {
+                    "task": "dashboard.statistics"
+                }
+            }).done(function(result){
+                var total = result && result.success && result.data && result.data.addons
+                    ? parseInt(result.data.addons.update || 0, 10) : 0;
+                $stat.find("[data-tpd-count]").text(total);
+                $stat.attr("data-state", total > 0 ? "update" : "ok");
+            }).fail(function(){
+                $stat.attr("data-state", "ok");
+            });
         });
     })(jQuery);');
+}
 ?>
-<div class="tp-statistic">
-    <?php echo HTMLHelper::_('tzbootstrap.addrow');?>
-        <div class="col-md-6">
-            <div class="tp-widget">
-                <h4 class="title text-uppercase"><?php echo Text::_('COM_TZ_PORTFOLIO_ADDON_STATISTICS'); ?>
-                    <small class="small" data-statistic-checking>
-                        <i class="tps tp-circle-notch tp-spin"></i> <?php echo Text::_('COM_TZ_PORTFOLIO_CHECKING');?>...</small></h4>
-                <ul class="inside">
-                    <li>
-                        <span class="name"><?php echo Text::sprintf('COM_TZ_PORTFOLIO_STATISTIC_TOTAL',
-                                Text::_('COM_TZ_PORTFOLIO_ADDONS'))?>:</span>
-                        <span class="value badge badge-info bg-info rounded" data-addon-total>0</span>
-                    </li>
-                    <li>
-                        <span class="name"><?php echo Text::sprintf('COM_TZ_PORTFOLIO_STATISTIC_TOTAL_INSTALLED',
-                                Text::_('COM_TZ_PORTFOLIO_ADDONS'))?>:</span>
-                        <a href="index.php?option=com_tz_portfolio&view=addons" class="value badge badge-success bg-success rounded" data-addon-installed>0</a>
-                    </li>
-                    <li>
-                        <span class="name"><?php echo Text::sprintf('COM_TZ_PORTFOLIO_STATISTIC_TOTAL_NEED_UPDATE',
-                                Text::_('COM_TZ_PORTFOLIO_ADDONS'))?>:</span>
-                        <a href="index.php?option=com_tz_portfolio&view=addon&layout=upload" class="value badge badge-important bg-danger rounded" data-addon-update>0</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="tp-widget">
-                <h4 class="title text-uppercase"><?php echo Text::_('COM_TZ_PORTFOLIO_STYLE_STATISTICS'); ?>
-                    <small class="small" data-statistic-checking>
-                        <i class="tps tp-circle-notch tp-spin"></i> <?php echo Text::_('COM_TZ_PORTFOLIO_CHECKING');?>...</small>
-                </h4>
-                <ul class="inside">
-                    <li>
-                        <span class="name"><?php echo Text::sprintf('COM_TZ_PORTFOLIO_STATISTIC_TOTAL',
-                                Text::_('COM_TZ_PORTFOLIO_TEMPLATES'))?>:</span>
-                        <span class="value badge badge-info bg-info rounded" data-style-total>0</span>
-                    </li>
-                    <li>
-                        <span class="name"><?php echo Text::sprintf('COM_TZ_PORTFOLIO_STATISTIC_TOTAL_INSTALLED',
-                                Text::_('COM_TZ_PORTFOLIO_TEMPLATES'))?>:</span>
-                        <a href="index.php?option=com_tz_portfolio&view=styles" class="value badge badge-success bg-success rounded" data-style-installed>0</a>
-                    </li>
-                    <li>
-                        <span class="name"><?php echo Text::sprintf('COM_TZ_PORTFOLIO_STATISTIC_TOTAL_NEED_UPDATE',
-                                Text::_('COM_TZ_PORTFOLIO_TEMPLATES'))?>:</span>
-                        <a href="index.php?option=com_tz_portfolio&view=style&layout=upload" class="value badge badge-important badge-danger bg-danger rounded" data-style-update>0</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    <?php echo HTMLHelper::_('tzbootstrap.endrow');?>
-</div>
-
-
+<section class="tpd-card tp-statistic">
+    <header class="tpd-card__header">
+        <h3 class="tpd-card__title"><?php echo Text::_('COM_TZ_PORTFOLIO_DASHBOARD_EXTENSIONS_TITLE'); ?></h3>
+    </header>
+    <ul class="tpd-stats">
+        <?php if ($canAddons) { ?>
+        <li>
+            <a href="<?php echo Route::_('index.php?option=com_tz_portfolio&view=addons'); ?>">
+                <span class="tpd-stats__label"><span class="fa-solid fa-puzzle-piece" aria-hidden="true"></span><?php
+                    echo Text::_('COM_TZ_PORTFOLIO_DASHBOARD_ADDONS_INSTALLED'); ?></span>
+                <span class="tpd-stats__value"><?php echo (int) $this -> addonsInstalled; ?></span>
+            </a>
+        </li>
+        <?php } ?>
+        <?php if ($canStyles) { ?>
+        <li>
+            <a href="<?php echo Route::_('index.php?option=com_tz_portfolio&view=styles'); ?>">
+                <span class="tpd-stats__label"><span class="fa-solid fa-palette" aria-hidden="true"></span><?php
+                    echo Text::_('COM_TZ_PORTFOLIO_DASHBOARD_STYLES_INSTALLED'); ?></span>
+                <span class="tpd-stats__value"><?php echo (int) $this -> stylesInstalled; ?></span>
+            </a>
+        </li>
+        <?php } ?>
+        <?php if ($canAddons) { ?>
+        <li class="tpd-stats__update" data-tpd-addon-update data-state="checking">
+            <a href="<?php echo Route::_('index.php?option=com_tz_portfolio&view=addon&layout=upload'); ?>">
+                <span class="tpd-stats__label"><span class="fa-solid fa-rotate" aria-hidden="true"></span><?php
+                    echo Text::_('COM_TZ_PORTFOLIO_DASHBOARD_ADDON_UPDATES'); ?></span>
+                <span class="tpd-stats__value">
+                    <span class="fa-solid fa-circle-notch fa-spin tpd-stats__spinner" aria-hidden="true"></span>
+                    <span data-tpd-count></span>
+                </span>
+            </a>
+        </li>
+        <?php } ?>
+    </ul>
+</section>
