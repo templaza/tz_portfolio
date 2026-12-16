@@ -225,18 +225,19 @@
       margin-bottom: 0;
     }
     // Headings written in the editor. Add-on markup that uses a heading tag
-    // (e.g. the Accordion add-on's .accordion-header) keeps its own styles.
-    :is(h2, h3, h4, h5, h6):not(.accordion-header) {
+    // (the Accordion add-on's .accordion-header, the tz-* classes of other add-ons)
+    // keeps its own styles.
+    :is(h2, h3, h4, h5, h6):not(.accordion-header, [class*="tz-"]) {
       margin: 2em 0 0 !important;
       color: var(--tp-heading);
       font-weight: 700;
       line-height: 1.25;
       letter-spacing: -.015em;
     }
-    h2:not(.accordion-header) { font-size: 1.75rem; }
-    h3:not(.accordion-header) { font-size: 1.4375rem; }
-    h4:not(.accordion-header) { font-size: 1.1875rem; }
-    :is(h2, h3, h4, h5, h6):not(.accordion-header) + * {
+    h2:not(.accordion-header, [class*="tz-"]) { font-size: 1.75rem; }
+    h3:not(.accordion-header, [class*="tz-"]) { font-size: 1.4375rem; }
+    h4:not(.accordion-header, [class*="tz-"]) { font-size: 1.1875rem; }
+    :is(h2, h3, h4, h5, h6):not(.accordion-header, [class*="tz-"]) + * {
       margin-top: .6em;
     }
 
