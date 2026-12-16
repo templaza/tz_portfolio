@@ -239,6 +239,130 @@ class DashboardModel extends ListModel
     }
 
     /**
+     * Count the main records of TZ Portfolio for the dashboard.
+     *
+     * @return  object
+     *
+     * @since   5.0.0
+     */
+    public function getContentStats()
+    {
+        $db     = $this -> getDatabase();
+        $stats  = (object) array(
+            'articles'      => 0,
+            'published'     => 0,
+            'unpublished'   => 0,
+            'review'        => 0,
+            'featured'      => 0,
+            'categories'    => 0,
+            'tags'          => 0,
+            'fields'        => 0
+        );
+
+        try {
+            // Articles grouped by state (trashed ones are left out)
+            $query  = $db -> getQuery(true)
+                -> select(array($db -> quoteName('state'), 'COUNT(*) AS ' . $db -> quoteName('total')))
+                -> from($db -> quoteName('#__tz_portfolio_content'))
+                -> where($db -> quoteName('state') . ' <> -2')
+                -> group($db -> quoteName('state'));
+            $db -> setQuery($query);
+
+            foreach ((array) $db -> loadObjectList() as $row) {
+                $total  = (int) $row -> total;
+                $state  = (int) $row -> state;
+
+                $stats -> articles += $total;
+
+                if ($state === 1) {
+                    $stats -> published    = $total;
+                } elseif ($state === 0) {
+                    $stats -> unpublished  = $total;
+                } elseif ($state === 3 || $state === 4) {
+                    $stats -> review      += $total;
+                }
+            }
+
+            $query  = $db -> getQuery(true)
+                -> select('COUNT(*)')
+                -> from($db -> quoteName('#__tz_portfolio_content_featured_map', 'fp'))
+                -> join('INNER', $db -> quoteName('#__tz_portfolio_content', 'a'),
+                    $db -> quoteName('a.id') . ' = ' . $db -> quoteName('fp.content_id'))
+                -> where($db -> quoteName('a.state') . ' <> -2');
+            $db -> setQuery($query);
+            $stats -> featured  = (int) $db -> loadResult();
+
+            $extension  = 'com_tz_portfolio';
+            $query  = $db -> getQuery(true)
+                -> select('COUNT(*)')
+                -> from($db -> quoteName('#__tz_portfolio_categories'))
+                -> where($db -> quoteName('extension') . ' = :extension')
+                -> where($db -> quoteName('published') . ' IN (0, 1)')
+                -> bind(':extension', $extension);
+            $db -> setQuery($query);
+            $stats -> categories    = (int) $db -> loadResult();
+
+            $query  = $db -> getQuery(true)
+                -> select('COUNT(*)')
+                -> from($db -> quoteName('#__tz_portfolio_tags'))
+                -> where($db -> quoteName('published') . ' IN (0, 1)');
+            $db -> setQuery($query);
+            $stats -> tags  = (int) $db -> loadResult();
+
+            $query  = $db -> getQuery(true)
+                -> select('COUNT(*)')
+                -> from($db -> quoteName('#__tz_portfolio_fields'))
+                -> where($db -> quoteName('published') . ' IN (0, 1)');
+            $db -> setQuery($query);
+            $stats -> fields    = (int) $db -> loadResult();
+        } catch (\Exception $exception) {
+            // The dashboard still renders with zero counts
+        }
+
+        return $stats;
+    }
+
+    /**
+     * Get the latest articles for the dashboard.
+     *
+     * @param   int  $limit  Number of articles
+     *
+     * @return  array
+     *
+     * @since   5.0.0
+     */
+    public function getRecentArticles($limit = 5)
+    {
+        $db     = $this -> getDatabase();
+        $limit  = (int) $limit;
+
+        $query  = $db -> getQuery(true)
+            -> select($db -> quoteName(array('a.id', 'a.title', 'a.state', 'a.created', 'a.featured',
+                'a.checked_out')))
+            -> select($db -> quoteName('c.title', 'category_title'))
+            -> select($db -> quoteName('ua.name', 'author_name'))
+            -> from($db -> quoteName('#__tz_portfolio_content', 'a'))
+            -> join('LEFT', $db -> quoteName('#__tz_portfolio_content_category_map', 'm'),
+                $db -> quoteName('m.contentid') . ' = ' . $db -> quoteName('a.id')
+                . ' AND ' . $db -> quoteName('m.main') . ' = 1')
+            -> join('LEFT', $db -> quoteName('#__tz_portfolio_categories', 'c'),
+                $db -> quoteName('c.id') . ' = ' . $db -> quoteName('m.catid'))
+            -> join('LEFT', $db -> quoteName('#__users', 'ua'),
+                $db -> quoteName('ua.id') . ' = ' . $db -> quoteName('a.created_by'))
+            -> where($db -> quoteName('a.state') . ' <> -2')
+            -> order($db -> quoteName('a.created') . ' DESC')
+            -> order($db -> quoteName('a.id') . ' DESC');
+
+        try {
+            $db -> setQuery($query, 0, $limit);
+
+            return $db -> loadObjectList() ?: array();
+        } catch (\Exception $exception) {
+            return array();
+        }
+    }
+
+    /**
      * Get licence
      * */
     public function getLicense(){

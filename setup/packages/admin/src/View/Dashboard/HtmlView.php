@@ -33,6 +33,8 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
+use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\AddonsHelper;
+use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\StylesHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\TZ_PortfolioHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\ToolbarHelper as TZ_PortfolioToolbarHelper;
 
@@ -56,6 +58,18 @@ class HtmlView extends BaseHtmlView {
     /* @since 5.0.0 */
     protected $hasPlusData  = false;
 
+    /* @since 5.0.0 */
+    protected $stats;
+
+    /* @since 5.0.0 */
+    protected $recentArticles   = array();
+
+    /* @since 5.0.0 */
+    protected $addonsInstalled  = 0;
+
+    /* @since 5.0.0 */
+    protected $stylesInstalled  = 0;
+
     /**
      * Display the view.
      */
@@ -73,6 +87,19 @@ class HtmlView extends BaseHtmlView {
         }
 
         $this -> license    = $this -> get('License');
+
+        $user   = $this -> getCurrentUser();
+
+        $this -> stats  = $this -> get('ContentStats');
+
+        if ($user -> authorise('core.manage.article', 'com_tz_portfolio')) {
+            $this -> recentArticles = $this -> getModel() -> getRecentArticles(5);
+        }
+
+        $this -> addonsInstalled    = (int) AddonsHelper::getTotal();
+        $this -> stylesInstalled    = (int) StylesHelper::getTotal();
+
+        $this -> document -> getWebAssetManager() -> useStyle('com_tz_portfolio.dashboard');
 
         // We don't need toolbar in the modal window.
         if ($this -> getLayout() !== 'modal') {

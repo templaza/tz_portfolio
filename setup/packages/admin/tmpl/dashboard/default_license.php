@@ -62,38 +62,38 @@ $wa -> addInlineScript('
     })(jQuery, Joomla);');
 ?>
 <?php if($license = $this -> license){ ?>
-<div class="tp-widget tp-license<?php echo $this -> license?' tp-pro':''; ?>">
-    <h4 class="title text-uppercase"><?php echo Text::_('COM_TZ_PORTFOLIO_LICENSE_INFO'); ?></h4>
-    <ul class="inside">
-        <li class="text-success"><b><?php echo Text::sprintf('COM_TZ_PORTFOLIO_IS_VERSION', Text::_('COM_TZ_PORTFOLIO_PRO')); ?></b></li>
-        <li>
-            <div class="name"><?php echo Text::_('JGLOBAL_TITLE'); ?>:</div>
-            <div class="value"><?php echo $license -> title; ?></div>
-        </li>
-        <li>
-            <div class="name"><?php echo Text::_('COM_TZ_PORTFOLIO_LICENSE'); ?>:</div>
-            <div class="value"><?php echo $license -> reference; ?></div></li>
-        <li>
-            <div class="name"><?php echo Text::_('COM_TZ_PORTFOLIO_DATE_EXPIRY'); ?>:</div>
-            <div class="value"><?php echo $license -> expire; ?><?php
+<section class="tpd-card tp-license tp-pro">
+    <header class="tpd-card__header">
+        <h3 class="tpd-card__title"><?php echo Text::_('COM_TZ_PORTFOLIO_LICENSE_INFO'); ?></h3>
+        <span class="tpd-badge tpd-badge--success"><?php echo Text::_('COM_TZ_PORTFOLIO_PRO'); ?></span>
+    </header>
+    <dl class="tpd-license">
+        <div>
+            <dt><?php echo Text::_('JGLOBAL_TITLE'); ?></dt>
+            <dd><?php echo htmlspecialchars((string) $license -> title, ENT_COMPAT, 'UTF-8'); ?></dd>
+        </div>
+        <div>
+            <dt><?php echo Text::_('COM_TZ_PORTFOLIO_LICENSE'); ?></dt>
+            <dd><?php echo htmlspecialchars((string) $license -> reference, ENT_COMPAT, 'UTF-8'); ?></dd>
+        </div>
+        <div>
+            <dt><?php echo Text::_('COM_TZ_PORTFOLIO_DATE_EXPIRY'); ?></dt>
+            <dd><?php echo htmlspecialchars((string) $license -> expire, ENT_COMPAT, 'UTF-8'); ?><?php
                 if($license -> isExpired){
-                    ?><span class="expired text-danger"><i class="icon-warning"></i><?php
-                    echo Text::_('COM_TZ_PORTFOLIO_EXPIRED'); ?></span><?php
-                } ?>
-            </div>
-        </li>
-        <li>
-            <div class="name"><?php echo Text::_('COM_TZ_PORTFOLIO_SUPPORT_VALID'); ?>:</div>
-            <div class="value"><?php echo $license -> support_expire; ?><?php
+                    ?> <span class="tpd-badge tpd-badge--danger"><?php echo Text::_('COM_TZ_PORTFOLIO_EXPIRED'); ?></span><?php
+                } ?></dd>
+        </div>
+        <div>
+            <dt><?php echo Text::_('COM_TZ_PORTFOLIO_SUPPORT_VALID'); ?></dt>
+            <dd><?php echo htmlspecialchars((string) $license -> support_expire, ENT_COMPAT, 'UTF-8'); ?><?php
                 if($license -> isSupportExpired){
-                ?><span class="expired text-danger"><i class="icon-warning"></i><?php
-                    echo Text::_('COM_TZ_PORTFOLIO_EXPIRED'); ?></span><?php
-                } ?>
-            </div>
-        </li>
-        <li class="actions">
-            <a href="javascript:" class="btn btn-danger btn-large" data-tp-license-delete><i class="tps tp-times"></i> <?php echo Text::_('JACTION_DELETE'); ?></a>
-        </li>
-    </ul>
-</div>
+                    ?> <span class="tpd-badge tpd-badge--danger"><?php echo Text::_('COM_TZ_PORTFOLIO_EXPIRED'); ?></span><?php
+                } ?></dd>
+        </div>
+    </dl>
+    <div class="tpd-card__footer">
+        <button type="button" class="btn btn-outline-danger btn-sm" data-tp-license-delete><span class="fa-solid fa-trash" aria-hidden="true"></span> <?php
+            echo Text::_('JACTION_DELETE'); ?></button>
+    </div>
+</section>
 <?php } ?>
