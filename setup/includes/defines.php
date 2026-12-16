@@ -26,7 +26,6 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
-use Joomla\CMS\Component\ComponentHelper;
 
 $input  = Factory::getApplication() -> input;
 $path = dirname(dirname(__FILE__));
@@ -50,17 +49,8 @@ if(!defined('COM_TZ_PORTFOLIO_SETUP_PACKAGES')) {
 if(!defined('COM_TZ_PORTFOLIO_SETUP_CONFIG')) {
     define('COM_TZ_PORTFOLIO_SETUP_CONFIG', $path . '/config');
 }
-if(!defined('COM_TZ_PORTFOLIO_SETUP_LICENCE_PATH')) {
-    define('COM_TZ_PORTFOLIO_SETUP_LICENCE_PATH', JPATH_ADMINISTRATOR.'/components/com_tz_portfolio/includes');
-}
 if(!defined('COM_TZ_PORTFOLIO_SETUP_TMP')) {
     define('COM_TZ_PORTFOLIO_SETUP_TMP', $path . '/tmp');
-}
-if(!defined('COM_TZ_PORTFOLIO_SETUP_VERIFY')) {
-    define('COM_TZ_PORTFOLIO_SETUP_VERIFY', 'https://tzportfolio.com/download.html?task=license.verify');
-}
-if(!defined('COM_TZ_PORTFOLIO_SETUP_ACTIVE')) {
-    define('COM_TZ_PORTFOLIO_SETUP_ACTIVE', 'https://tzportfolio.com/download.html?task=license.active');
 }
 
 
@@ -79,11 +69,6 @@ if(!defined('COM_TZ_PORTFOLIO_SETUP_PACKAGE')) {
 }
 
 $configXMLFile  = JPATH_ADMINISTRATOR.'/components/com_tz_portfolio/config.xml';
-
-if(!defined('COM_TZ_PORTFOLIO_SETUP_TOKEN_KEY')) {
-    $params = ComponentHelper::getParams('com_tz_portfolio');
-    define('COM_TZ_PORTFOLIO_SETUP_TOKEN_KEY', $input -> get('token_key')?$input -> get('token_key'):$params->get('token_key', ''));
-}
 
 // Add-ons that are part of the core package: the setup wizard always installs
 // them and marks them protected, so they cannot be uninstalled.
