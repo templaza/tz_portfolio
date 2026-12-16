@@ -108,7 +108,7 @@ Bug reports, ideas and pull requests are welcome.
 - Found a security issue? Please do not open a public issue. Follow the [Security Policy](SECURITY.md) instead.
 - Ask questions and share your work in [Discussions](https://github.com/templaza/tz_portfolio/discussions).
 - For pull requests, base your branch on `main`, keep one topic per pull request, and make sure CI passes.
-- Help translate TZ Portfolio on [Transifex](https://www.transifex.com/templaza-com/tz-portfolio).
+- Chat with the team and other users on [Discord](https://discord.gg/j7gNY7d5kv).
 
 ## Changelog
 

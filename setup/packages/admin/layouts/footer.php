@@ -49,7 +49,7 @@ $date   = Factory::getDate();
                     <ul class="tpLinks inline unstyled list-unstyled">
                         <li class="list-inline-item"><a href="<?php echo $xml -> guideUrl; ?>" target="_blank"><i class="fas fa-book"></i> <?php echo Text::_('COM_TZ_PORTFOLIO_GUIDE'); ?></a></li>
                         <li class="list-inline-item"><a href="<?php echo $xml -> forumUrl; ?>" target="_blank"><i class="fas fa-comment"></i> <?php echo Text::_('COM_TZ_PORTFOLIO_FORUM'); ?></a></li>
-                        <li class="list-inline-item"><a href="<?php echo $xml -> transifexUrl; ?>" target="_blank"><span class="fas fa-language"></span> <?php echo Text::_('COM_TZ_PORTFOLIO_FIND_HELP_TRANSLATE'); ?></a></li>
+                        <li class="list-inline-item"><a href="<?php echo $xml -> discordUrl; ?>" target="_blank" rel="noopener"><span class="fab fa-discord"></span> <?php echo Text::_('COM_TZ_PORTFOLIO_CHAT_ON_DISCORD'); ?></a></li>
                         <li class="list-inline-item"><a href="<?php echo $xml -> jedUrl; ?>" target="_blank"><span class="fab fa-joomla"></span> <?php echo Text::_('COM_TZ_PORTFOLIO_RATE_ON_JED'); ?></a></li>
                     </ul>
                 </div>
