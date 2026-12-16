@@ -344,28 +344,28 @@
 .tp-item-page #tp-portfolio-template-fulltext p {
   margin-bottom: 0;
 }
-.tp-item-page .tpp-item-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header, [class*=tz-]),
-.tp-item-page #tp-portfolio-template-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header, [class*=tz-]) {
+.tp-item-page .tpp-item-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header),
+.tp-item-page #tp-portfolio-template-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header) {
   margin: 2em 0 0 !important;
   color: var(--tp-heading);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.015em;
 }
-.tp-item-page .tpp-item-fulltext h2:not(.accordion-header, [class*=tz-]),
-.tp-item-page #tp-portfolio-template-fulltext h2:not(.accordion-header, [class*=tz-]) {
+.tp-item-page .tpp-item-fulltext h2:not(.accordion-header),
+.tp-item-page #tp-portfolio-template-fulltext h2:not(.accordion-header) {
   font-size: 1.75rem;
 }
-.tp-item-page .tpp-item-fulltext h3:not(.accordion-header, [class*=tz-]),
-.tp-item-page #tp-portfolio-template-fulltext h3:not(.accordion-header, [class*=tz-]) {
+.tp-item-page .tpp-item-fulltext h3:not(.accordion-header),
+.tp-item-page #tp-portfolio-template-fulltext h3:not(.accordion-header) {
   font-size: 1.4375rem;
 }
-.tp-item-page .tpp-item-fulltext h4:not(.accordion-header, [class*=tz-]),
-.tp-item-page #tp-portfolio-template-fulltext h4:not(.accordion-header, [class*=tz-]) {
+.tp-item-page .tpp-item-fulltext h4:not(.accordion-header),
+.tp-item-page #tp-portfolio-template-fulltext h4:not(.accordion-header) {
   font-size: 1.1875rem;
 }
-.tp-item-page .tpp-item-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header, [class*=tz-]) + *,
-.tp-item-page #tp-portfolio-template-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header, [class*=tz-]) + * {
+.tp-item-page .tpp-item-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header) + *,
+.tp-item-page #tp-portfolio-template-fulltext :is(h2, h3, h4, h5, h6):not(.accordion-header) + * {
   margin-top: 0.6em;
 }
 .tp-item-page .tpp-item-fulltext blockquote,
