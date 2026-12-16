@@ -200,8 +200,11 @@ abstract class RouteHelper
                 $id_link .= '&amp;month='.$month;
             }
         }
-        $link   = 'index.php?option=com_tz_portfolio&amp;view='.$view.$id_link.'&amp;char='
-            .mb_strtolower(trim($character)).($active?'&amp;Itemid='.$active -> id:'');
+        // An empty character gives the link without the letter filter (show all).
+        $character  = mb_strtolower(trim((string) $character));
+        $link   = 'index.php?option=com_tz_portfolio&amp;view='.$view.$id_link
+            .($character !== '' ? '&amp;char='.$character : '')
+            .($active?'&amp;Itemid='.$active -> id:'');
         return $link;
     }
 

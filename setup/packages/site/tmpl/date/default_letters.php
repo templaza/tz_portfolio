@@ -20,6 +20,7 @@
 //no direct access
 defined('_JEXEC') or die();
 
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\RouteHelper;
 
@@ -45,12 +46,18 @@ $params = &$this -> params;
         }
 
         $url    = '#';
-        if($availLetter[$i] != false && $this -> char != $letter ){
+        $pressed    = '';
+        if($this -> char == $letter){
+            // Clicking the active letter again removes the letter filter.
+            $url        = Route::_(RouteHelper::getLetterRoute('portfolio', ''));
+            $pressed    = ' aria-pressed="true" title="'
+                .htmlspecialchars(Text::_('COM_TZ_PORTFOLIO_LETTER_CLEAR'), ENT_QUOTES, 'UTF-8').'"';
+        }elseif($availLetter[$i] != false){
             $url    = Route::_(RouteHelper::getLetterRoute('portfolio',$letter));
         }
         ?>
         <li<?php echo $activeClass;?>>
-            <a href="<?php echo $url; ?>" class="<?php echo $linkClass;?>">
+            <a href="<?php echo $url; ?>" class="<?php echo $linkClass;?>"<?php echo $pressed;?>>
                 <?php echo mb_strtoupper(trim($letter));?>
             </a>
         </li>
