@@ -259,11 +259,12 @@
       }
     }
 
-    ul, ol {
+    // Lists of add-ons (tz-* classes) keep their own spacing
+    :is(ul, ol):not([class*="tz-"]) {
       margin-bottom: 0;
       padding-left: 1.4em;
     }
-    li + li {
+    li:not([class*="tz-"]) + li {
       margin-top: .4em;
     }
     ul li::marker {
@@ -303,12 +304,13 @@
     th {
       color: var(--tp-heading);
     }
-    a {
+    // Links written in the editor; buttons and add-on links (tz-* classes) keep their own styles
+    a:not(.btn, [class*="tz-"]) {
       text-decoration: underline;
       text-decoration-color: rgba(37, 99, 235, .35);
       text-underline-offset: 3px;
     }
-    a:hover {
+    a:not(.btn, [class*="tz-"]):hover {
       text-decoration-color: currentColor;
     }
   }

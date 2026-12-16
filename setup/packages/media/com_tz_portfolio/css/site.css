@@ -386,14 +386,13 @@
 .tp-item-page #tp-portfolio-template-fulltext blockquote p {
   margin: 0;
 }
-.tp-item-page .tpp-item-fulltext ul, .tp-item-page .tpp-item-fulltext ol,
-.tp-item-page #tp-portfolio-template-fulltext ul,
-.tp-item-page #tp-portfolio-template-fulltext ol {
+.tp-item-page .tpp-item-fulltext :is(ul, ol):not([class*=tz-]),
+.tp-item-page #tp-portfolio-template-fulltext :is(ul, ol):not([class*=tz-]) {
   margin-bottom: 0;
   padding-left: 1.4em;
 }
-.tp-item-page .tpp-item-fulltext li + li,
-.tp-item-page #tp-portfolio-template-fulltext li + li {
+.tp-item-page .tpp-item-fulltext li:not([class*=tz-]) + li,
+.tp-item-page #tp-portfolio-template-fulltext li:not([class*=tz-]) + li {
   margin-top: 0.4em;
 }
 .tp-item-page .tpp-item-fulltext ul li::marker,
@@ -441,14 +440,14 @@
 .tp-item-page #tp-portfolio-template-fulltext th {
   color: var(--tp-heading);
 }
-.tp-item-page .tpp-item-fulltext a,
-.tp-item-page #tp-portfolio-template-fulltext a {
+.tp-item-page .tpp-item-fulltext a:not(.btn, [class*=tz-]),
+.tp-item-page #tp-portfolio-template-fulltext a:not(.btn, [class*=tz-]) {
   text-decoration: underline;
   text-decoration-color: rgba(37, 99, 235, 0.35);
   text-underline-offset: 3px;
 }
-.tp-item-page .tpp-item-fulltext a:hover,
-.tp-item-page #tp-portfolio-template-fulltext a:hover {
+.tp-item-page .tpp-item-fulltext a:not(.btn, [class*=tz-]):hover,
+.tp-item-page #tp-portfolio-template-fulltext a:not(.btn, [class*=tz-]):hover {
   text-decoration-color: currentColor;
 }
 .tp-item-page .tpPortfolioLink {
