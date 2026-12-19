@@ -214,10 +214,6 @@ class DashboardModel extends ListModel
         $cache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)
             ->createCacheController('', $options);
 
-        if($cacheData = $cache -> get('feedblog')){
-            return $cacheData;
-        }
-
         $comp   = $this -> getState('component');
         $file   = Path::clean(COM_TZ_PORTFOLIO_ADMIN_PATH.'/'.$comp.'.xml');
 
@@ -227,11 +223,19 @@ class DashboardModel extends ListModel
 
         $xml    = simplexml_load_file($file);
 
-        if($xml->feedBlogUrl){
-            $rssurl = $xml -> feedBlogUrl;
+        if($xml && $xml->feedBlogUrl){
+            $rssurl = trim((string) $xml -> feedBlogUrl);
+
+            // Key the cache by the feed URL so a changed URL never serves an old cached feed.
+            $cacheId    = 'feedblog_'.md5($rssurl);
+
+            if($cacheData = $cache -> get($cacheId)){
+                return $cacheData;
+            }
+
             $rss    = new FeedFactory();
             if($feeds = $rss->getFeed($rssurl)) {
-                $cache -> store($feeds, 'feedblog');
+                $cache -> store($feeds, $cacheId);
                 return $feeds;
             }
         }
