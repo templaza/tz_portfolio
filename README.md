@@ -16,6 +16,11 @@ Demo: http://demo.tzportfolio.com/
 
 *** Changelog ***
 
+December 19th 2026 - 2.7.5
+
+    - Security: fix unauthenticated SQL injection in the portfolio and search views (CVE-2026-146801).
+      The shownIds request values and the keys of the fields request array are now cast to integers.
+
 May 09th 2025 - 2.7.3
 
     - Fix issue load SCSS library in Template Library
