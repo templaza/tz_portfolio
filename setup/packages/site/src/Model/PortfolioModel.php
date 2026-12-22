@@ -42,6 +42,7 @@ use TemPlaza\Component\TZ_Portfolio\Site\Helper\ArticleHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\CategoriesHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\ExtraFieldsFrontHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\QueryHelper;
+use TemPlaza\Component\TZ_Portfolio\Site\Helper\SearchHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\RouteHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\TagHelper;
 
@@ -264,12 +265,7 @@ class PortfolioModel extends ListModel
 
         // Filter by word from filter module
         if ($searchWord = $this->getState('filter.searchword')) {
-            $searchWord = $db->quote('%' . $db->escape($searchWord, true) . '%', true);
-            if($params -> get('search_from_intro', 1)) {
-                $query->where('(c.title LIKE ' . $searchWord . ' OR c.introtext LIKE ' . $searchWord . ')');
-            }else{
-                $query->where('c.title LIKE ' . $searchWord);
-            }
+            SearchHelper::filterByKeyword($query, $searchWord, $params);
         }
 
         // Filter by extrafields from filter module

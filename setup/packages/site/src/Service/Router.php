@@ -32,6 +32,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Registry\Registry;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Helper\AddonHelper;
+use TemPlaza\Component\TZ_Portfolio\Site\Helper\RouteHelper;
 
 defined('_JEXEC') or die;
 
@@ -79,6 +80,32 @@ class Router extends RouterView
         }
         return false;
     }
+
+    /**
+     * Gives an article link without a menu item, such as a result of Smart Search,
+     * the menu item that the links of TZ Portfolio use for the article.
+     *
+     * @param   array  $query  An array of URL arguments
+     *
+     * @return  array
+     */
+    public function preprocess($query)
+    {
+        $query  = parent::preprocess($query);
+
+        if(empty($query['Itemid']) && isset($query['view']) && $query['view'] == 'article'
+            && !empty($query['id']) && !empty($query['catid'])){
+            parse_str((string) parse_url(RouteHelper::getArticleRoute($query['id'], $query['catid'],
+                $query['lang'] ?? 0), PHP_URL_QUERY), $route);
+
+            if(!empty($route['Itemid'])){
+                $query['Itemid']    = (int) $route['Itemid'];
+            }
+        }
+
+        return $query;
+    }
+
     public function build(&$query)
     {
         $params		= ComponentHelper::getParams('com_tz_portfolio');

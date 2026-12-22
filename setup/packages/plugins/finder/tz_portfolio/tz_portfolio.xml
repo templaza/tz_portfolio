@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="finder" method="upgrade">
+    <name>plg_finder_tz_portfolio</name>
+    <author>TZ Portfolio</author>
+    <creationDate>December 22nd 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_FINDER_TZ_PORTFOLIO_XML_DESCRIPTION</description>
+
+    <namespace path="src">TemPlaza\Component\TZ_Portfolio\Plugin\Finder\TZ_Portfolio</namespace>
+
+    <files>
+        <folder plugin="tz_portfolio">services</folder>
+        <folder>src</folder>
+        <filename>index.html</filename>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/plg_finder_tz_portfolio.ini</language>
+        <language tag="en-GB">en-GB/plg_finder_tz_portfolio.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic" addfieldprefix="Joomla\Component\Finder\Administrator\Field">
+                <field name="index_fields" type="radio"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1" filter="integer"
+                       label="PLG_FINDER_TZ_PORTFOLIO_INDEX_FIELDS_LABEL"
+                       description="PLG_FINDER_TZ_PORTFOLIO_INDEX_FIELDS_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="search_archived" type="radio"
+                       layout="joomla.form.field.radio.switcher"
+                       default="1" filter="integer"
+                       label="PLG_FINDER_TZ_PORTFOLIO_SEARCH_ARCHIVED_LABEL"
+                       description="PLG_FINDER_TZ_PORTFOLIO_SEARCH_ARCHIVED_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="taxonomies" type="taxonomytypes"
+                       default="type,category,tag,fields,language,author"
+                       multiple="true"
+                       label="PLG_FINDER_TZ_PORTFOLIO_TAXONOMIES_LABEL"
+                       description="PLG_FINDER_TZ_PORTFOLIO_TAXONOMIES_DESC">
+                    <option value="type">PLG_FINDER_TZ_PORTFOLIO_TAXONOMIES_TYPE</option>
+                    <option value="category">JCATEGORY</option>
+                    <option value="tag">JTAG</option>
+                    <option value="fields">PLG_FINDER_TZ_PORTFOLIO_TAXONOMIES_FIELDS</option>
+                    <option value="author">JAUTHOR</option>
+                    <option value="language">JFIELD_LANGUAGE_LABEL</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

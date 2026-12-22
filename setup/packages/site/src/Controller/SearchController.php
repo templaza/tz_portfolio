@@ -42,16 +42,8 @@ class SearchController extends BaseController
         // Slashes cause errors, <> get stripped anyway later on. # causes problems.
         $badchars = array('#', '>', '<', '\\');
         if($searchword = trim(str_replace($badchars, '', $this->input->getString('searchword', null, 'post')))){
-            // If searchword enclosed in double quotes, strip quotes and do exact match
-            if (substr($searchword, 0, 1) == '"' && substr($searchword, -1) == '"')
-            {
-                $post['searchword'] = substr($searchword, 1, -1);
-                $this->input->set('searchphrase', 'exact');
-            }
-            else
-            {
-                $post['searchword'] = $searchword;
-            }
+            // Words in double quotes are searched as one phrase, so the quotes stay in the keyword
+            $post['searchword'] = $searchword;
         }
 
         $data	= $this -> input -> getArray();
@@ -66,31 +58,24 @@ class SearchController extends BaseController
 
         // Set Itemid id for links from menu
 
-        $uri    = Uri::getInstance();
         $app    = Factory::getApplication();
         $menu   = $app->getMenu();
         $item   = $menu->getItem($post['Itemid']);
 
-        $uri->setQuery($post);
-        $uri->setVar('option', 'com_tz_portfolio');
+        // Without a menu item of TZ Portfolio, or with one that has no results, look for a search page
+        $view   = $item && $item -> component == 'com_tz_portfolio' && isset($item -> query['view'])
+            ? $item -> query['view'] : '';
 
-        if($item -> query['view'] == 'portfolio'){
-            $uri -> setVar('view', 'portfolio');
-        }else{
-            $uri -> setVar('view', 'search');
-        }
-
-        // The requested Item is not a search page so we need to find one
-        if ($item->component != 'com_tz_portfolio' || ($item -> component == 'com_tz_portfolio'
-                && $item->query['view'] != 'search' && $item->query['view'] != 'portfolio'))
+        if($view != 'search' && $view != 'portfolio')
         {
-            // Get item based on component, not link. link is not reliable.
-            $item = $menu->getItems('component', 'com_tz_portfolio', true);
+            $view   = 'search';
 
-            // If we found a search page, use that.
-            if (!empty($item))
-            {
-                $post['Itemid'] = $item->id;
+            // Get item based on component, not link. link is not reliable.
+            foreach($menu -> getItems('component', 'com_tz_portfolio') as $menuItem){
+                if(isset($menuItem -> query['view']) && $menuItem -> query['view'] == 'search'){
+                    $post['Itemid'] = $menuItem -> id;
+                    break;
+                }
             }
         }
 
@@ -109,11 +94,7 @@ class SearchController extends BaseController
         $uri = Uri::getInstance();
         $uri->setQuery($post);
         $uri->setVar('option', 'com_tz_portfolio');
-        if($item->query['view'] == 'portfolio') {
-            $uri->setVar('view', 'portfolio');
-        }else{
-            $uri->setVar('view', 'search');
-        }
+        $uri->setVar('view', $view);
 
         $this->setRedirect(Route::_('index.php' . $uri->toString(array('query', 'fragment')), false));
     }
