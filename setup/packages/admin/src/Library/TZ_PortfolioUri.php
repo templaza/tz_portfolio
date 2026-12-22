@@ -33,7 +33,7 @@ class TZ_PortfolioUri extends Uri {
 
     public static function base($pathonly = false,$admin=false)
     {
-        $base       = parent::base($pathonly);
+        $base       = Uri::base($pathonly);
         if($pathonly){
             $base   .= '/'.self::$jsc_path;
         }else{
@@ -51,7 +51,7 @@ class TZ_PortfolioUri extends Uri {
                 $_path   = null;
             }
         }
-        $root   = parent::root($pathonly,$_path);
+        $root   = Uri::root($pathonly,$_path);
         $jsc_path   = self::$jsc_path;
         if($admin){
             $jsc_path   = 'administrator/'.self::$jsc_path;

@@ -493,7 +493,7 @@ class AddOn extends CMSPlugin implements
             // have no form of their own: the options of the layout they use (see ModuleHelper::getAddOnModuleLayout).
             if(!$modPath && !file_exists($mAddonBasePath) && strpos($module_name, 'mod_tz_portfolio_') === 0
                 && !in_array($module_name, array('mod_tz_portfolio_articles_archive', 'mod_tz_portfolio_categories',
-                    'mod_tz_portfolio_filter', 'mod_tz_portfolio_tags'))){
+                    'mod_tz_portfolio_filter', 'mod_tz_portfolio_map', 'mod_tz_portfolio_tags', 'mod_tz_portfolio_testimonials'))){
                 $modPath = Path::find($tplFolders, 'mod_tz_portfolio.xml');
             }
 
