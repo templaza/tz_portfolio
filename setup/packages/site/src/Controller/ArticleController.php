@@ -144,7 +144,8 @@ class ArticleController extends FormController
             return true;
         }
 
-        return false;
+        // Someone who may approve can open a record that is a draft or waits for approval.
+        return $record->state == 3 || $record->state == 4;
     }
 
     /**

@@ -34,6 +34,7 @@ use Joomla\CMS\Log\Log;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\Response\JsonResponse;
+use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\AddonsHelper;
 
@@ -42,6 +43,10 @@ class LicenseController extends BaseController
 
     public function verify()
     {
+        if (($denied = $this -> denied()) !== null) {
+            return $this -> output($denied);
+        }
+
         $params = ComponentHelper::getParams('com_tz_portfolio');
 
         $key    = $params -> get('token_key');
@@ -73,7 +78,7 @@ class LicenseController extends BaseController
         ?>
         <select name="license" data-source-license>
             <?php foreach ($response->licenses as $license) { ?>
-                <option value="<?php echo $license->lic;?>"><?php echo $license->lic; ?></option>
+                <option value="<?php echo htmlspecialchars((string) $license->lic, ENT_QUOTES, 'UTF-8');?>"><?php echo htmlspecialchars((string) $license->lic, ENT_QUOTES, 'UTF-8'); ?></option>
             <?php } ?>
         </select>
         <?php
@@ -85,6 +90,10 @@ class LicenseController extends BaseController
     }
 
     public function activePro(){
+        if (($denied = $this -> denied()) !== null) {
+            return $this -> output($denied);
+        }
+
         $uri        = Uri::getInstance();
         $license    = $this -> input -> get('license');
         $lang       = Factory::getApplication('administrator') -> getLanguage();
@@ -140,6 +149,32 @@ class LicenseController extends BaseController
         return false;
     }
 
+    /**
+     * The license tasks change the license of the site: they need a valid form token,
+     * sent by POST, and the right to configure the component.
+     *
+     * @return  \stdClass|null  The answer for a refused request, null when the request is allowed
+     */
+    protected function denied()
+    {
+        $result = new \stdClass();
+        $result -> state    = 400;
+        $result -> success  = false;
+        $result -> type     = 'error';
+
+        if (!Session::checkToken('post')) {
+            $result -> message  = Text::_('JINVALID_TOKEN_NOTICE');
+            return $result;
+        }
+
+        if (!Factory::getApplication() -> getIdentity() -> authorise('core.admin', 'com_tz_portfolio')) {
+            $result -> message  = Text::_('JERROR_ALERTNOAUTHOR');
+            return $result;
+        }
+
+        return null;
+    }
+
     public function verifyLicense($key){
         $post       = array('key' => $key, 'produce' => 'tz_portfolio', 'domain' => Uri::getInstance(Uri::root())->getHost());
         try{
@@ -156,6 +191,10 @@ class LicenseController extends BaseController
     }
 
     public function deleteLicense(){
+        if (($denied = $this -> denied()) !== null) {
+            return $this -> output($denied);
+        }
+
 
         $result = new \stdClass();
         $file   = COM_TZ_PORTFOLIO_ADMIN_PATH.'/includes/license.php';
