@@ -37,6 +37,7 @@ use Joomla\CMS\MVC\Model\ListModel;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\CategoriesHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\ExtraFieldsFrontHelper;
 use TemPlaza\Component\TZ_Portfolio\Site\Helper\QueryHelper;
+use TemPlaza\Component\TZ_Portfolio\Site\Helper\SearchHelper;
 
 class SearchModel extends ListModel
 {
@@ -208,12 +209,7 @@ class SearchModel extends ListModel
 
             // Filter by word
             if ($searchWord = $this->getState('filter.searchword')) {
-                $searchWord = $db->quote('%' . $db->escape($searchWord, true) . '%', true);
-                if($params -> get('search_from_intro', 1)) {
-                    $query->where('(c.title LIKE ' . $searchWord . ' OR c.introtext LIKE ' . $searchWord . ')');
-                }else{
-                    $query->where('c.title LIKE ' . $searchWord);
-                }
+                SearchHelper::filterByKeyword($query, $searchWord, $params);
             }
 
             // Filter by extrafields

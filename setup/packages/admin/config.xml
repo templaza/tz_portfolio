@@ -614,6 +614,25 @@
               label="COM_TZ_PORTFOLIO_FIELDSET_SEARCH_LABEL"
               description="COM_TZ_PORTFOLIO_FIELDSET_SEARCH_DESC">
 
+        <field type="list" name="search_in"
+               multiple="true" layout="joomla.form.field.list-fancy-select"
+               hint="COM_TZ_PORTFOLIO_SEARCH_IN_ALL"
+               label="COM_TZ_PORTFOLIO_SEARCH_IN_LABEL"
+               description="COM_TZ_PORTFOLIO_SEARCH_IN_DESC">
+            <option value="title">JGLOBAL_TITLE</option>
+            <option value="content">COM_TZ_PORTFOLIO_SEARCH_IN_CONTENT</option>
+            <option value="fields">COM_TZ_PORTFOLIO_SEARCH_IN_FIELDS</option>
+            <option value="category">JCATEGORY</option>
+            <option value="tags">JTAG</option>
+        </field>
+        <field type="list" name="search_match" default="all"
+               label="COM_TZ_PORTFOLIO_SEARCH_MATCH_LABEL"
+               description="COM_TZ_PORTFOLIO_SEARCH_MATCH_DESC">
+            <option value="all">COM_TZ_PORTFOLIO_SEARCH_MATCH_ALL</option>
+            <option value="any">COM_TZ_PORTFOLIO_SEARCH_MATCH_ANY</option>
+            <option value="exact">COM_TZ_PORTFOLIO_SEARCH_MATCH_EXACT</option>
+        </field>
+        <field type="spacer" hr="true"/>
         <field name="show_search_intro" type="radio"
                layout="joomla.form.field.radio.switcher"
                class="switcher btn-group"

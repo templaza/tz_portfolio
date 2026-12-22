@@ -157,7 +157,7 @@ class HtmlView extends BaseHtmlView
             .($state -> get('filter.category_id')?'&id='.$state -> get('filter.category_id'):'')
             .(($uid = $state -> get('filter.userId'))?'&uid='.$uid:'')
             .(($tid = $state -> get('filter.tagId'))?'&tid='.$tid:'')
-            .(($searchword = $state -> get('filter.searchword'))?'&searchword='.$searchword:'');
+            .(($searchword = $state -> get('filter.searchword'))?'&searchword='.rawurlencode($searchword):'');
 
 //        if($active) {
 //            $this->ajaxLink .= '&amp;Itemid=' . $active->id;
