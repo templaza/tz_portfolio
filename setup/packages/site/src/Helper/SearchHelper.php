@@ -30,6 +30,7 @@ use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Registry\Registry;
 use Joomla\Utilities\ArrayHelper;
+use TemPlaza\Component\TZ_Portfolio\Administrator\Library\Common\ExtraFieldCommon;
 
 /**
  * Keyword search in articles: which places are searched, how the keyword is read,
@@ -177,7 +178,14 @@ class SearchHelper
 
         foreach(self::fields(self::viewLevels()) as $field){
             if(!$field -> options){
-                $textIds[]  = $field -> id;
+                // The add-on of the field knows where the text is in its value
+                $column = $field -> addon ? $field -> addon -> getSearchColumn('sf.value') : 'sf.value';
+
+                if($column === 'sf.value'){
+                    $textIds[]  = $field -> id;
+                }elseif($column !== ''){
+                    $conditions[]   = '(sf.fieldsid = ' . $field -> id . ' AND ' . $column . ' LIKE ' . $like . ')';
+                }
                 continue;
             }
 
@@ -207,7 +215,8 @@ class SearchHelper
      *
      * @param   integer[]  $levels  The access levels
      *
-     * @return  object[]  By id: id, title, advanced_search, options (value => text, empty for a free text field)
+     * @return  object[]  By id: id, title, advanced_search, options (value => text, empty for a free text field),
+     *                    addon (the object of the field, or null)
      */
     public static function fields(array $levels){
         $levels = array_unique(ArrayHelper::toInteger($levels));
@@ -226,7 +235,7 @@ class SearchHelper
 
         $db     = Factory::getContainer() -> get(DatabaseInterface::class);
         $query  = $db -> getQuery(true)
-            -> select('DISTINCT f.id, f.title, f.value, f.advanced_search, f.ordering')
+            -> select('DISTINCT f.*')
             -> from($db -> quoteName('#__tz_portfolio_fields', 'f'))
             -> join('INNER', $db -> quoteName('#__tz_portfolio_field_fieldgroup_map', 'fm') . ' ON fm.fieldsid = f.id')
             -> join('INNER', $db -> quoteName('#__tz_portfolio_fieldgroups', 'fg') . ' ON fg.id = fm.groupid')
@@ -244,11 +253,14 @@ class SearchHelper
         $fields = array();
 
         foreach((array) $db -> setQuery($query) -> loadObjectList() as $row){
+            $addon  = ExtraFieldsFrontHelper::getExtraField($row);
+
             $fields[(int) $row -> id]   = (object) array(
                 'id'                => (int) $row -> id,
                 'title'             => (string) $row -> title,
                 'advanced_search'   => (int) $row -> advanced_search,
                 'options'           => self::options($row -> value),
+                'addon'             => $addon instanceof ExtraFieldCommon ? $addon : null,
             );
         }
 
@@ -295,7 +307,8 @@ class SearchHelper
                     }
                 }
             }else{
-                $texts[]    = self::plainText($values[$id]);
+                $texts  = $field -> addon ? $field -> addon -> getSearchTexts($values[$id]) : null;
+                $texts  = $texts ?? array(self::plainText($values[$id]));
             }
 
             $texts  = array_values(array_filter(array_map('trim', $texts), 'strlen'));
