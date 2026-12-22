@@ -1273,6 +1273,31 @@ class ExtraFieldCommon implements BootableExtensionInterface,
         }
     }
 
+    /**
+     * The texts of a stored value for the keyword search and Smart Search. A field that does not
+     * store plain text returns what the visitor reads, or an empty array when there is nothing to find.
+     *
+     * @param   mixed  $value  The stored value
+     *
+     * @return  string[]|null  Null to use the stored value without markup
+     */
+    public function getSearchTexts($value)
+    {
+        return null;
+    }
+
+    /**
+     * The SQL expression that holds the text of a stored value, for the keyword search.
+     *
+     * @param   string  $column  The column of the stored value
+     *
+     * @return  string  Empty when the field has no text to find
+     */
+    public function getSearchColumn(string $column)
+    {
+        return $column;
+    }
+
     public function prepareForm(&$form, $data){
         $name       = $form -> getName();
         $path       = Path::clean(COM_TZ_PORTFOLIO_ADDON_PATH.'/'.$this -> group.'/'.$this -> type );
@@ -1334,4 +1359,4 @@ class ExtraFieldCommon implements BootableExtensionInterface,
         }
         $this -> value  = $value;
     }
-}
+}
