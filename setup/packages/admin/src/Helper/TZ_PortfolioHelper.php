@@ -144,7 +144,7 @@ class TZ_PortfolioHelper  extends ContentHelper{
         if(file_exists($file)){
             $license    = @file_get_contents($file);
             $license    = str_replace('<?php die("Access Denied"); ?>#x#', '', $license);
-            $license    = unserialize(trim($license));
+            $license    = unserialize(trim($license), ['allowed_classes' => false]);
 
             if(!empty($license)){
                 $license -> isExpired           = static::isLicenseExpired('expire', $license);

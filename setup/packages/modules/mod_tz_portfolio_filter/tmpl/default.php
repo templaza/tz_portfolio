@@ -109,7 +109,7 @@ $button_width   =   $params -> get('button_width', '') ? ' style="width:'. $para
                         <input type="search" name="searchword" id="mod_tz_portfolio_filter-searchword"
                                maxlength="<?php echo $maxlength; ?>"
                                class="form-control" placeholder="<?php echo $text;?>"
-                               value="<?php echo ($input->get('option') == 'com_tz_portfolio') ? $input->getString('searchword') : ''; ?>"/>
+                               value="<?php echo ($input->get('option') == 'com_tz_portfolio') ? htmlspecialchars((string) $input->getString('searchword'), ENT_QUOTES, 'UTF-8') : ''; ?>"/>
                     </div>
                 </div>
             </div>

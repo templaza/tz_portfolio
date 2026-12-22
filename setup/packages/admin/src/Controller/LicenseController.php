@@ -30,6 +30,7 @@ use Joomla\CMS\Factory;
 use Joomla\Filesystem\File;
 use Joomla\CMS\Http\HttpFactory;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Log\Log;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\CMS\Response\JsonResponse;
@@ -148,7 +149,7 @@ class LicenseController extends BaseController
                 }
             }
         }catch (\Exception $exception){
-            var_dump($exception); die();
+            Log::add($exception->getMessage(), Log::WARNING, 'jerror');
         }
 
         return false;

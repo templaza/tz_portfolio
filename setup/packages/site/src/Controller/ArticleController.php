@@ -242,14 +242,12 @@ class ArticleController extends FormController
     {
         $return = $this->input->get('return', null, 'base64');
 
-        if (empty($return)){
+        // Reject an empty or external return URL (open redirect protection).
+        if (empty($return) || !Uri::isInternal(base64_decode($return))) {
             return Uri::base();
-        }elseif($return && !Uri::isInternal(base64_decode($return))) {
-            return base64_decode($return);
         }
-        else {
-            return Route::_(base64_decode($return));
-        }
+
+        return Route::_(base64_decode($return));
     }
 
     /**
