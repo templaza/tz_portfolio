@@ -258,7 +258,7 @@ class Router extends RouterView
 
         // get a menu item based on Itemid or currently active
         $app            = Factory::getApplication();
-        $menu           = $app -> getMenu();
+        $menu           = $app -> getMenu('site');
         $params         = ComponentHelper::getParams('com_tz_portfolio');
         $advanced       = $params->get('sef_advanced_link', 0);
         $queryIdGiven   = isset($query['id'])?true:false;
@@ -653,7 +653,7 @@ class Router extends RouterView
 
         // get a menu item based on Itemid or currently active
         $app = Factory::getApplication();
-        $menu = $app->getMenu();
+        $menu = $app->getMenu('site');
         $params = ComponentHelper::getParams('com_tz_portfolio');
         $advanced = $params->get('sef_advanced_link', 0);
 
@@ -1075,7 +1075,7 @@ class Router extends RouterView
         //Get the active menu item.
         $db             = Factory::getContainer()->get(DatabaseInterface::class);
         $app            = Factory::getApplication();
-        $menu           = $app->getMenu();
+        $menu           = $app->getMenu('site');
         $item           = $menu->getActive();
         $params         = ComponentHelper::getParams('com_tz_portfolio');
         $advanced       = $params->get('sef_advanced_link', 0);
@@ -1407,7 +1407,7 @@ class Router extends RouterView
 
         //Get the active menu item.
         $app = Factory::getApplication();
-        $menu = $app->getMenu();
+        $menu = $app->getMenu('site');
         $item = $menu->getActive();
         $params = ComponentHelper::getParams('com_tz_portfolio');
         $advanced = $params->get('sef_advanced_link', 0);

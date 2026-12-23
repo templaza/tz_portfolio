@@ -72,6 +72,7 @@
     <plugins>
         <plugin plugin="tz_portfolio" group="system" />
         <plugin plugin="tz_portfolio" group="finder" />
+        <plugin plugin="tz_portfolio" group="webservices" />
     </plugins>
 
     <dashboards>

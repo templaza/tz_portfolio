@@ -106,13 +106,13 @@ class ArticleController extends FormController
         }
 
         if(COM_TZ_PORTFOLIO_EDITION == 'free'){
-            // Check total articles is less 50 (only use for free version)
+            // Check total articles is less than the limit (only use for free version)
             $model = $this -> getModel('articles');
             if(!$model){
                 $allow  = false;
             }
 
-            $maxArticles    = 50;
+            $maxArticles    = COM_TZ_PORTFOLIO_FREE_ARTICLES;
             $total          = $model->getTotal();
 
             if($total >= $maxArticles){

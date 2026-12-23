@@ -773,6 +773,15 @@ class AddOn extends CMSPlugin implements
     // Upload image and store data (from image form) in add or edit of portfolio's article view
     public function onContentAfterSave($context, $data, $isnew){
         if($context == 'com_tz_portfolio.article' || $context == 'com_tz_portfolio.form') {
+            // A request of the web services holds only what changes: without data for this add-on, what is stored stays
+            if(Factory::getApplication() -> isClient('api') && !isset($this -> _myFormDataBeforeSave[$this -> _type][$this -> _name])){
+                $form   = Factory::getApplication() -> getInput() -> get('jform', array(), 'array');
+
+                if($this -> _type != 'mediatype' || !isset($form['media'][$this -> _name])){
+                    return;
+                }
+            }
+
             if($model  = $this -> getModel()) {
                 if(method_exists($model,'save')) {
                     if(isset($this -> _myFormDataBeforeSave) && !empty($this -> _myFormDataBeforeSave) && isset($this -> _myFormDataBeforeSave[$this -> _type][$this -> _name])){

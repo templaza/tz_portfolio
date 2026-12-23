@@ -42,7 +42,7 @@ class ArticleTable extends Table
 {
     public $catid  = null;
     protected $m_catid  = null;
-    protected $hits = 0;
+    public $hits = 0;
 //    protected $_state = null;
 
     /**

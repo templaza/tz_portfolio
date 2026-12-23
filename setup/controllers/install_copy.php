@@ -61,12 +61,6 @@ class TZ_PortfolioSetupControllerInstall_Copy extends TZ_PortfolioSetupControlle
             }
         }
 
-        // Look for files in this path
-        $files = Folder::files( $path , '.' , false , true );
-
-        // Look for folders in this path
-        $folders = Folder::folders( $path , '.' , false , true );
-
         // Construct the target path first.
         if ($type == 'admin') {
             $target = JPATH_ADMINISTRATOR . '/components/com_tz_portfolio';
@@ -80,35 +74,14 @@ class TZ_PortfolioSetupControllerInstall_Copy extends TZ_PortfolioSetupControlle
             $target = JPATH_ROOT . '/media';
         }
 
-        // Ensure that the target folder exists
-        if (!is_dir($target)) {
-            Folder::create($target);
-        }
+        list($totalFiles, $totalFolders) = $this->copyFiles($path, $target);
 
-        // Scan for files in the folder
-        $totalFiles = 0;
-        $totalFolders = 0;
+        // The web services belong to the site part, but Joomla looks for them in its api folder
+        if ($type == 'site' && is_dir($tmpPath . '/api') && is_dir(JPATH_API)) {
+            list($apiFiles, $apiFolders) = $this->copyFiles($tmpPath . '/api', JPATH_API . '/components/com_tz_portfolio');
 
-        foreach ($files as $file) {
-            $name = basename($file);
-
-            $targetFile = $target . '/' . $name;
-
-            // Copy the file
-            File::copy($file, $targetFile);
-
-            $totalFiles++;
-        }
-
-        // Scan for folders in this folder
-        foreach ($folders as $folder) {
-            $name = basename($folder);
-            $targetFolder = $target . '/' . $name;
-
-            // Copy the folder across
-            Folder::copy($folder, $targetFolder, '', true);
-
-            $totalFolders++;
+            $totalFiles   += $apiFiles;
+            $totalFolders += $apiFolders;
         }
 
         // Remove the files that this version no longer ships
@@ -117,6 +90,36 @@ class TZ_PortfolioSetupControllerInstall_Copy extends TZ_PortfolioSetupControlle
         $result = $this->getResultObj(Text::sprintf('COM_TZ_PORTFOLIO_SETUP_COPY_FILES_SUCCESS', $totalFiles, $totalFolders), true);
 
         return $this->output($result);
+    }
+
+    /**
+     * Copy everything in a folder to another folder.
+     *
+     * @param   string  $path    The folder to copy from.
+     * @param   string  $target  The folder to copy to. It is created when it does not exist.
+     *
+     * @return  integer[]  The number of files and folders that were copied.
+     *
+     * @since   5.1.0
+     */
+    protected function copyFiles($path, $target)
+    {
+        $files      = Folder::files($path, '.', false, true);
+        $folders    = Folder::folders($path, '.', false, true);
+
+        if (!is_dir($target)) {
+            Folder::create($target);
+        }
+
+        foreach ($files as $file) {
+            File::copy($file, $target . '/' . basename($file));
+        }
+
+        foreach ($folders as $folder) {
+            Folder::copy($folder, $target . '/' . basename($folder), '', true);
+        }
+
+        return array(count($files), count($folders));
     }
 
     /**
