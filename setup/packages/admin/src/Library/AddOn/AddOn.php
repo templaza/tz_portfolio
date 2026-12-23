@@ -388,7 +388,8 @@ class AddOn extends CMSPlugin implements
                         }
                         $tpladdOnFolders = array(
                             $base . '/view/' . $addonView . '/tmpl',
-                            $base . '/views/' . $addonView . '/tmpl'
+                            $base . '/views/' . $addonView . '/tmpl',
+                            $base . '/tmpl/' . $addonView
                         );
 
                         $addonPath = Path::find($tpladdOnFolders, $addOnLayout . '.xml');
@@ -816,7 +817,7 @@ class AddOn extends CMSPlugin implements
         $input      = Factory::getApplication() -> input;
 
         if($controller = AddonHelper::getAddonController($input -> get('addon_id'))){
-            $adtask       = $input->get('addon_task');
+            $adtask       = (string) $input->get('addon_task', '');
             $task   = $adtask;
             if(strpos($adtask, '.')) {
                 list($name, $task) = explode('.', $adtask);
@@ -885,12 +886,18 @@ class AddOn extends CMSPlugin implements
                     }
 
 
+                    // The layouts of a view are in tmpl/<view>, like in a Joomla component
+                    $tmplPath   = $addonPath . '/tmpl';
+
                     if(isset($args['addon_view'])){
-                        $views[]    = $args['addon_view'];
+                        $views[]    = preg_replace('/[^a-z0-9_]/i', '', (string) $args['addon_view']);
                     }else {
-                        if (is_dir($path)) {
-                            $views = Folder::folders($path);
-                        } else {
+                        $views  = array_unique(array_merge(
+                            is_dir($path) ? Folder::folders($path) : array(),
+                            is_dir($tmplPath) ? Folder::folders($tmplPath) : array()
+                        ));
+
+                        if (!$views) {
                             return false;
                         }
                         // Filter views of addon with views of this component
@@ -904,11 +911,12 @@ class AddOn extends CMSPlugin implements
                         $options     = array();
                         $layouts     = array();
 
-                        $lPath  = $path.'/'.$view.'/tmpl';
-
-                        if (is_dir($lPath))
+                        foreach (array($path . '/' . $view . '/tmpl', $tmplPath . '/' . $view) as $lPath)
                         {
-                            $layouts = array_merge($layouts, Folder::files($lPath, '.xml$', false, true));
+                            if (is_dir($lPath))
+                            {
+                                $layouts = array_merge($layouts, Folder::files($lPath, '\\.xml$', false, true));
+                            }
                         }
 
                         // Build list of standard layout names
@@ -924,7 +932,7 @@ class AddOn extends CMSPlugin implements
                                 $layout = basename($layout, '.xml');
 
                                 // Create the menu option for the layout.
-                                $o = new JObject;
+                                $o = new \stdClass();
                                 $o->title       = ucfirst($layout);
                                 $o->description = '';
                                 $o->request     = array('option' => $component, 'view' => 'addon',

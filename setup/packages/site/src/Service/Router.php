@@ -26,6 +26,7 @@ namespace TemPlaza\Component\TZ_Portfolio\Site\Service;
 use Joomla\CMS\Application\ApplicationHelper;
 use Joomla\CMS\Categories\Categories;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Component\Router\RouterInterface;
 use Joomla\CMS\Component\Router\RouterView;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -68,7 +69,7 @@ class Router extends RouterView
             {
                 $reflection = new \ReflectionClass($class);
 
-                if (in_array('JComponentRouterInterface', $reflection->getInterfaceNames()))
+                if ($reflection->implementsInterface(RouterInterface::class))
                 {
                     $this->addonRouters[$addon] = new $class($this->app, $this->menu);
                 }
@@ -106,8 +107,52 @@ class Router extends RouterView
         return $query;
     }
 
+    /**
+     * The segments of an add-on page below the menu item of the same add-on: the menu item already
+     * says which add-on it is, so only the segments of its router are needed.
+     *
+     * @param   array  $query  An array of URL arguments
+     *
+     * @return  array|null  Null when it is not such a page
+     */
+    protected function buildAddonMenuItem(&$query)
+    {
+        if(($query['view'] ?? '') != 'addon' || empty($query['addon_id']) || empty($query['Itemid'])
+            || !$this -> isAddonMenuItem($item = $this -> menu -> getItem((int) $query['Itemid']), (int) $query['addon_id'])){
+            return null;
+        }
+
+        $segments   = array();
+
+        if(($addon = AddonHelper::getPluginById((int) $query['addon_id']))
+            && ($router = $this -> getAddonRouter($addon -> name, $addon -> type))){
+            $segments   = $router -> build($query);
+        }
+
+        if(isset($query['addon_view']) && $query['addon_view'] == ($item -> query['addon_view'] ?? '')){
+            unset($query['addon_view']);
+        }
+
+        unset($query['view'], $query['addon_id']);
+
+        return $segments;
+    }
+
+    /**
+     * Whether a menu item is a page of an add-on.
+     */
+    protected function isAddonMenuItem($item, $addon_id = 0)
+    {
+        return is_object($item) && $item -> component == 'com_tz_portfolio' && ($item -> query['view'] ?? '') == 'addon'
+            && !empty($item -> query['addon_id']) && (!$addon_id || (int) $item -> query['addon_id'] == $addon_id);
+    }
+
     public function build(&$query)
     {
+        if(($segments = $this -> buildAddonMenuItem($query)) !== null){
+            return $segments;
+        }
+
         $params		= ComponentHelper::getParams('com_tz_portfolio');
         if($params -> get('tzSef',1)) {
             $segments   = $this -> sefBuild($query);
@@ -146,6 +191,18 @@ class Router extends RouterView
         $vars   = array();
         $tmp    = null;
         $total  = count($segments);
+
+        // A page below the menu item of an add-on. Segments that its router leaves are a wrong address
+        if($total && $segments[0] != 'addon' && $this -> isAddonMenuItem($item = $this -> menu -> getActive())){
+            $addon  = AddonHelper::getPluginById((int) $item -> query['addon_id']);
+
+            if(!$addon || !($router = $this -> getAddonRouter($addon -> name, $addon -> type))){
+                return array();
+            }
+
+            return array_merge(array('view' => 'addon', 'addon_id' => (int) $item -> query['addon_id']), $router -> parse($segments));
+        }
+
         for ($i = 0; $i < $total; $i++)
         {
             if(strpos($segments[$i],'addon_') !== false) {
@@ -163,8 +220,9 @@ class Router extends RouterView
                 $addon_id           = (int) str_replace('addon_','',$addonSegments[0]);
                 $addonVars['addon_id']   = $addon_id;
                 $addon              = AddonHelper::getPluginById($addon_id);
-                if($router = $this -> getAddonRouter($addon -> name, $addon -> type)) {
-                    $_addonVars = $router->parse($addonSegments);
+                if($addon && ($router = $this -> getAddonRouter($addon -> name, $addon -> type))) {
+                    $routerSegments = array_slice($addonSegments, 1);
+                    $_addonVars = $router->parse($routerSegments);
                     $addonVars  = array_merge($addonVars, $_addonVars);
                 }
             }
