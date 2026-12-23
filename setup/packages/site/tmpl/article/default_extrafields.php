@@ -34,7 +34,7 @@ if($item = $this -> item):
                     <?php if($field -> hasTitle()):?>
                     <div class="tp-extrafield__label">
                         <?php endif;?>
-                        <?php if($params -> get('show_cat_field_image', $field -> hasImage())){ ?>
+                        <?php if($params -> get('show_cat_field_image', $field -> hasImage()) && $field -> getImage()){ ?>
                             <span class="tp-extrafield__image">
             <img src="<?php echo $field -> getImage();?>" alt="<?php echo $field -> getTitle();?>"/></span>
                         <?php }?>
