@@ -221,7 +221,7 @@ class TagModel extends AdminModel
             }
             return true;
         }
-        return true;
+        return false;
     }
 
     public function delete(&$pks)

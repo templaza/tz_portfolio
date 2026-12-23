@@ -138,7 +138,7 @@ class TagTable extends Table
             $query = $this->_db->getQuery(true);
             $query->delete();
             $query->from($this -> _db -> quoteName('#__tz_portfolio_tag_content_map')) ;
-            $this->appendPrimaryKeys($query, $pk);
+            $query->where($this->_db->quoteName('tagsid') . ' = ' . (int) $pk[$this->_tbl_key]);
             $this ->_db->setQuery($query);
 
             $this -> _db -> execute();

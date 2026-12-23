@@ -183,7 +183,8 @@ class ExtraFieldsHelper{
         if($addons = AddonsHelper::getAddons(array('published' => 1, 'folder' => 'extrafields'))){
             foreach($addons as $addon){
                 $field          = new \stdClass();
-                $field -> id    = $addon -> id;
+                // Not a field but its add-on. The helper keeps fields by id, and a field can have the same id as an add-on
+                $field -> id    = -$addon -> id;
                 $field -> params    = new Registry();
                 if(isset($addon -> params) && !is_object($addon -> params)){
                     $field -> params    = new Registry($addon -> params);
