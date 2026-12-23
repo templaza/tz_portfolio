@@ -108,18 +108,23 @@ class ArticleTable extends Table
         // This is a article under a category.
         if (isset($this -> m_catid) && $this->m_catid)
         {
-            // Build the query to get the asset id for the parent category.
-            $query = $this->_db->getQuery(true)
-                ->select($this->_db->quoteName('asset_id'))
-                ->from($this->_db->quoteName('#__tz_portfolio_categories'))
-                ->where($this->_db->quoteName('id') . ' = ' . (int) $this->m_catid);
-
-            // Get the asset id from the database.
-            $this->_db->setQuery($query);
-
-            if ($result = $this->_db->loadResult())
+            // Look for the asset by its name. The asset_id of the category can be out of date: the categories stay
+            // when the component is uninstalled, but Joomla removes their assets.
+            foreach (['com_tz_portfolio.category.' . (int) $this->m_catid, 'com_tz_portfolio.category'] as $name)
             {
-                $assetId = (int) $result;
+                $query = $this->_db->getQuery(true)
+                    ->select($this->_db->quoteName('id'))
+                    ->from($this->_db->quoteName('#__assets'))
+                    ->where($this->_db->quoteName('name') . ' = ' . $this->_db->quote($name));
+
+                // Get the asset id from the database.
+                $this->_db->setQuery($query);
+
+                if ($result = $this->_db->loadResult())
+                {
+                    $assetId = (int) $result;
+                    break;
+                }
             }
         }
 

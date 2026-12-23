@@ -99,31 +99,22 @@ class CategoryTable extends Nested
     {
         $assetId = null;
 
-        // This is a category under a category.
+        // This is a category under a category, or one that needs to parent with the extension.
+        $names = [$this->extension . '.category'];
+
         if ($this->parent_id > 1)
         {
-            // Build the query to get the asset id for the parent category.
-            $query = $this->_db->getQuery(true)
-                ->select($this->_db->quoteName('asset_id'))
-                ->from($this->_db->quoteName('#__tz_portfolio_categories'))
-                ->where($this->_db->quoteName('id') . ' = ' . $this->parent_id);
-
-            // Get the asset id from the database.
-            $this->_db->setQuery($query);
-
-            if ($result = $this->_db->loadResult())
-            {
-                $assetId = (int) $result;
-            }
+            array_unshift($names, $this->extension . '.category.' . (int) $this->parent_id);
         }
-        // This is a category that needs to parent with the extension.
-        elseif ($assetId === null)
+
+        // Look for the asset by its name. The asset_id of the parent can be out of date: the categories stay
+        // when the component is uninstalled, but Joomla removes their assets.
+        foreach ($names as $name)
         {
-            // Build the query to get the asset id for the parent category.
             $query = $this->_db->getQuery(true)
                 ->select($this->_db->quoteName('id'))
                 ->from($this->_db->quoteName('#__assets'))
-                ->where($this->_db->quoteName('name') . ' = ' . $this->_db->quote($this->extension.'.category'));
+                ->where($this->_db->quoteName('name') . ' = ' . $this->_db->quote($name));
 
             // Get the asset id from the database.
             $this->_db->setQuery($query);
@@ -131,6 +122,7 @@ class CategoryTable extends Nested
             if ($result = $this->_db->loadResult())
             {
                 $assetId = (int) $result;
+                break;
             }
         }
 
