@@ -72,6 +72,83 @@ class ArticleController extends FormController
     }
 
     /**
+     * Check that the user can create a record, honouring per-category create
+     * rights rather than only the component-level permission.
+     *
+     * @param   array  $data  An array of input data.
+     *
+     * @return  boolean
+     */
+    protected function allowAdd($data = array())
+    {
+        $user       = Factory::getApplication()->getIdentity();
+        $categoryId = isset($data['catid']) && $data['catid'] !== ''
+            ? (int) $data['catid']
+            : $this->input->getInt('catid', $this->input->getInt('filter_category_id'));
+
+        if ($categoryId) {
+            return $user->authorise('core.create', 'com_tz_portfolio.category.' . $categoryId);
+        }
+
+        return parent::allowAdd($data);
+    }
+
+    /**
+     * Check that the user can edit an existing record, honouring per-article
+     * edit / edit.own rights and the approval state, instead of only the
+     * component-level permission.
+     *
+     * @param   array   $data  An array of input data.
+     * @param   string  $key   The name of the key for the primary key.
+     *
+     * @return  boolean
+     */
+    protected function allowEdit($data = array(), $key = 'id')
+    {
+        $recordId = (int) (isset($data[$key]) ? $data[$key] : 0);
+        $user     = Factory::getApplication()->getIdentity();
+
+        if (!$recordId) {
+            return parent::allowEdit($data, $key);
+        }
+
+        $record = $this->getModel()->getItem($recordId);
+
+        if (empty($record)) {
+            return false;
+        }
+
+        $canApprove = ACLHelper::allowApprove($record);
+        $canEdit    = $user->authorise('core.edit', 'com_tz_portfolio.article.' . $recordId);
+        $canEditOwn = $user->authorise('core.edit.own', 'com_tz_portfolio.article.' . $recordId);
+
+        if (!$canApprove) {
+            // A record waiting for approval (state 4) cannot be edited without approve rights.
+            if ($record->state == 4) {
+                return false;
+            }
+
+            if (!$canEdit && !$canEditOwn) {
+                return false;
+            }
+
+            // edit / edit.own here only allow editing your own record.
+            return $user->id > 0 && $user->id == $record->created_by;
+        }
+
+        if ($canEdit) {
+            return true;
+        }
+
+        if ($canEditOwn && $user->id > 0 && $user->id == $record->created_by) {
+            return true;
+        }
+
+        // Someone who may approve can open a record that is a draft or waits for approval.
+        return $record->state == 3 || $record->state == 4;
+    }
+
+    /**
      * Method to add a new record.
      *
      * @return	boolean	True if the article can be added, false if not.
@@ -242,14 +319,12 @@ class ArticleController extends FormController
     {
         $return = $this->input->get('return', null, 'base64');
 
-        if (empty($return)){
+        // Reject an empty or external return URL (open redirect protection).
+        if (empty($return) || !Uri::isInternal(base64_decode($return))) {
             return Uri::base();
-        }elseif($return && !Uri::isInternal(base64_decode($return))) {
-            return base64_decode($return);
         }
-        else {
-            return Route::_(base64_decode($return));
-        }
+
+        return Route::_(base64_decode($return));
     }
 
     /**

@@ -230,7 +230,7 @@ class HtmlView extends BaseHtmlView
             $params -> get('user_menu_active','auto')));
 
         // Check the view access to the article (the model has already computed the values).
-        if ($item->params->get('access-view') != true && (($item->params->get('show_noauth') != true &&  $user->get('guest') ))) {
+        if ($item->params->get('access-view') != true && $item->params->get('show_noauth') != true) {
             throw new \Exception(Text::_('JERROR_ALERTNOAUTHOR'), 403);
         }
 
@@ -543,7 +543,7 @@ class HtmlView extends BaseHtmlView
         //// End set meta tags with prefix property "og:" ////
 
         // Set meta tags with prefix property "article:"
-        $this -> document -> addCustomTag('<meta property="article:author" content="'.$this->item->author.'"/>');
+        $this -> document -> addCustomTag('<meta property="article:author" content="'.htmlspecialchars((string) $this->item->author, ENT_QUOTES, 'UTF-8').'"/>');
         $this -> document -> addCustomTag('<meta property="article:published_time" content="'
             .$this->item->created.'"/>');
         $this -> document -> addCustomTag('<meta property="article:modified_time" content="'

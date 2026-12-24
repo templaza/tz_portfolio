@@ -79,7 +79,10 @@ class ExtensionController extends AddonController
     protected function allowAdd($data = array())
     {
         $user = Factory::getApplication()->getIdentity();
-        return ($user->authorise('core.create','com_tz_portfolio.style'));
+
+        // Installing an extension/style installs and runs its PHP code, so require
+        // component admin rights, not just core.create.
+        return $user->authorise('core.admin', 'com_tz_portfolio');
     }
 
     protected function allowEdit($data = array(), $key = 'id')
@@ -98,9 +101,9 @@ class ExtensionController extends AddonController
 
         // Check edit on the record asset (explicit or inherited)
         if(isset($record -> asset_id) && $record -> asset_id){
-            return $user->authorise('core.edit', $this -> option.'.tag.' . $recordId);
+            return $user->authorise('core.edit', $this -> option.'.style.' . $recordId);
         }else{
-            return $user->authorise('core.edit', $this -> option.'.tag');
+            return $user->authorise('core.edit', $this -> option.'.style');
         }
 
         return false;

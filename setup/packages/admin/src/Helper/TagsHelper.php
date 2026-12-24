@@ -213,12 +213,12 @@ class TagsHelper{
                     $query -> clear();
                     $query->delete('#__tz_portfolio_tag_content_map');
                     if (is_array($articleId)) {
-                        $query->where('contentid IN(' . implode(',', $articleId) . ')');
+                        $query->where('contentid IN(' . implode(',', array_map('intval', $articleId)) . ')');
                     } else {
                         $query->where('contentid = ' . (int) $articleId);
                     }
 
-                    $query -> where('tagsid NOT IN('.implode(',',$tagsIds).')');
+                    $query -> where('tagsid NOT IN('.implode(',',array_map('intval', $tagsIds)).')');
                     $db->setQuery($query);
                     $db->execute();
                 }
