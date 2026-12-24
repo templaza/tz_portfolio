@@ -187,6 +187,14 @@ final class TZ_Portfolio extends Adapter implements SubscriberInterface
         $item->params->merge($registry);
         $item->metadata = new Registry($item->metadata);
 
+        // The index is the same for everybody, so it may not have the text behind a password
+        $protected = $this->isProtected((int) $item->id);
+
+        if ($protected) {
+            $item->summary = '';
+            $item->body    = '';
+        }
+
         $item->summary = Helper::prepareContent((string) $item->summary, $item->params, $item);
         $item->body    = Helper::prepareContent((string) $item->body, $item->params, $item);
 
@@ -195,7 +203,9 @@ final class TZ_Portfolio extends Adapter implements SubscriberInterface
         $item->route = 'index.php?option=' . $this->extension . '&view=article&id=' . $item->slug
             . ($item->catid ? '&catid=' . (int) $item->catid : '');
 
-        $this->addImage($item);
+        if (!$protected) {
+            $this->addImage($item);
+        }
 
         $item->metaauthor = $item->metadata->get('author');
 
@@ -232,7 +242,7 @@ final class TZ_Portfolio extends Adapter implements SubscriberInterface
         $this->addCategories($item, \in_array('category', $taxonomies));
         $this->addTags($item, \in_array('tag', $taxonomies));
 
-        if ((int) $this->params->get('index_fields', 1)) {
+        if (!$protected && (int) $this->params->get('index_fields', 1)) {
             // A field with another access level than the article is left out: the index knows one level only
             $this->addFields($item, array_unique([1, $access]), \in_array('fields', $taxonomies));
         }
@@ -240,6 +250,27 @@ final class TZ_Portfolio extends Adapter implements SubscriberInterface
         Helper::getContentExtras($item);
 
         $this->indexer->index($item);
+    }
+
+    /**
+     * Whether the add-on Password keeps an article behind a password.
+     */
+    private function isProtected(int $id): bool
+    {
+        $db    = $this->getDatabase();
+        $query = $db->getQuery(true)
+            ->select('COUNT(*)')
+            ->from($db->quoteName('#__tz_portfolio_addon_data', 'd'))
+            ->join('INNER', $db->quoteName('#__tz_portfolio_extensions', 'e'), $db->quoteName('e.id') . ' = ' . $db->quoteName('d.extension_id'))
+            ->where($db->quoteName('e.folder') . ' = ' . $db->quote('content'))
+            ->where($db->quoteName('e.element') . ' = ' . $db->quote('password'))
+            ->where($db->quoteName('e.published') . ' = 1')
+            ->where($db->quoteName('d.element') . ' = ' . $db->quote('content_password'))
+            ->where($db->quoteName('d.value') . " <> ''")
+            ->where($db->quoteName('d.content_id') . ' = :id')
+            ->bind(':id', $id, ParameterType::INTEGER);
+
+        return (bool) $db->setQuery($query)->loadResult();
     }
 
     /**
