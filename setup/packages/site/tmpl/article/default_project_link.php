@@ -24,10 +24,19 @@
 // no direct access
 defined('_JEXEC') or die;
 
-if ($this->item->params ->get('project_link')) :
+$projectLink    = (string) $this->item->params->get('project_link');
+
+// Only allow safe link schemes (block javascript:, data:, etc.)
+if ($projectLink !== '' && !preg_match('#^(https?:|mailto:|tel:|/|\#)#i', $projectLink)) {
+    $projectLink = '';
+}
+
+$projectLinkTitle   = (string) $this->item->params->get('project_link_title');
+
+if ($projectLink !== '') :
     ?>
-    <div class="tpPortfolioLink"><a href="<?php echo $this->item->params ->get('project_link'); ?>" title="<?php
-        echo $this->item->params ->get('project_link_title');
-        ?>" target="_blank" itemprop="url" class="btn btn-default btn-secondary btn-block btn-large btn-lg"><?php
-            echo $this->item->params ->get('project_link_title'); ?></a></div>
+    <div class="tpPortfolioLink"><a href="<?php echo htmlspecialchars($projectLink, ENT_QUOTES, 'UTF-8'); ?>" title="<?php
+        echo htmlspecialchars($projectLinkTitle, ENT_QUOTES, 'UTF-8');
+        ?>" target="_blank" rel="noopener noreferrer" itemprop="url" class="btn btn-default btn-secondary btn-block btn-large btn-lg"><?php
+            echo htmlspecialchars($projectLinkTitle, ENT_QUOTES, 'UTF-8'); ?></a></div>
 <?php endif; ?>

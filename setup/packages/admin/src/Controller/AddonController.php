@@ -290,9 +290,12 @@ class AddonController extends FormController
 
     protected function allowAdd($data = array())
     {
-//        $user = TZ_Portfolio_PlusUser::getUser();
         $user = Factory::getApplication()->getIdentity();
-        return ($user->authorise('core.create','com_tz_portfolio.'.$this -> getName()));
+
+        // Installing an add-on installs and runs its PHP code, so require component
+        // admin rights (Joomla gates extension installs to privileged users), not
+        // just core.create.
+        return $user->authorise('core.admin', 'com_tz_portfolio');
     }
 
     protected function allowEdit($data = array(), $key = 'id')

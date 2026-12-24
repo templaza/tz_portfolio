@@ -154,10 +154,16 @@ class LayoutController extends FormController
         // Check for request forgeries.
         $this -> checkToken();
 
+        // Only privileged users may read or write style preset files.
+        if (!Factory::getApplication()->getIdentity()->authorise('core.edit', 'com_tz_portfolio')) {
+            throw new \Exception(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+        }
+
         $app        = Factory::getApplication();
         $model      = $this->getModel();
         $table      = $model->getTable();
         $data       = $this->input->post->get('jform', array(), 'array');
+        $data       = $this->sanitisePresetNames($data);
         $context    = "$this->option.loadpreset.$this->context";
 
         // Determine the name of the primary key for the data.
@@ -259,10 +265,16 @@ class LayoutController extends FormController
         // Check for request forgeries.
         $this -> checkToken();
 
+        // Only privileged users may read or write style preset files.
+        if (!Factory::getApplication()->getIdentity()->authorise('core.edit', 'com_tz_portfolio')) {
+            throw new \Exception(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+        }
+
         $app        = Factory::getApplication();
         $model      = $this->getModel();
         $table      = $model->getTable();
         $data       = $this->input->post->get('jform', array(), 'array');
+        $data       = $this->sanitisePresetNames($data);
         $filePreset = $this -> input -> files -> get('Filepreset', array(), 'array');
 
         // Determine the name of the primary key for the data.
@@ -351,10 +363,16 @@ class LayoutController extends FormController
         // Check for request forgeries.
         $this -> checkToken();
 
+        // Only privileged users may read or write style preset files.
+        if (!Factory::getApplication()->getIdentity()->authorise('core.edit', 'com_tz_portfolio')) {
+            throw new \Exception(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+        }
+
         $app        = Factory::getApplication();
         $model      = $this->getModel();
         $table      = $model->getTable();
         $data       = $this->input->post->get('jform', array(), 'array');
+        $data       = $this->sanitisePresetNames($data);
         $context    = "$this->option.loadpreset.$this->context";
 
         // Determine the name of the primary key for the data.
@@ -449,6 +467,25 @@ class LayoutController extends FormController
         echo @file_get_contents($file);
 
         $app -> close();
+    }
+
+    /**
+     * Strip anything but safe characters from names that are used to build
+     * preset file paths, so they cannot escape the style config folder.
+     *
+     * @param   array  $data  The posted jform data
+     *
+     * @return  array
+     */
+    protected function sanitisePresetNames($data)
+    {
+        foreach (array('template', 'preset') as $field) {
+            if (isset($data[$field])) {
+                $data[$field] = preg_replace('/[^A-Za-z0-9_-]/', '', (string) $data[$field]);
+            }
+        }
+
+        return $data;
     }
 
     protected function allowEdit($data = array(), $key = 'id')

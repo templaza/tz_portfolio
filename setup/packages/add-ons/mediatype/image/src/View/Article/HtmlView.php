@@ -109,7 +109,7 @@ class HtmlView extends BaseHtmlView
                                 $image->url = Uri::base( true ) . '/' . ArticleHelper::convertImageLegacy($image_url);
 
                                 if($this -> getLayout() != 'related') {
-                                    Factory::getDocument()->addCustomTag('<meta property="og:image" content="' . $image->url . '"/>');
+                                    Factory::getDocument()->addCustomTag('<meta property="og:image" content="' . htmlspecialchars((string) $image->url, ENT_QUOTES, 'UTF-8') . '"/>');
                                     if ($author = $item->author_info) {
                                         Factory::getDocument()->setMetaData('twitter:image', $image->url);
                                     }

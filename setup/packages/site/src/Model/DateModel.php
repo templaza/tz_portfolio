@@ -417,7 +417,7 @@ class DateModel extends ListModel
         // Filter by first letter of title
         if($this -> getState('filter.use_filter_first_letter')){
             if($char = $this -> getState('filter.char')){
-                $query -> where('ASCII(SUBSTR(LOWER(a.title),1,1)) = ASCII("'.mb_strtolower($char).'")');
+                $query -> where('ASCII(SUBSTR(LOWER(a.title),1,1)) = ASCII('.$db -> quote(mb_strtolower($char)).')');
             }
         }
 

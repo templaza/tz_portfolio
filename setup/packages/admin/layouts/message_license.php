@@ -26,6 +26,7 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Session\Session;
 use Joomla\CMS\Component\ComponentHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\TZ_PortfolioHelper;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -53,7 +54,8 @@ if(COM_TZ_PORTFOLIO_EDITION == 'free'){
                         url: "index.php?option=com_tz_portfolio",
                         data: {
                             "task": "license.verify",
-                            "token_key": "'.$params -> get('token_key').'"
+                            "'.Session::getFormToken().'": 1,
+                            "token_key": '.json_encode((string) $params -> get('token_key')).'
                         }
                     }).done(function(result){
                         if (result.state == 400) {
@@ -89,6 +91,7 @@ if(COM_TZ_PORTFOLIO_EDITION == 'free'){
                         url: "index.php?option=com_tz_portfolio",
                         data: {
                             "task": "license.activepro",
+                            "'.Session::getFormToken().'": 1,
                             "license": $("[data-source-license]").val()
                         }
                     }).done(function (result) {
