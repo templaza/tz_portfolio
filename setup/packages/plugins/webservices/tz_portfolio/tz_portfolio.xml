@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="webservices" method="upgrade">
+    <name>plg_webservices_tz_portfolio</name>
+    <author>TZ Portfolio</author>
+    <creationDate>December 23rd 2026</creationDate>
+    <copyright>Copyright (C) 2026 TZ Portfolio.com. All rights reserved.</copyright>
+    <license>GNU/GPL v2 or later http://www.gnu.org/licenses/gpl-2.0.html</license>
+    <authorEmail>support@templaza.com</authorEmail>
+    <authorUrl>https://tzportfolio.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_WEBSERVICES_TZ_PORTFOLIO_XML_DESCRIPTION</description>
+
+    <namespace path="src">TemPlaza\Component\TZ_Portfolio\Plugin\WebServices\TZ_Portfolio</namespace>
+
+    <files>
+        <folder plugin="tz_portfolio">services</folder>
+        <folder>src</folder>
+        <filename>index.html</filename>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/plg_webservices_tz_portfolio.ini</language>
+        <language tag="en-GB">en-GB/plg_webservices_tz_portfolio.sys.ini</language>
+    </languages>
+</extension>

@@ -76,6 +76,8 @@ class com_tz_portfolioInstallerScript{
                 if (count($IDs)) {
                     foreach ($IDs as $id) {
                         $installer = new Installer;
+                        // Joomla 6 does not set it itself
+                        $installer->setDatabase($db);
                         $result = $installer->uninstall('module', $id);
                     }
                     $status->modules[] = array ('name'=>$mname, 'client'=>$client, 'result'=>$result);
@@ -96,6 +98,8 @@ class com_tz_portfolioInstallerScript{
                 if (count($IDs)) {
                     foreach ($IDs as $id) {
                         $installer = new Installer;
+                        // Joomla 6 does not set it itself
+                        $installer->setDatabase($db);
                         $result = $installer->uninstall('plugin', $id);
                     }
                     $status->plugins[] = array ('name'=>$pname, 'group'=>$pgroup, 'result'=>$result);

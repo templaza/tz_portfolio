@@ -24,7 +24,7 @@
             <option value="0">JUNPUBLISHED</option>
         </field>
         <field name="description" type="editor" class="inputbox"
-               filter="ComponentHelper::filterText" buttons="true"
+               filter="\Joomla\CMS\Component\ComponentHelper::filterText" buttons="true"
                label="JGLOBAL_DESCRIPTION" />
 
         <field type="modal_article" name="articles_assignment"

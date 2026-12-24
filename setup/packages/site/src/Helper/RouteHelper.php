@@ -596,7 +596,7 @@ abstract class RouteHelper
                             }
                         }
                     }else{
-                        $k_id   = (int) $needles['portfolio'][0];
+                        $k_id   = (int) ($needles['portfolio'][0] ?? 0);
                         if(!isset(self::$lookup[$language][$view][$k_id])) {
                             self::$lookup[$language][$view][$k_id] = $item -> id;
                         }

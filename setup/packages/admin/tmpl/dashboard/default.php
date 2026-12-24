@@ -43,7 +43,7 @@ $canArticles    = $user -> authorise('core.manage.article', 'com_tz_portfolio');
 $canCategories  = $user -> authorise('core.manage.category', 'com_tz_portfolio');
 $canCreate      = $user -> authorise('core.create', 'com_tz_portfolio');
 $isFree         = defined('COM_TZ_PORTFOLIO_EDITION') && COM_TZ_PORTFOLIO_EDITION == 'free';
-$maxArticles    = 50;
+$maxArticles    = COM_TZ_PORTFOLIO_FREE_ARTICLES;
 $newWindow      = '<span class="visually-hidden"> ' . Text::_('COM_TZ_PORTFOLIO_DASHBOARD_OPENS_NEW_WINDOW') . '</span>';
 
 $tppIntroGuide  = '[{

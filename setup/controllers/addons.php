@@ -177,6 +177,7 @@ class TZ_PortfolioSetupControllerAddons extends TZ_PortfolioSetupControllerLegac
         $pluginsProtect = array(
             'plg_system_tz_portfolio',
             'plg_finder_tz_portfolio',
+            'plg_webservices_tz_portfolio',
             'plg_quickicon_tz_portfolio_plus'
         );
 

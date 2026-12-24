@@ -287,7 +287,7 @@ class ArticlesModel extends ListModel
 
         // Filter by fields group
         if($group_id = $this -> state -> get('filter.group')) {
-            $query->where('g.id =' .$group_id);
+            $query->where('g.id =' .(int) $group_id);
         }
 
         // Implement View Level Access
@@ -300,7 +300,7 @@ class ArticlesModel extends ListModel
         // Filter by published state
         $published = $this->getState('filter.published');
         if(is_array($published)){
-            $query->where('a.state IN('.implode(',', $published).')');
+            $query->where('a.state IN('.implode(',', ArrayHelper::toInteger($published)).')');
         }elseif (is_numeric($published)) {
             $query->where('a.state = ' . (int) $published);
         }
@@ -322,7 +322,7 @@ class ArticlesModel extends ListModel
             $query->where('c.rgt <= '.(int) $rgt);
         }
         elseif (is_array($categoryId)) {
-            ArrayHelper::toInteger($categoryId);
+            $categoryId = ArrayHelper::toInteger($categoryId);
 
             $categoryId = implode(',', $categoryId);
             $catWhere[] = 'm.catid IN('.$categoryId.')';
@@ -331,7 +331,7 @@ class ArticlesModel extends ListModel
         // Filter by a single or group of secondary categories.
         $categoryIdSec = $this->getState('filter.category_id_sec');
         if (is_array($categoryIdSec)) {
-            ArrayHelper::toInteger($categoryIdSec);
+            $categoryIdSec = ArrayHelper::toInteger($categoryIdSec);
             $categoryIdSec = implode(',', $categoryIdSec);
             $catWhere[]   = 'sm.catid IN('.$categoryIdSec.')';
 

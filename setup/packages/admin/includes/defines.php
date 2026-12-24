@@ -81,6 +81,10 @@ if(!defined('COM_TZ_PORTFOLIO_EDITION')) {
         define('COM_TZ_PORTFOLIO_EDITION', 'free');
     }
 }
+/* How many articles the free version holds */
+if(!defined('COM_TZ_PORTFOLIO_FREE_ARTICLES')) {
+    define('COM_TZ_PORTFOLIO_FREE_ARTICLES', 50);
+}
 /* since v2.2.7 */
 if(!defined('COM_TZ_PORTFOLIO_VERIFY_LICENSE')) {
     define('COM_TZ_PORTFOLIO_VERIFY_LICENSE', 'https://tzportfolio.com/download.html?task=license.verify');

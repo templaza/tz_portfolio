@@ -3,7 +3,7 @@
  * Browser checks for the TZ Portfolio CI workflow.
  *
  *   node check-site.mjs setup  <base-url>   Run the TZ Portfolio setup wizard to the end.
- *   node check-site.mjs smoke  <base-url>   Open administrator and site pages and look for errors.
+ *   node check-site.mjs smoke  <base-url>   Open administrator and site pages, use the web services, and look for errors.
  *
  * The administrator account comes from CI_ADMIN_USER and CI_ADMIN_PASS.
  * SAMPLE_DATA=1 makes the wizard install the sample articles.
@@ -61,7 +61,7 @@ function watch(page) {
       // and news, and that site may not answer.
       const page = response.request().resourceType() === 'document';
       (page ? fail : warn)(`HTTP ${status} for ${url.replace(BASE, '')} (on ${state.label})`);
-    } else if (status === 404) {
+    } else if (status === 404 && !url.includes('/api/index.php/')) {
       warn(`404 for ${url.replace(BASE, '')} (on ${state.label})`);
     }
   });
@@ -284,6 +284,68 @@ async function smoke(page, state) {
   await context.close();
 }
 
+/** Create, read, change and delete an article with the web services. */
+async function webServices(page, state) {
+  // The API token of the account is made when the account is saved.
+  await open(page, state, `${ADMIN}?option=com_users&view=users`, 'administrator: users');
+  const link = await page.locator('a[href*="task=user.edit"]').first().getAttribute('href');
+  await open(page, state, new URL(link, `${BASE}/administrator/`).href, 'administrator: edit account');
+  await Promise.all([page.waitForEvent('load'), page.locator('#toolbar-apply button, joomla-toolbar-button#toolbar-apply button').first().click()]);
+  const token = await page.locator('#jform_joomlatoken_token').inputValue().catch(() => '');
+  if (!token) {
+    fail('web services: the account has no API token');
+    return;
+  }
+
+  // From the page and not with page.request: Joomla sends "[]" with a 204, which Node refuses to read.
+  const call = async (method, path, expected, data, headers = { 'X-Joomla-Token': token }) => {
+    const { status, body } = await page.evaluate(async ([url, options]) => {
+      const response = await fetch(url, options);
+      return { status: response.status, body: await response.text() };
+    }, [`${BASE}/api/index.php/v1/tz_portfolio/${path}`, {
+      method,
+      credentials: 'omit',
+      headers: { Accept: 'application/vnd.api+json', 'Content-Type': 'application/json', ...headers },
+      body: data && JSON.stringify(data),
+    }]);
+    if (status !== expected || FATAL.test(body)) {
+      fail(`web services: ${method} ${path} answered ${status} instead of ${expected}: ${text(body).slice(0, 400)}`);
+    }
+    console.log(`  ${status} web services: ${method} ${path}`);
+    try {
+      return JSON.parse(body).data;
+    } catch {
+      return null;
+    }
+  };
+
+  await call('GET', 'articles', 401, undefined, {});
+  await call('GET', 'articles', 200);
+  await call('GET', 'tags', 200);
+  await call('GET', 'fields', 200);
+  await call('GET', 'fieldgroups', 200);
+  const categories = await call('GET', 'categories', 200);
+  if (!categories?.length) {
+    fail('web services: no category');
+    return;
+  }
+
+  const article = await call('POST', 'articles', 200, {
+    title: 'Web services check', catid: categories[0].attributes.id, introtext: '<p>Text</p>', tags: ['Web services check'],
+  });
+  if (!article) {
+    return;
+  }
+  await call('GET', `articles/${article.id}`, 200);
+  const changed = await call('PATCH', `articles/${article.id}`, 200, { title: 'Web services check 2', state: -2 });
+  if (changed?.attributes.title !== 'Web services check 2' || changed.attributes.tags.length !== 1 || changed.attributes.introtext !== '<p>Text</p>') {
+    fail(`web services: unexpected article after a change: ${JSON.stringify(changed).slice(0, 400)}`);
+  }
+  await call('DELETE', `articles/${article.id}`, 204);
+  await call('GET', `articles/${article.id}`, 404);
+  await call('DELETE', `tags/${article.attributes.tags[0]?.id}`, 204);
+}
+
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
@@ -293,6 +355,7 @@ try {
     await setup(page, state);
   } else {
     await smoke(page, state);
+    await webServices(page, state);
   }
 } catch (error) {
   fail(error.message);
