@@ -496,6 +496,16 @@
   background: var(--tp-accent);
   color: #fff;
 }
+.tp-item-page {
+  /* On one line with the category or other info, or inside the wrapper of the
+     default layout: no line and space of its own */
+}
+.tp-item-page .tpp-flow-inline .tpp-item-tags,
+.tp-item-page .tpp-item-tags .tpp-item-tags {
+  margin: 0 !important;
+  padding-top: 0;
+  border-top: 0;
+}
 .tp-item-page .tpp-author-about {
   margin-top: 2rem;
   padding: 1.5rem !important;

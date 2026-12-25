@@ -365,6 +365,14 @@
       color: #fff;
     }
   }
+  /* On one line with the category or other info, or inside the wrapper of the
+     default layout: no line and space of its own */
+  .tpp-flow-inline .tpp-item-tags,
+  .tpp-item-tags .tpp-item-tags {
+    margin: 0 !important;
+    padding-top: 0;
+    border-top: 0;
+  }
 
   /* ---------- Author box (user/profile add-on) ---------- */
   .tpp-author-about {
