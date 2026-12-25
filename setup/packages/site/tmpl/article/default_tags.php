@@ -36,7 +36,7 @@ if($params -> get('show_tags',1)){
 <div class="tpp-item-tags mb-3">
     <span class="title"><?php echo Text::_('COM_TZ_PORTFOLIO_TAG_TITLE');?></span>
     <?php foreach($this -> listTags as $i => $item){ ?>
-        <span class="tag-list<?php echo $i;  echo !$params -> get('link_tag', 0)?' label label-default badge badge-secondary':'';
+        <span class="tag-list<?php echo $i;  echo !$params -> get('link_tag', 1)?' label label-default badge badge-secondary':'';
         ?>" itemprop="keywords">
             <?php if($params -> get('link_tag', 1)){ ?>
               <a href="<?php echo $item -> link; ?>"<?php
