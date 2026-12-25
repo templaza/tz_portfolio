@@ -373,6 +373,27 @@
     padding-top: 0;
     border-top: 0;
   }
+  /* Next to "Category" the label looks like the other info, with an icon */
+  .tpp-flow-inline .tpp-item-tags .title {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    margin-right: 0;
+    font-size: .9375rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-transform: none;
+
+    &::before {
+      content: "\f02c";
+      font-family: $tp-icon-font;
+      font-weight: 900;
+      font-size: .875em;
+      line-height: 1;
+      opacity: .7;
+    }
+  }
 
   /* ---------- Author box (user/profile add-on) ---------- */
   .tpp-author-about {
@@ -465,6 +486,7 @@
       padding: 0 1rem;
     }
     #{$tp-meta-selectors},
+    .tpp-flow-inline .tpp-item-tags .title,
     .tpp-addon-vote {
       font-size: .875rem;
     }

@@ -506,6 +506,28 @@
   padding-top: 0;
   border-top: 0;
 }
+.tp-item-page {
+  /* Next to "Category" the label looks like the other info, with an icon */
+}
+.tp-item-page .tpp-flow-inline .tpp-item-tags .title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-right: 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.tp-item-page .tpp-flow-inline .tpp-item-tags .title::before {
+  content: "\f02c";
+  font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free";
+  font-weight: 900;
+  font-size: 0.875em;
+  line-height: 1;
+  opacity: 0.7;
+}
 .tp-item-page .tpp-author-about {
   margin-top: 2rem;
   padding: 1.5rem !important;
@@ -591,6 +613,7 @@
     padding: 0 1rem;
   }
   .tp-item-page .tpp-item-created-by, .tp-item-page .tpp-item-category, .tp-item-page .tpp-item-parent-category, .tp-item-page .tpp-item-hit, .tp-item-page .tpp-item-published, .tp-item-page .tpp-item-created, .tp-item-page .tpp-item-modified,
+  .tp-item-page .tpp-flow-inline .tpp-item-tags .title,
   .tp-item-page .tpp-addon-vote {
     font-size: 0.875rem;
   }
