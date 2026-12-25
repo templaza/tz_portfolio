@@ -36,6 +36,9 @@ $wa -> addInlineStyle('.page-load-status{
     display: none;
 }');
 $loadOnScroll    = ($params -> get('tz_portfolio_layout', 'ajaxButton') == 'ajaxInfiScroll')?'true':'false';
+// The link holds text from the request: print it as a JavaScript string that cannot be closed early
+$ajaxLink       = json_encode((string) $this -> ajaxLink, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+    | JSON_INVALID_UTF8_SUBSTITUTE);
 $scrollThreshold    = ($params -> get('tz_portfolio_layout', 'ajaxButton') == 'ajaxInfiScroll');
 $wa -> addInlineScript('
     jQuery(function($){
@@ -97,7 +100,7 @@ $wa -> addInlineScript('
                 responseBody: "json",
                 path: function(){
                     var __params    = tpParamUrl(this);
-                    var __path  = "'.htmlspecialchars_decode($this -> ajaxLink).'";
+                    var __path  = '.$ajaxLink.';
                                         
                     return __path + "&" + $.param(__params);
                 },
@@ -135,7 +138,7 @@ $wa -> addInlineScript('
                 var __scroll = $("#portfolio .js-tp-portfolio").data("infiniteScroll");
                 
                 if(!$(this).find(".js-tp-portfolio > *:visible").length){
-                    var __path  = "'.htmlspecialchars_decode($this -> ajaxLink).'";
+                    var __path  = '.$ajaxLink.';
                     var __org_path  = __scroll.options.path;
                     var __org_page_index    = __scroll.pageIndex;
                     var __param = tpParamUrl(__scroll);

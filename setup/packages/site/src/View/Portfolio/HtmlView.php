@@ -153,11 +153,10 @@ class HtmlView extends BaseHtmlView
         // Create ajax link
         $this -> ajaxLink   = 'index.php?option=com_tz_portfolio&view=portfolio&task=portfolio.ajax'
 //        $this -> ajaxLink   = Uri::root().'index.php?option=com_tz_portfolio&view=portfolio&task=portfolio.ajax'
-            .'&layout=default:item'.(($state -> get('filter.char'))?'&char='.$state -> get('filter.char'):'')
+            .'&layout=default:item'
             .($state -> get('filter.category_id')?'&id='.$state -> get('filter.category_id'):'')
             .(($uid = $state -> get('filter.userId'))?'&uid='.$uid:'')
-            .(($tid = $state -> get('filter.tagId'))?'&tid='.$tid:'')
-            .(($searchword = $state -> get('filter.searchword'))?'&searchword='.rawurlencode($searchword):'');
+            .(($tid = $state -> get('filter.tagId'))?'&tid='.$tid:'');
 
 //        if($active) {
 //            $this->ajaxLink .= '&amp;Itemid=' . $active->id;
@@ -167,7 +166,18 @@ class HtmlView extends BaseHtmlView
             $this->ajaxLink .= '&Itemid=' . $active->id;
         }
 //        $this -> ajaxLink   .=  '&page=2';
-        $this -> ajaxLink   = Route::_($this -> ajaxLink);
+        $this -> ajaxLink   = Route::_($this -> ajaxLink, false);
+
+        // Route::_() decodes the values it gets, so add the text a visitor typed
+        // after routing. This is a plain URL: escape it where it is printed.
+        $textFilters    = array_filter(array(
+            'char'          => (string) $state -> get('filter.char'),
+            'searchword'    => (string) $state -> get('filter.searchword')
+        ), 'strlen');
+        if($textFilters){
+            $this -> ajaxLink   .= (strpos($this -> ajaxLink, '?') === false?'?':'&')
+                .http_build_query($textFilters, '', '&', PHP_QUERY_RFC3986);
+        }
 
 //        // Unsupported isotope
 //        $doc -> addStyleSheet('components/com_tz_portfolio/css/isotope.min.css', array('version' => 'auto'));
