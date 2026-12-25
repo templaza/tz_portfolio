@@ -16,6 +16,16 @@ Demo: http://demo.tzportfolio.com/
 
 *** Changelog ***
 
+December 25th 2026 - 2.7.6
+
+    - Security: fix unauthenticated SQL injection in the Date view (char request value).
+    - Security: escape request values in the portfolio Load more link, the filter module and the extra field search inputs.
+    - Security: check the article access level for logged-in users too, not only for guests.
+    - Security: only users with the component's Configure permission can install add-ons, extensions and templates.
+    - Security: check permissions and clean the names when a template preset is loaded, saved, uploaded or removed.
+    - Security: check the token when uploading gallery images, saving the ordering and changing the license.
+    - Fix the template layout edit page not opening on Joomla 5.
+
 December 19th 2026 - 2.7.5
 
     - Security: fix unauthenticated SQL injection in the portfolio and search views (CVE-2026-146801).
