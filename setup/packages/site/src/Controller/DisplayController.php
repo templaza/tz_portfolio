@@ -105,7 +105,7 @@ class DisplayController extends BaseController
             $input -> set('limitstart', $offset);
         }
 
-        if($format != 'ajax' && $format != 'json'){
+        if($format != 'ajax' && $format != 'json' && $format != 'feed'){
             $doc    = Factory::getDocument();
             $wa     = $doc->getWebAssetManager();
 
