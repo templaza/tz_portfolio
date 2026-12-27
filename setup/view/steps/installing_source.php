@@ -25,7 +25,6 @@
 defined('_JEXEC') or die;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Language\Text;
-use Joomla\Filesystem\File;
 ?>
 <script type="text/javascript">
 (function($){
@@ -161,7 +160,7 @@ use Joomla\Filesystem\File;
 <form action="index.php?option=com_tz_portfolio_plus" method="post" name="installation" data-installation-form><?php
     $fileExists = JPATH_ADMINISTRATOR.'/components/com_tz_portfolio_plus/controller.php';
 
-    if(File::exists($fileExists)){ ?>
+    if(is_file($fileExists)){ ?>
         <?php
         $class      = ' alert-danger';
         $errorMsg   = Text::_('COM_TZ_PORTFOLIO_PLUS_SETUP_METHOD_TOKEN_KEY_INVALID');

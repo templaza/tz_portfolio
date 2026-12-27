@@ -21,7 +21,6 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
-use Joomla\Filesystem\File;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\MVC\Controller\BaseController;
 
@@ -38,7 +37,7 @@ $task           = $input -> getCmd('task',null);
 /* Setup */
 $file   = dirname(__FILE__).'/setup/index.php';
 
-if(File::exists($file)){
+if(is_file($file)){
     require_once($file);
 }else {
 

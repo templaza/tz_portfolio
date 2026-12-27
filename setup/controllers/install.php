@@ -60,7 +60,7 @@ class TZ_Portfolio_PlusSetupControllerInstall extends TZ_Portfolio_PlusSetupCont
 
                 $licPath    = COM_TZ_PORTFOLIO_PLUS_SETUP_LICENCE_PATH.'/license.php';
 
-                if(File::exists($licPath)){
+                if(is_file($licPath)){
                     File::delete($licPath);
                 }
 
@@ -81,7 +81,7 @@ class TZ_Portfolio_PlusSetupControllerInstall extends TZ_Portfolio_PlusSetupCont
         // Check the api key from the request
         $license    = $this->input->get('license', '');
 
-        if(!$license && File::exists(COM_TZ_PORTFOLIO_PLUS_SETUP_LICENCE_PATH.'/license.php')){
+        if(!$license && is_file(COM_TZ_PORTFOLIO_PLUS_SETUP_LICENCE_PATH.'/license.php')){
             File::delete(COM_TZ_PORTFOLIO_PLUS_SETUP_LICENCE_PATH.'/license.php');
         }
 
@@ -91,7 +91,7 @@ class TZ_Portfolio_PlusSetupControllerInstall extends TZ_Portfolio_PlusSetupCont
         // Construct storage path
         $storage = COM_TZ_PORTFOLIO_PLUS_SETUP_PACKAGES . '/' . $package;
 
-        $exists = File::exists($storage);
+        $exists = is_file($storage);
 
         // Test if package really exists
         if (!$exists) {
@@ -101,7 +101,7 @@ class TZ_Portfolio_PlusSetupControllerInstall extends TZ_Portfolio_PlusSetupCont
 
         // Remove all files in tmp
         try{
-            if(Folder::exists(COM_TZ_PORTFOLIO_PLUS_SETUP_TMP)) {
+            if(is_dir(COM_TZ_PORTFOLIO_PLUS_SETUP_TMP)) {
                 Folder::delete(COM_TZ_PORTFOLIO_PLUS_SETUP_TMP);
             }
         }catch (Exception $e){
@@ -109,7 +109,7 @@ class TZ_Portfolio_PlusSetupControllerInstall extends TZ_Portfolio_PlusSetupCont
         }
 
         // Check if the temporary folder exists
-        if (!Folder::exists(COM_TZ_PORTFOLIO_PLUS_SETUP_TMP)) {
+        if (!is_dir(COM_TZ_PORTFOLIO_PLUS_SETUP_TMP)) {
             Folder::create(COM_TZ_PORTFOLIO_PLUS_SETUP_TMP);
         }
 
@@ -119,7 +119,7 @@ class TZ_Portfolio_PlusSetupControllerInstall extends TZ_Portfolio_PlusSetupCont
 
 
         // Delete any folders that already exists
-        if (Folder::exists($tmp)) {
+        if (is_dir($tmp)) {
             Folder::delete($tmp);
         }
 

@@ -31,19 +31,43 @@ class com_tz_portfolio_plusInstallerScript{
     protected $install_new  = false;
 
     public function postflight($type, $parent){
+        $this -> repairVersionCheck();
+
         // Display information when installed
         $this -> installationResult();
 
     }
 
+    /**
+     * An early build of 2.7.5 took Joomla 5 and newer for Joomla 3, which breaks every administrator page
+     * and so the setup wizard that would replace the wrong file. Correct it, so that the wizard can open.
+     *
+     * @since   2.7.7
+     */
+    protected function repairVersionCheck(){
+        $file   = JPATH_ADMINISTRATOR.'/components/com_tz_portfolio_plus/includes/defines.php';
+        if(!is_file($file) || !is_writable($file)){
+            return;
+        }
+
+        $code   = (string) file_get_contents($file);
+        $fixed  = preg_replace("/\\s*&&\\s*version_compare\\(JVERSION, '5\\.0', '<'\\)/", '', $code);
+        if($fixed && $fixed !== $code){
+            file_put_contents($file, $fixed);
+            if(function_exists('opcache_invalidate')){
+                opcache_invalidate($file, true);
+            }
+        }
+    }
+
     public function uninstall($parent){
         $mediaFolder    = 'tz_portfolio_plus';
         $mediaFolderPath    = JPATH_SITE.'/'.'media'.'/'.$mediaFolder;
-        if(Folder::exists($mediaFolderPath)){
+        if(is_dir($mediaFolderPath)){
             Folder::delete($mediaFolderPath);
         }
         $imageFolderPath    = JPATH_SITE.'/'.'images'.'/'.$mediaFolder;
-        if(Folder::exists($imageFolderPath)){
+        if(is_dir($imageFolderPath)){
             Folder::delete($imageFolderPath);
         }
 

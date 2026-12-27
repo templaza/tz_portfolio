@@ -26,7 +26,6 @@ defined('_JEXEC') or die;
 use Joomla\Filesystem\Folder;
 use Joomla\Database\DatabaseInterface;
 use Joomla\CMS\Factory;
-use Joomla\Filesystem\File;
 use Joomla\CMS\Table\Table;
 use Joomla\CMS\Language\Text;
 
@@ -51,7 +50,7 @@ class TZ_Portfolio_PlusSetupControllerInstall_Sql extends TZ_Portfolio_PlusSetup
         $path = $tmpPath . '/sql';
 
         // Check if this folder exists.
-        if (Folder::exists($path)) {
+        if (is_dir($path)) {
             Folder::delete($path);
         }
 
@@ -211,7 +210,7 @@ class TZ_Portfolio_PlusSetupControllerInstall_Sql extends TZ_Portfolio_PlusSetup
         $db -> setQuery($template_sql);
         if(!$db -> loadResult()){
             $def_file   = JPATH_ROOT.'/administrator/components/com_tz_portfolio_plus/views/template_style/tmpl/default.json';
-            if(File::exists($def_file)){
+            if(is_file($def_file)){
                 $def_value      = file_get_contents($def_file);
                 $template_sql2  = 'INSERT IGNORE INTO `#__tz_portfolio_plus_templates`(`id`, `title`, `home`, `params`) VALUES(1, \'system - Default\', \'1\',\''.$def_value.'\')';
                 $db -> setQuery($template_sql2);

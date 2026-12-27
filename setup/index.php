@@ -44,7 +44,7 @@ $cancelSetup = $input->get('cancelSetup', false, 'bool');
 
 if($cancelSetup){
     // Remove folder installation
-    if(Folder::exists(COM_TZ_PORTFOLIO_PLUS_SETUP_PATH)){
+    if(is_dir(COM_TZ_PORTFOLIO_PLUS_SETUP_PATH)){
         Folder::delete(COM_TZ_PORTFOLIO_PLUS_SETUP_PATH);
     }
 
