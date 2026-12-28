@@ -53,6 +53,8 @@ class Dispatcher extends AbstractModuleDispatcher implements HelperFactoryAwareI
      */
     protected function getLayoutData()
     {
+        // The component registers the "tzcategory" helper, which the category filter needs on every page
+        $this->getApplication()->bootComponent('com_tz_portfolio');
 
         $data   = parent::getLayoutData();
         $helper = $this -> getHelperFactory()-> getHelper('FilterHelper', $data);
