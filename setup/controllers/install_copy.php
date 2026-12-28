@@ -77,7 +77,7 @@ class TZ_Portfolio_PlusSetupControllerInstall_Copy extends TZ_Portfolio_PlusSetu
         }
 
         // Ensure that the target folder exists
-        if (!Folder::exists($target)) {
+        if (!is_dir($target)) {
             Folder::create($target);
         }
 

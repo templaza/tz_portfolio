@@ -51,7 +51,7 @@ class TZ_Portfolio_PlusSetupControllerLicense extends TZ_Portfolio_PlusSetupCont
             }
         }
 
-        if(JFile::exists(COM_TZ_PORTFOLIO_PLUS_SETUP_LICENCE_PATH.'/license.php')
+        if(is_file(COM_TZ_PORTFOLIO_PLUS_SETUP_LICENCE_PATH.'/license.php')
             && (!$license || ($license && (!isset($license -> reference) || (isset($license -> reference)
                             && !$license -> reference))))){
             JFile::delete(COM_TZ_PORTFOLIO_PLUS_SETUP_LICENCE_PATH.'/license.php');
@@ -108,7 +108,7 @@ class TZ_Portfolio_PlusSetupControllerLicense extends TZ_Portfolio_PlusSetupCont
 
         $file    = COM_TZ_PORTFOLIO_PLUS_SETUP_LICENCE_PATH.'/license.php';
 
-        if(JFile::exists($file)){
+        if(is_file($file)){
             $license    = file_get_contents($file);
             $license    = str_replace('<?php die("Access Denied"); ?>#x#', '', $license);
             $license    = trim($license);

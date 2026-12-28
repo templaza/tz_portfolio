@@ -77,7 +77,7 @@ if(!defined('COM_TZ_PORTFOLIO_PLUS_SETUP_PACKAGE')) {
 }
 
 $configXMLFile  = JPATH_ADMINISTRATOR.'/components/com_tz_portfolio_plus/config.xml';
-//if(JFile::exists($configXMLFile)){
+//if(is_file($configXMLFile)){
 if(!defined('COM_TZ_PORTFOLIO_PLUS_SETUP_TOKEN_KEY')) {
     $params = ComponentHelper::getParams('com_tz_portfolio_plus');
     $input  = Factory::getApplication()->getInput();

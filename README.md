@@ -16,6 +16,13 @@ Demo: http://demo.tzportfolio.com/
 
 *** Changelog ***
 
+December 2026 - 2.7.7
+
+    - Fix the setup wizard and the component on Joomla 4 and Joomla 5.0 to 5.3: 2.7.6 needed a function that only exists since Joomla 5.4.
+    - Security: with "Show Unauthorised Links" on, users without access to an article now see its intro text only, in the article view, the AMP view and the feed.
+    - The setup wizard opens again on Joomla 5 sites where an early build of 2.7.5 caused "Class JEventDispatcher not found".
+    - Fix the search page when no media types are selected in the options.
+
 December 25th 2026 - 2.7.6
 
     - Security: fix unauthenticated SQL injection in the Date view (char request value).
