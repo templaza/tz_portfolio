@@ -67,6 +67,14 @@ class HtmlView extends BaseHtmlView
     protected $itemsRelated;
     protected $listTags;
 
+    /**
+     * True when the user may only see the intro text (Show Unauthorised Links).
+     *
+     * @var    boolean
+     * @since  5.1.2
+     */
+    protected $restricted   = false;
+
     function display($tpl = null)
     {
         // Initialise variables.
@@ -234,6 +242,15 @@ class HtmlView extends BaseHtmlView
             throw new \Exception(Text::_('JERROR_ALERTNOAUTHOR'), 403);
         }
 
+        // The user may know that the article exists, but may only read its intro text.
+        $this -> restricted = $item->params->get('access-view') != true;
+        if ($this -> restricted) {
+            $item->fulltext = '';
+            $item->urls     = '';
+            $item->params->set('show_intro', 1);
+            $item->params->set('project_link', '');
+        }
+
         //
         // Process the content plugins.
         //
@@ -325,13 +342,13 @@ class HtmlView extends BaseHtmlView
         $results    = $app -> triggerEvent('onContentDisplayMediaType',
             array('com_tz_portfolio.article',
                 &$item, &$item -> params, $offset));
-        $item -> event -> onContentDisplayMediaType    = trim(implode("\n", $results));
+        $item -> event -> onContentDisplayMediaType    = $this -> restricted ? '' : trim(implode("\n", $results));
 
         $item->event->contentDisplayArticleView = null;
 
         if($template   = TZ_PortfolioTemplate::getTemplate(true)){
             $tplparams  = $template -> params;
-            if(!$tplparams -> get('use_single_layout_builder',1)){
+            if(!$this -> restricted && !$tplparams -> get('use_single_layout_builder',1)){
                 $results = $app -> triggerEvent('onContentDisplayArticleView',
                     array('com_tz_portfolio.article',
                         &$item, &$item->params, $offset));
@@ -382,7 +399,7 @@ class HtmlView extends BaseHtmlView
 //        JLoader::import('extrafields', COM_TZ_PORTFOLIO_SITE_HELPERS_PATH);
         $extraFields    = ExtraFieldsFrontHelper::getExtraFields($this -> item, $params,
             false, array('filter.detail_view' => true));
-        $this -> item -> extrafields    = $extraFields;
+        $this -> item -> extrafields    = $this -> restricted ? array() : $extraFields;
 
         $app -> triggerEvent('onTPContentAfterPrepare', array('com_tz_portfolio.article',
             &$item, &$item -> params, $offset));
@@ -395,6 +412,13 @@ class HtmlView extends BaseHtmlView
         $this->pageclass_sfx = $this->item->params->get('pageclass_sfx') ? htmlspecialchars($this->item->params->get('pageclass_sfx', '')) : '';
 
         $this->_prepareDocument();
+
+        // Ask guests to log in to read the rest of the article.
+        if ($this -> restricted && $user->guest) {
+            $loginLink  = Route::_('index.php?option=com_users&view=login&return='.base64_encode(Uri::getInstance()->toString()));
+            $item->introtext    .= '<p class="readmore"><a class="btn btn-secondary" href="'.$loginLink.'">'
+                .Text::_('COM_TZ_PORTFOLIO_LOGIN_TO_READ_MORE').'</a></p>';
+        }
 
         $this -> generateLayout($item,$params,$dispatcher);
 
@@ -759,6 +783,11 @@ class HtmlView extends BaseHtmlView
         if(in_array($type, $this -> core_types)) {
             $html = $this->loadTemplate($type);
             return $html ? trim($html) : '';
+        }
+
+        // Add-ons can show more than the intro text
+        if($this -> restricted) {
+            return '';
         }
 
         $html   = null;

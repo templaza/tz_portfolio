@@ -139,7 +139,7 @@ class PortfolioModel extends ListModel
         $query -> select(
             $this->getState(
                 'list.select',
-                'c.*, m.catid AS catid ,cc.title AS category_title'.
+                'c.*, m.catid AS catid ,cc.title AS category_title, cc.access AS category_access'.
                 ',CASE WHEN CHAR_LENGTH(c.alias) THEN CONCAT_WS(":", c.id, c.alias) ELSE c.id END as slug'.
                 ',CASE WHEN CHAR_LENGTH(cc.alias) AND m.main=1 THEN CONCAT_WS(":", cc.id, cc.alias) ELSE cc.id END as catslug'.
                 ',CASE WHEN CHAR_LENGTH(c.fulltext) THEN c.fulltext ELSE null END as readmore'

@@ -28,7 +28,6 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\Extension\PluginInterface;
 use Joomla\CMS\Factory;
-use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Utilities\ArrayHelper;
@@ -310,7 +309,7 @@ class ExtraFieldsFrontHelper{
             if(file_exists($core_path) && $core_folders = Folder::folders($core_path)){
                 $core_f_xml_path    = $core_path.DIRECTORY_SEPARATOR.$name
                     .DIRECTORY_SEPARATOR.$name.'.xml';
-                if(File::exists($core_f_xml_path)){
+                if(is_file($core_f_xml_path)){
                     self::$cache[$storeId]  = true;
                     return self::$cache[$storeId];
                 }

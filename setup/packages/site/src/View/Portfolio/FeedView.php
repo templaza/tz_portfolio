@@ -75,12 +75,17 @@ class FeedView extends CategoryFeedView
 
 //        JPluginHelper::importPlugin('tz_portfolio_plus_mediatype');
 
+        $levels    = Factory::getApplication()->getIdentity()->getAuthorisedViewLevels();
+
         foreach ($rows as $row)
         {
 
             // Compute the article slug
             $row->slug 			= $row->alias ? ($row->id . ':' . $row->alias) : $row->id;
-            $row -> description	= ($params->get('feed_summary', 0) ? $row->introtext.$row->fulltext : $row->introtext);
+
+            // With "Show Unauthorised Links" the list has articles the user can't open: only show their intro text
+            $canView   = in_array($row->access, $levels) && in_array($row->category_access, $levels);
+            $row -> description	= ($params->get('feed_summary', 0) && $canView ? $row->introtext.$row->fulltext : $row->introtext);
 
             $results    = $app -> triggerEvent('onContentDisplayMediaType',array('com_tz_portfolio_plus.portfolio',
                 &$row, &$params, 0));
@@ -88,8 +93,7 @@ class FeedView extends CategoryFeedView
             $media	= implode("\n",$results);
 
             // strip html from feed item title
-            $title = $this->escape($row->title);
-            $title = html_entity_decode($title, ENT_COMPAT, 'UTF-8');
+            $title = html_entity_decode((string) $row->title, ENT_COMPAT, 'UTF-8');
 
             $link 	= $row -> link;
 
