@@ -86,7 +86,7 @@ class HtmlView extends BaseHtmlView
             $saveGroup = $toolbar->dropdownButton('save-group');
 
             $saveGroup->configure(
-                function (Toolbar $childBar) use ($user) {
+                function (Toolbar $childBar) {
                     $childBar->save('tag.save');
                     $childBar->save2new('tag.save2new');
                 }
@@ -104,7 +104,7 @@ class HtmlView extends BaseHtmlView
             $saveGroup = $toolbar->dropdownButton('save-group');
 
             $saveGroup->configure(
-                function (Toolbar $childBar) use ($itemEditable, $canDo, $user) {
+                function (Toolbar $childBar) use ($itemEditable, $canDo) {
                     // Can't save the record if it's checked out and editable
                     if ($itemEditable) {
                         $childBar->save('tag.save');
