@@ -26,6 +26,7 @@ defined('_JEXEC') or die;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Session\Session;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\TZ_PortfolioHelper;
 
 $doc    = Factory::getApplication() -> getDocument();
@@ -42,7 +43,7 @@ $wa -> addInlineScript('
                        url: "index.php?option=com_tz_portfolio",
                        data: {
                            "task": "license.deletelicense",
-                           "license": $("[data-source-license]").val()
+                           "'.Session::getFormToken().'": 1
                        }
                    }).done(function (result) {
                        $("[data-tp-license-loading]").addClass("hide");
@@ -68,21 +69,24 @@ $wa -> addInlineScript('
         <span class="tpd-badge tpd-badge--success"><?php echo Text::_('COM_TZ_PORTFOLIO_PRO'); ?></span>
     </header>
     <dl class="tpd-license">
+        <?php if(!empty($license -> title)){ ?>
         <div>
             <dt><?php echo Text::_('JGLOBAL_TITLE'); ?></dt>
             <dd><?php echo htmlspecialchars((string) $license -> title, ENT_COMPAT, 'UTF-8'); ?></dd>
         </div>
+        <?php } ?>
         <div>
             <dt><?php echo Text::_('COM_TZ_PORTFOLIO_LICENSE'); ?></dt>
             <dd><?php echo htmlspecialchars((string) $license -> reference, ENT_COMPAT, 'UTF-8'); ?></dd>
         </div>
         <div>
             <dt><?php echo Text::_('COM_TZ_PORTFOLIO_DATE_EXPIRY'); ?></dt>
-            <dd><?php echo htmlspecialchars((string) $license -> expire, ENT_COMPAT, 'UTF-8'); ?><?php
+            <dd><?php echo htmlspecialchars((string) ($license -> expire ?: Text::_('COM_TZ_PORTFOLIO_LICENSE_NO_END')), ENT_COMPAT, 'UTF-8'); ?><?php
                 if($license -> isExpired){
                     ?> <span class="tpd-badge tpd-badge--danger"><?php echo Text::_('COM_TZ_PORTFOLIO_EXPIRED'); ?></span><?php
                 } ?></dd>
         </div>
+        <?php if(!empty($license -> support_expire)){ ?>
         <div>
             <dt><?php echo Text::_('COM_TZ_PORTFOLIO_SUPPORT_VALID'); ?></dt>
             <dd><?php echo htmlspecialchars((string) $license -> support_expire, ENT_COMPAT, 'UTF-8'); ?><?php
@@ -90,6 +94,7 @@ $wa -> addInlineScript('
                     ?> <span class="tpd-badge tpd-badge--danger"><?php echo Text::_('COM_TZ_PORTFOLIO_EXPIRED'); ?></span><?php
                 } ?></dd>
         </div>
+        <?php } ?>
     </dl>
     <div class="tpd-card__footer">
         <button type="button" class="btn btn-outline-danger btn-sm" data-tp-license-delete><span class="fa-solid fa-trash" aria-hidden="true"></span> <?php

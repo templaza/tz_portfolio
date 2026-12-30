@@ -85,10 +85,7 @@ if(!defined('COM_TZ_PORTFOLIO_EDITION')) {
 if(!defined('COM_TZ_PORTFOLIO_FREE_ARTICLES')) {
     define('COM_TZ_PORTFOLIO_FREE_ARTICLES', 50);
 }
-/* since v2.2.7 */
-if(!defined('COM_TZ_PORTFOLIO_VERIFY_LICENSE')) {
-    define('COM_TZ_PORTFOLIO_VERIFY_LICENSE', 'https://tzportfolio.com/download.html?task=license.verify');
-}
+/* Checks a token key and the domain of the site, and answers with the license */
 if(!defined('COM_TZ_PORTFOLIO_ACTIVE_LICENSE')) {
-    define('COM_TZ_PORTFOLIO_ACTIVE_LICENSE', 'https://tzportfolio.com/download.html?task=license.active');
+    define('COM_TZ_PORTFOLIO_ACTIVE_LICENSE', 'https://tzportfolio.com/download.html?task=download.activate');
 }
