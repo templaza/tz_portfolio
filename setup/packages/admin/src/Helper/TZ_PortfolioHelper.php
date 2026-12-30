@@ -176,7 +176,8 @@ class TZ_PortfolioHelper  extends ContentHelper{
             return self::$cache[$storeId];
         }
 
-        if($license){
+        // Without a date the license does not end
+        if($license && !empty($license -> {$type})){
             $nowDate    = Factory::getDate() -> toSql();
             if($license -> {$type} < $nowDate){
                 return true;

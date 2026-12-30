@@ -27,14 +27,10 @@ defined('_JEXEC') or die;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Session\Session;
-use Joomla\CMS\Component\ComponentHelper;
 use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\TZ_PortfolioHelper;
-use Joomla\CMS\HTML\HTMLHelper;
 
 if(COM_TZ_PORTFOLIO_EDITION == 'free'){
 
-    $modalId= 'tpp-modal__licenses';
-    $params = ComponentHelper::getParams('com_tz_portfolio');
     $xml    = TZ_PortfolioHelper::getXMLManifest();
     $doc    = Factory::getApplication() -> getDocument();
     $wa     = $doc -> getWebAssetManager();
@@ -43,79 +39,33 @@ if(COM_TZ_PORTFOLIO_EDITION == 'free'){
             $(document).ready(function(){
                 $(".tpp-upgrade-pro [data-tp-license-active]").on("click", function(){
 
-                    var $this    = $(this),
-                        $action = $.data($this[0], "license-action");
+                    var $button     = $(this),
+                        $loading    = $("[data-tp-license-loading]"),
+                        failed      = function(message){
+                            Joomla.renderMessages({"error": [message]});
+                            $loading.addClass("hide");
+                            $button.removeClass("hide");
+                        };
 
-                    $("[data-tp-license-loading]").removeClass("hide");
-                    $this.addClass("hide");
+                    $loading.removeClass("hide");
+                    $button.addClass("hide");
 
-                    $.ajax({
-                        type: "POST",
-                        url: "index.php?option=com_tz_portfolio",
-                        data: {
-                            "task": "license.verify",
-                            "'.Session::getFormToken().'": 1,
-                            "token_key": '.json_encode((string) $params -> get('token_key')).'
-                        }
-                    }).done(function(result){
-                        if (result.state == 400) {
-                            Joomla.renderMessages({"error": [result.message]});
-                            $("[data-tp-license-loading]").addClass("hide");
-                            $this.removeClass("hide");
-                            return false;
-                        }
-                        // Valid licenses
-                        if (result.state == 200) {
-                            $("[data-licenses-placeholder]").html(result.html);
-                            if(result.licenses.length > 1) {
-                                $("#tpp-modal__licenses").modal("show");
-                            }
-                            if(result.licenses.length === 1) {
-                                // $.data($this[0], "license-action", "active");
-                                $("#'.$modalId.' [data-tp-license-accept-active]").trigger("click");
-                            }else {
-                                $("[data-tp-license-loading]").addClass("hide");
-                                $("[data-tp-license-active]").removeClass("hide");
-                            }
-                        }
-                    });
-                });
-                $("#'.$modalId.' [data-tp-license-accept-active]").on("click", function(){
-                    var $this   = $(this);
-                    if($this.hasClass("activating")){
-                        return;
-                    }
-                    $this.addClass("activating").html("'.htmlspecialchars(Text::_('COM_TZ_PORTFOLIO_ACTIVING')).'<span class=\"progress progress-loading\"></span>");
                     $.ajax({
                         type: "POST",
                         url: "index.php?option=com_tz_portfolio",
                         data: {
                             "task": "license.activepro",
-                            "'.Session::getFormToken().'": 1,
-                            "license": $("[data-source-license]").val()
+                            "'.Session::getFormToken().'": 1
                         }
-                    }).done(function (result) {
-
-                        if (result.state == 400) {
-
-                            Joomla.renderMessages({"error": [result.message]});
-                            $("[data-tp-license-loading]").addClass("hide");
-                            $("[data-tp-license-active]").removeClass("hide");
-                            return false;
-                        }
-
-                        if (result.state == 200) {
-                            // $("[data-licenses]").addClass("hide");
+                    }).done(function(result){
+                        if (result.state === 200) {
                             window.location = "index.php?option=com_tz_portfolio";
-                        } else {
-                            $this.removeClass("hide");
+                            return;
                         }
+                        failed(result.message);
+                    }).fail(function(){
+                        failed('.json_encode(Text::_('COM_TZ_PORTFOLIO_SETUP_UNABLE_TO_VERIFY')).');
                     });
-                });
-                $("#'.$modalId.' [data-tp-license-dismiss]").on("click", function () {
-                    $("#'.$modalId.' [data-tp-license-accept-active]").removeClass("activating").text("'.htmlspecialchars(Text::_('COM_TZ_PORTFOLIO_ACTIVE')).'");
-                    $("#'.$modalId.' [data-licenses-placeholder]").html("");
-                    $("#'.$modalId.'").modal("hide");
                 });
             });
         })(jQuery, Joomla);');
@@ -136,24 +86,4 @@ if(COM_TZ_PORTFOLIO_EDITION == 'free'){
         </a>
     </div>
 </div>
-
-    <?php ob_start(); ?>
-    <div data-licenses>
-        <p class="alert alert-info"><?php echo Text::_('COM_TZ_PORTFOLIO_SETUP_METHOD_SELECT_LICENSE_INFO');?></p>
-        <div data-licenses-placeholder></div>
-    </div>
-    <?php $bodyLicenses = ob_get_contents();
-    ob_end_clean(); ?>
-    <?php echo HTMLHelper::_(
-        'bootstrap.renderModal',
-        $modalId,
-        array(
-            'title'       => 'Licenses',
-            'height'      => '400px',
-            'width'       => '800px',
-            'bodyHeight'  => '70',
-            'modalWidth'  => '40',
-            'footer'      => '<a role="button" class="btn btn-primary" data-tp-license-accept-active>' . Text::_('COM_TZ_PORTFOLIO_ACTIVE') . '</a> <a role="button" class="btn" data-tp-license-dismiss aria-hidden="true">' . Text::_('JLIB_HTML_BEHAVIOR_CLOSE') . '</a>',
-        ), $bodyLicenses
-    );?>
 <?php }

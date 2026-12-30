@@ -41,112 +41,131 @@ use TemPlaza\Component\TZ_Portfolio\Administrator\Helper\AddonsHelper;
 class LicenseController extends BaseController
 {
 
-    public function verify()
+    /**
+     * Asks tzportfolio.com for the license of the token key and keeps it on this site.
+     */
+    public function activePro()
     {
         if (($denied = $this -> denied()) !== null) {
             return $this -> output($denied);
         }
 
-        $params = ComponentHelper::getParams('com_tz_portfolio');
+        $key    = trim((string) ComponentHelper::getParams('com_tz_portfolio') -> get('token_key'));
 
-        $key    = $params -> get('token_key');
+        if ($key === '') {
+            return $this -> output($this -> error(Text::_('COM_TZ_PORTFOLIO_INVALID_TOKEN_KEY')));
+        }
+
+        $domain     = Uri::getInstance(Uri::root()) -> getHost();
+        $response   = $this -> requestLicense($key, $domain);
+
+        if (empty($response -> success) || empty($response -> data -> lic)) {
+            return $this -> output($this -> error($this -> explain($response, $domain)));
+        }
+
+        $data   = '<?php die("Access Denied"); ?>#x#' . serialize($this -> prepareLicense($response -> data));
+
+        try {
+            $saved  = File::write(COM_TZ_PORTFOLIO_ADMIN_PATH . '/includes/license.php', $data);
+        } catch (\Exception $exception) {
+            Log::add($exception -> getMessage(), Log::WARNING, 'jerror');
+            $saved  = false;
+        }
+
+        if (!$saved) {
+            return $this -> output($this -> error(Text::_('COM_TZ_PORTFOLIO_LICENSE_NOT_SAVED')));
+        }
+
         $result = new \stdClass();
+        $result -> state    = 200;
+        $result -> success  = true;
+        $result -> message  = Text::_('COM_TZ_PORTFOLIO_SETUP_ACTIVE_PRO_VERSION_SUCCESS');
 
-        if (!$key) {
-            $result -> type     = 'warning';
-            $result -> state    = 400;
-            $result -> message  = Text::_('COM_TZ_PORTFOLIO_INVALID_TOKEN_KEY');
-            return $this->output($result);
-        }
+        $app    = Factory::getApplication();
+        $app -> enqueueMessage($result -> message);
+        $app -> getSession() -> set('application.queue', $app -> getMessageQueue());
 
-        // Verify the key
-        $response   = $this -> verifyLicense($key);
-        if ($response === false) {
-            $result->state = 400;
-            $result->message = Text::_('COM_TZ_PORTFOLIO_SETUP_UNABLE_TO_VERIFY');
-            return $this->output($result);
-        } else {
-            $response->state = 200;
-            $response->licenses = [$response->data];
-        }
-
-        if ($response->success == false) {
-            return $this->output($response);
-        }
-        $response -> type   = 'message';
-        ob_start();
-        ?>
-        <select name="license" data-source-license>
-            <?php foreach ($response->licenses as $license) { ?>
-                <option value="<?php echo htmlspecialchars((string) $license->lic, ENT_QUOTES, 'UTF-8');?>"><?php echo htmlspecialchars((string) $license->lic, ENT_QUOTES, 'UTF-8'); ?></option>
-            <?php } ?>
-        </select>
-        <?php
-        $output = ob_get_contents();
-        ob_end_clean();
-
-        $response->html = $output;
-        return $this->output($response);
+        return $this -> output($result);
     }
 
-    public function activePro(){
-        if (($denied = $this -> denied()) !== null) {
-            return $this -> output($denied);
-        }
+    /**
+     * @return  \stdClass|null  The answer of tzportfolio.com with its HTTP code, null when there is none
+     */
+    protected function requestLicense($key, $domain)
+    {
+        try {
+            $response   = HttpFactory::getHttp() -> post(COM_TZ_PORTFOLIO_ACTIVE_LICENSE,
+                array('key' => $key, 'domain' => $domain, 'produce' => 'tz_portfolio'), array(), 30);
+            $answer     = json_decode((string) $response -> getBody());
 
-        $uri        = Uri::getInstance();
-        $license    = $this -> input -> get('license');
-        $lang       = Factory::getApplication('administrator') -> getLanguage();
+            if ($answer instanceof \stdClass && isset($answer -> success)) {
+                $answer -> code = (int) $response -> getStatusCode();
 
-        $response = HttpFactory::getHttp()->post(COM_TZ_PORTFOLIO_ACTIVE_LICENSE,
-            array(
-                'license'   => $license,
-                'language'  => ($lang -> getTag()),
-                'domain'    => ($uri -> getHost()),
-                'produce'   => 'tz-portfolio-plus'
-            )
-        );
-
-        if (!$response) {
-            return false;
-        }
-
-        $_result    = new \stdClass();
-        $result     = json_decode($response -> body);
-        if($result){
-            if($result -> state == 200 && $result -> license){
-
-                $lic    = $result -> license;
-                $data   = '<?php die("Access Denied"); ?>#x#' . serialize($lic);
-
-                $licPath    = COM_TZ_PORTFOLIO_ADMIN_PATH.'/includes/license.php';
-
-                if(file_exists($licPath)){
-                    File::delete($licPath);
-                }
-
-                File::write($licPath, $data);
-
-                $_result -> state   = 200;
-                $_result -> success   = true;
-                $_result -> message = Text::_('COM_TZ_PORTFOLIO_SETUP_ACTIVE_PRO_VERSION_SUCCESS');
-                $_result -> license = $license;
-
-                $app    = Factory::getApplication();
-                $app -> enqueueMessage(Text::_('COM_TZ_PORTFOLIO_SETUP_ACTIVE_PRO_VERSION_SUCCESS'));
-                $app->getSession()->set('application.queue', $app->getMessageQueue());
-
-                return $this -> output($_result);
-            }else{
-                $_result -> state   = 400;
-                $_result -> success = false;
-                $_result -> message = $result -> message;
-
-                return $this -> output($_result);
+                return $answer;
             }
+
+            Log::add('License: unexpected answer, HTTP ' . $response -> getStatusCode(), Log::WARNING, 'jerror');
+        } catch (\Exception $exception) {
+            Log::add($exception -> getMessage(), Log::WARNING, 'jerror');
         }
 
-        return false;
+        return null;
+    }
+
+    /**
+     * Says why the license was refused.
+     */
+    protected function explain($response, $domain)
+    {
+        switch ($response -> code ?? 0) {
+            case 401:
+                return Text::_('COM_TZ_PORTFOLIO_LICENSE_KEY_REFUSED');
+            case 406:
+                return Text::sprintf('COM_TZ_PORTFOLIO_LICENSE_DOMAIN_REFUSED', htmlspecialchars($domain, ENT_QUOTES, 'UTF-8'));
+        }
+
+        return Text::_('COM_TZ_PORTFOLIO_SETUP_UNABLE_TO_VERIFY');
+    }
+
+    /**
+     * Turns the answer of tzportfolio.com into the license this site keeps.
+     * An empty date never ends.
+     *
+     * @param   \stdClass  $data  The license, with the days of updates (to_date) and support (support_date)
+     */
+    protected function prepareLicense($data)
+    {
+        $end    = function ($days) use ($data) {
+            return Factory::getDate((string) $data -> created_date) -> modify('+' . (int) $days . ' days') -> toSql();
+        };
+
+        $license    = new \stdClass();
+        $license -> reference       = (string) $data -> lic;
+        $license -> domain          = (string) ($data -> domain ?? '');
+        $license -> expire          = '';
+        $license -> support_expire  = '';
+
+        // 2 is a license without an end
+        if ((int) ($data -> limit_type ?? 1) !== 2) {
+            $license -> expire  = !empty($data -> expired_date) ? (string) $data -> expired_date : $end($data -> to_date ?? 0);
+        }
+
+        if (!empty($data -> support_date)) {
+            $license -> support_expire  = $end($data -> support_date);
+        }
+
+        return $license;
+    }
+
+    protected function error($message)
+    {
+        $result = new \stdClass();
+        $result -> state    = 400;
+        $result -> success  = false;
+        $result -> type     = 'error';
+        $result -> message  = $message;
+
+        return $result;
     }
 
     /**
@@ -157,37 +176,15 @@ class LicenseController extends BaseController
      */
     protected function denied()
     {
-        $result = new \stdClass();
-        $result -> state    = 400;
-        $result -> success  = false;
-        $result -> type     = 'error';
-
         if (!Session::checkToken('post')) {
-            $result -> message  = Text::_('JINVALID_TOKEN_NOTICE');
-            return $result;
+            return $this -> error(Text::_('JINVALID_TOKEN_NOTICE'));
         }
 
         if (!Factory::getApplication() -> getIdentity() -> authorise('core.admin', 'com_tz_portfolio')) {
-            $result -> message  = Text::_('JERROR_ALERTNOAUTHOR');
-            return $result;
+            return $this -> error(Text::_('JERROR_ALERTNOAUTHOR'));
         }
 
         return null;
-    }
-
-    public function verifyLicense($key){
-        $post       = array('key' => $key, 'produce' => 'tz_portfolio', 'domain' => Uri::getInstance(Uri::root())->getHost());
-        try{
-            if($response = HttpFactory::getHttp() -> post(COM_TZ_PORTFOLIO_VERIFY_LICENSE, $post)){
-                if($response -> code == 200) {
-                    return json_decode($response->body);
-                }
-            }
-        }catch (\Exception $exception){
-            Log::add($exception->getMessage(), Log::WARNING, 'jerror');
-        }
-
-        return false;
     }
 
     public function deleteLicense(){
