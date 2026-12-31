@@ -38,11 +38,7 @@ $(document).ready(function(){
 	<?php } ?>
 
 	// Immediately proceed with installation
-    <?php if($input -> get('license')){ ?>
-	tpp.installation.activePro();
-	<?php }else{ ?>
     tpp.installation.extract();
-	<?php } ?>
 });
 
 </script>
@@ -58,15 +54,6 @@ $(document).ready(function(){
 	<div data-install-progress>
 
 		<ol class="install-logs list-reset" data-progress-logs="">
-            <?php if($license = $input -> get('license')){ ?>
-			<li class="active" data-progress-active-pro>
-				<div class="progress-icon">
-					<i class="icon-checkbox-unchecked"></i>
-				</div>
-				<div class="split__title"><?php echo Text::_('COM_TZ_PORTFOLIO_PLUS_ACTIVING_PRO_VERSION');?></div>
-				<span class="progress-state"><?php echo Text::_('COM_TZ_PORTFOLIO_PLUS_ACTIVING');?>...</span>
-			</li>
-            <?php } ?>
 			<li class="active" data-progress-extract>
 				<div class="progress-icon">
 					<i class="icon-checkbox-unchecked"></i>
@@ -82,7 +69,6 @@ $(document).ready(function(){
 	<input type="hidden" name="option" value="com_tz_portfolio_plus" />
 	<input type="hidden" name="active" value="<?php echo $active; ?>" />
 	<input type="hidden" name="source" data-source />
-	<input type="hidden" name="license" value="<?php echo $input -> get('license'); ?>" data-license />
 	<input type="hidden" name="sample_data" value="<?php
     echo $input -> getInt('sample_data', 0);?>" data-sample-data />
 

@@ -16,6 +16,12 @@ Demo: http://demo.tzportfolio.com/
 
 *** Changelog ***
 
+December 31st 2026 - 2.7.8
+
+    - The setup wizard no longer has a License step: it starts with Database Configuration. Installing and updating no longer wait for tzportfolio.com.
+    - Activate Pro inside the component: enter your Token Key in Options, then click "Active Now" on the Dashboard. The activation uses the current address of tzportfolio.com and says why a key is refused.
+    - Updating no longer removes an active Pro license.
+
 December 2026 - 2.7.7
 
     - Fix the setup wizard and the component on Joomla 4 and Joomla 5.0 to 5.3: 2.7.6 needed a function that only exists since Joomla 5.4.

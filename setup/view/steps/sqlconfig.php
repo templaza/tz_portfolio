@@ -65,7 +65,6 @@ use Joomla\CMS\Language\Text;
     </div>
 
 	<input type="hidden" name="option" value="com_tz_portfolio_plus" />
-	<input type="hidden" name="license" value="<?php echo $input -> get('license'); ?>" />
 	<input type="hidden" name="active" value="<?php echo $active; ?>" />
 	<input type="hidden" name="update" value="<?php echo $update;?>" />
 </form>
