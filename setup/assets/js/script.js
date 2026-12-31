@@ -51,7 +51,6 @@ var tpp = {
     },
 
     options: {
-        "token_key": "<?php echo $input->get('token_key', '');?>",
         "path": null,
         "controller": "install"
     },
@@ -416,37 +415,6 @@ var tpp = {
             }
         },
 
-        activePro: function() {
-
-            tpp.installation.setActive('data-progress-active-pro');
-
-            tpp.ajax('activepro', {
-                "produce": "tz-portfolio-plus",
-                "domain": document.location.hostname,
-                "language": tpp.language,
-                "license": $("[data-license]").val()
-            }, function(result) {
-
-                // Update the progress
-                tpp.installation.update('data-progress-active-pro', result, '10%');
-
-                if (!result.state) {
-                    tpp.installation.showRetry('active-pro', result.message);
-                    return false;
-                }
-
-                // Set the path
-                tpp.options.path = result.path;
-
-                // Set the license
-                if(result.license !== "undefined") {
-                    tpp.options.license = result.license;
-                }
-
-                // Run the next command
-                tpp.installation.extract();
-            });
-        },
         extract: function() {
 
             tpp.installation.setActive('data-progress-extract');

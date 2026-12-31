@@ -72,14 +72,7 @@ use Joomla\CMS\Factory;
 	<input type="hidden" name="update" value="1" />
 	<?php } ?>
 
-    <?php if($input -> get('token_key')){ ?>
-        <input type="hidden" name="token_key" value="<?php echo $input -> get('token_key'); ?>" />
-    <?php } ?>
-    <?php if($input -> get('license')){ ?>
-        <input type="hidden" name="license" value="<?php echo $input -> get('license'); ?>"/>
-    <?php } ?>
-
-    <?php if($active == 4 ){ ?>
+    <?php if($active == 3 ){ ?>
         <input type="hidden" name="method" value="directory" />
     <?php } ?>
 </form>
@@ -96,9 +89,6 @@ use Joomla\CMS\Factory;
         </span>
     </a>
 
-    <a href="javascript:void(0);" class="btn btn-success hide" data-installation-check-licences>
-        <span><?php echo Text::_('COM_TZ_PORTFOLIO_PLUS_CHECK_LICENCES'); ?></span>
-    </a>
     <a href="javascript:void(0);" class="btn btn-primary col-cell primary" data-installation-submit>
         <span><?php echo Text::_('COM_TZ_PORTFOLIO_PLUS_SETUP_NEXT_STEP'); ?></span>
     </a>
